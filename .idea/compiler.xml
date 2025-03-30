@@ -9,8 +9,5 @@
         <module name="chatroom-server" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="seng-w25-project" target="21" />
-    </bytecodeTargetLevel>
   </component>
 </project>

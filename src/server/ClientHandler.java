@@ -45,14 +45,25 @@ class ClientHandler implements Runnable {
             out.println("Welcome " + username + "! You can start chatting.");
             TCPserver.broadcast(username + " has joined the chat!", this);
 
-            // Handle messages from the client
+            // Message loop
             String message;
-            while ((message = in.readLine()) != null) {
-                System.out.println("Received: " + message);
-                TCPserver.broadcast(username + ": " + message, this); // Prefix messages with the username
+            while (true) {
+                try {
+                    message = in.readLine();
+                    if (message == null) {
+                        System.out.println("Client " + username + " disconnected.");
+                        break;
+                    }
+
+                    System.out.println("Received from " + username + ": " + message);
+                    TCPserver.broadcast(username + ": " + message, this);
+                } catch (IOException e) {
+                    System.out.println("Error reading from " + username + ": " + e.getMessage());
+                    break;
+                }
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Connection error with client: " + e.getMessage());
         } finally {
             closeConnections();
         }
@@ -66,6 +77,7 @@ class ClientHandler implements Runnable {
 
     private void closeConnections() {
         try {
+            System.out.println("Cleaning up client: " + username);
             if (in != null) in.close();
             if (out != null) out.close();
             if (socket != null) socket.close();
