@@ -28,8 +28,8 @@ class ClientHandler implements Runnable {
             this.username = in.readLine();
 
             // Check if the username is unique
-            synchronized (TCPserver.clients) {
-                for (String client : TCPserver.usernames) {
+            synchronized (TCPserverLoadTester.clients) {
+                for (String client : TCPserverLoadTester.usernames) {
                     if (client.equals(this.username)) {
                         out.println("Username already taken. Please choose a different one.");
                         socket.close();  // Reject the connection if username is taken
@@ -37,13 +37,13 @@ class ClientHandler implements Runnable {
                     }
                 }
                 // If username is unique, add this client to the list
-                TCPserver.clients.add(this);
-                TCPserver.usernames.add(username);
+                TCPserverLoadTester.clients.add(this);
+                TCPserverLoadTester.usernames.add(username);
             }
 
             // Notify the client that they have successfully joined
-            out.println("Welcome to our chatbot" + username + "! You can start chatting.");
-            TCPserver.broadcast(username + " has joined the chat!", this);
+            out.println("Welcome to our chatbot " + username + "! You can start chatting.");
+            TCPserverLoadTester.broadcast(username + " has joined the chat!");
 
             // Message loop
             String message;
@@ -55,9 +55,10 @@ class ClientHandler implements Runnable {
                         break;
                     }
 
-                    System.out.println("[" + java.time.LocalTime.now() + "] " + username + ": " + message);
+                    String fullMessage = username + ": " + message;
+                    System.out.println("[" + java.time.LocalTime.now() + "] " + fullMessage);
 
-                    TCPserver.broadcast(username + ": " + message, this);
+                    TCPserverLoadTester.broadcast(fullMessage);
                 } catch (IOException e) {
                     System.out.println("Error reading from " + username + ": " + e.getMessage());
                     break;
@@ -77,13 +78,17 @@ class ClientHandler implements Runnable {
         }
     }
 
+    public String getUsername() {
+        return this.username;
+    }
+
     private void closeConnections() {
         try {
             System.out.println("Cleaning up client: " + username);
             if (in != null) in.close();
             if (out != null) out.close();
             if (socket != null) socket.close();
-            TCPserver.removeClient(this);
+            TCPserverLoadTester.removeClient(this);
         } catch (IOException e) {
             e.printStackTrace();
         }
