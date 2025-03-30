@@ -2,145 +2,142 @@ package server;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Client {
     private static String username;
     private static Connection connection;
+    private static NetworkManager manager = new NetworkManager();
 
     public static void main(String[] args) {
-        System.out.println("Starting network test...");
+        System.out.println("Starting JSON Client...");
         
-        // Get username from user
-        username = getUsername();
-        System.out.println("Welcome, " + username + "!");
-        
-        // Get connection type from user
-        Connection.ProtocolType protocolType = getConnectionType();
-        
-        NetworkManager manager = new NetworkManager();
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            try {
-                System.out.println("\nShutting down gracefully...");
-                manager.shutdown();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }));
-
         try (Scanner scanner = new Scanner(System.in)) {
-            // Create connection based on user choice
-            connection = setupConnection(manager, protocolType);
-
-            if (connection == null) {
-                System.err.println("Failed to establish connection. Exiting...");
-                return;
-            }
-
-            System.out.println("\nConnected using " + protocolType + ". Start sending messages!");
-            System.out.println("Type 'exit' to quit or 'change' to switch connection type.\n");
-
-            // Message loop
+            username = getUsername(scanner);
+            System.out.println("Welcome, " + username + "!");
+            
             while (true) {
-                System.out.print("Enter message: ");
-                String message = scanner.nextLine().trim();
-
-                if (message.equalsIgnoreCase("exit")) {
-                    System.out.println("Exiting...");
+                Connection.ProtocolType protocol = getProtocolType(scanner);
+                connection = setupConnection(protocol, scanner);
+                
+                if (connection == null) continue;
+                
+                if (!runCommunicationLoop(scanner)) {
                     break;
-                } else if (message.equalsIgnoreCase("change")) {
-                    connection.disconnect();
-                    protocolType = getConnectionType();
-                    connection = setupConnection(manager, protocolType);
-                    if (connection == null) {
-                        System.err.println("Failed to establish new connection. Exiting...");
-                        break;
-                    }
-                    continue;
-                }
-
-                if (!message.isEmpty()) {
-                    sendMessage(manager, connection, protocolType, message);
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println("Client error: " + e.getMessage());
         } finally {
             try {
                 manager.shutdown();
             } catch (IOException e) {
-                e.printStackTrace();
+                System.err.println("Shutdown error: " + e.getMessage());
             }
         }
     }
 
-    private static String getUsername() {
-        Scanner scanner = new Scanner(System.in);
+    private static String getUsername(Scanner scanner) {
         while (true) {
-            System.out.print("Enter your username: ");
+            System.out.print("Enter username: ");
             String input = scanner.nextLine().trim();
-            if (!input.isEmpty()) {
-                return input;
-            }
-            System.out.println("Username cannot be empty. Please try again.");
+            if (!input.isEmpty()) return input;
+            System.out.println("Username cannot be empty!");
         }
     }
 
-    private static Connection.ProtocolType getConnectionType() {
-        Scanner scanner = new Scanner(System.in);
+    private static Connection.ProtocolType getProtocolType(Scanner scanner) {
         while (true) {
-            System.out.println("\nChoose connection type:");
+            System.out.println("\nChoose protocol:");
             System.out.println("1. TCP");
             System.out.println("2. UDP");
-            System.out.print("Enter choice (1-2): ");
+            System.out.println("3. Exit");
+            System.out.print("Choice: ");
             
-            String input = scanner.nextLine().trim();
-            switch (input) {
-                case "1":
-                    return Connection.ProtocolType.TCP;
-                case "2":
-                    return Connection.ProtocolType.UDP;
-                default:
-                    System.out.println("Invalid choice. Please enter 1 or 2.");
+            switch (scanner.nextLine()) {
+                case "1": return Connection.ProtocolType.TCP;
+                case "2": return Connection.ProtocolType.UDP;
+                case "3": System.exit(0);
+                default: System.out.println("Invalid choice");
             }
         }
     }
 
-    private static Connection setupConnection(NetworkManager manager, Connection.ProtocolType protocolType) {
+    private static Connection setupConnection(Connection.ProtocolType protocol, Scanner scanner) {
         try {
-            int port = protocolType == Connection.ProtocolType.TCP ? 8080 : 9090;
+            int port = protocol == Connection.ProtocolType.TCP ? 8080 : 9090;
             InetSocketAddress address = new InetSocketAddress("localhost", port);
-            Connection conn = manager.createConnection(address, protocolType);
+            Connection conn = manager.createConnection(address, protocol);
             
-            System.out.println("Attempting " + protocolType + " connection...");
+            System.out.println("Connecting via " + protocol + "...");
             manager.establishConnection(conn);
-            System.out.println(protocolType + " connection established!");
             
-            // Set up receiver
-            manager.receiveAsync(conn, data -> {
-                System.out.println("\nServer response: " + new String(data).trim());
-                System.out.print("Enter message: ");
+            // Setup JSON response handler
+            manager.receiveJsonAsync(conn, json -> {
+                System.out.println("\n[Server Response]:");
+                json.forEach((k,v) -> System.out.println("  " + k + ": " + v));
+                showPrompt();
             });
             
+            System.out.println("Connected!");
             return conn;
         } catch (Exception e) {
-            System.err.println(protocolType + " Error: " + e.getMessage());
+            System.err.println("Connection failed: " + e.getMessage());
+            System.out.println("Press enter to try again...");
+            scanner.nextLine();
             return null;
         }
     }
 
-    private static void sendMessage(NetworkManager manager, Connection connection,
-                                  Connection.ProtocolType protocolType, String message) {
-        try {
-            String formattedMessage = String.format("[%s]: %s", username, message);
-            if (protocolType == Connection.ProtocolType.TCP) {
-                formattedMessage += "\n"; // Add newline for TCP
-            }
+    private static boolean runCommunicationLoop(Scanner scanner) {
+        while (true) {
+            showPrompt();
+            String choice = scanner.nextLine().trim();
             
-            manager.sendAsync(connection, formattedMessage.getBytes());
-            System.out.println("Message sent!");
-        } catch (Exception e) {
-            System.err.println("Error sending message: " + e.getMessage());
+            switch (choice) {
+                case "1":
+                    sendJsonMessage(scanner);
+                    break;
+                case "2":
+                    try {
+                        connection.disconnect();
+                        return true;
+                    } catch (IOException e) {
+                        System.err.println("Disconnect failed: " + e.getMessage());
+                        return false;
+                    }
+                case "3":
+                    return false;
+                default:
+                    System.out.println("Invalid choice");
+            }
         }
+    }
+
+    private static void showPrompt() {
+        System.out.println("\n1. Send JSON message");
+        System.out.println("2. Change protocol");
+        System.out.println("3. Exit");
+        System.out.print("Choose: ");
+    }
+
+    private static void sendJsonMessage(Scanner scanner) {
+        System.out.print("Enter message content: ");
+        String message = scanner.nextLine().trim();
+        
+        if (message.isEmpty()) {
+            System.out.println("Message cannot be empty!");
+            return;
+        }
+        
+        Map<String, Object> json = new HashMap<>();
+        json.put("username", username);
+        json.put("message", message);
+        json.put("timestamp", System.currentTimeMillis());
+        
+        manager.sendJsonAsync(connection, json);
+        System.out.println("JSON message sent!");
     }
 }

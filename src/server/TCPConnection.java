@@ -7,7 +7,6 @@ public class TCPConnection extends Connection {
     private Socket socket;
     private InputStream inputStream;
     private OutputStream outputStream;
-    private volatile boolean closing = false;
 
     public TCPConnection(SocketAddress remoteAddress) {
         super(remoteAddress, ProtocolType.TCP);
@@ -15,9 +14,8 @@ public class TCPConnection extends Connection {
 
     @Override
     public synchronized void connect() throws IOException {
-        if (isConnected || closing) return;
+        if (isConnected) return;
         this.socket = new Socket();
-        this.socket.setSoTimeout(5000); // 5 second timeout
         this.socket.connect(remoteAddress);
         this.inputStream = socket.getInputStream();
         this.outputStream = socket.getOutputStream();
@@ -26,42 +24,32 @@ public class TCPConnection extends Connection {
 
     @Override
     public synchronized void disconnect() throws IOException {
-        if (!isConnected || closing) return;
-        closing = true;
+        if (!isConnected) return;
         try {
-            if (inputStream != null) inputStream.close();
-            if (outputStream != null) outputStream.close();
-            if (socket != null) socket.close();
+            inputStream.close();
+            outputStream.close();
+            socket.close();
         } finally {
             isConnected = false;
-            closing = false;
         }
     }
 
     @Override
     public synchronized void send(byte[] data) throws IOException {
-        checkConnectionState();
+        if (!isConnected) throw new IOException("Not connected");
         outputStream.write(data);
         outputStream.flush();
     }
 
     @Override
     public synchronized byte[] receive() throws IOException {
-        checkConnectionState();
-        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-        byte[] temp = new byte[1024];
-        int bytesRead;
+        if (!isConnected) throw new IOException("Not connected");
+        byte[] buffer = new byte[1024];
+        int bytesRead = inputStream.read(buffer);
+        if (bytesRead == -1) return null;
         
-        while ((bytesRead = inputStream.read(temp)) != -1) {
-            buffer.write(temp, 0, bytesRead);
-            if (inputStream.available() == 0) break;
-        }
-        return buffer.toByteArray();
-    }
-
-    private void checkConnectionState() throws IOException {
-        if (!isConnected || closing || socket.isClosed()) {
-            throw new IOException("Connection is not active");
-        }
+        byte[] result = new byte[bytesRead];
+        System.arraycopy(buffer, 0, result, 0, bytesRead);
+        return result;
     }
 }

@@ -2,8 +2,8 @@ package server;
 
 import java.io.IOException;
 import java.net.SocketAddress;
-import java.net.SocketTimeoutException;
-import java.util.*;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.*;
 
 public class NetworkManager {
@@ -11,7 +11,8 @@ public class NetworkManager {
     private final ExecutorService connectionPool = Executors.newCachedThreadPool();
     private volatile boolean shuttingDown = false;
 
-    public Connection createConnection(SocketAddress remoteAddress, Connection.ProtocolType protocolType) {
+    public Connection createConnection(SocketAddress remoteAddress, 
+                                     Connection.ProtocolType protocolType) {
         if (shuttingDown) {
             throw new IllegalStateException("Manager is shutting down");
         }
@@ -36,13 +37,14 @@ public class NetworkManager {
         }
     }
 
-    public void sendAsync(Connection connection, byte[] data) {
+    public void sendJsonAsync(Connection connection, Map<String, Object> data) {
         if (shuttingDown) return;
         
         connectionPool.execute(() -> {
             try {
                 if (connection.isConnected()) {
-                    connection.send(data);
+                    String json = JsonUtils.toJson(data);
+                    connection.send(json.getBytes());
                 }
             } catch (IOException e) {
                 handleConnectionError(connection, e, "send");
@@ -50,7 +52,7 @@ public class NetworkManager {
         });
     }
 
-    public void receiveAsync(Connection connection, DataCallback callback) {
+    public void receiveJsonAsync(Connection connection, JsonCallback callback) {
         if (shuttingDown) return;
         
         connectionPool.execute(() -> {
@@ -58,19 +60,15 @@ public class NetworkManager {
                 if (connection.isConnected()) {
                     byte[] data = connection.receive();
                     if (data != null && data.length > 0) {
-                        callback.onDataReceived(data);
+                        Map<String, String> jsonData = JsonUtils.fromJson(new String(data));
+                        callback.onDataReceived(jsonData);
                     }
-                    // Continue receiving if still connected
                     if (connection.isConnected() && !shuttingDown) {
-                        receiveAsync(connection, callback);
+                        receiveJsonAsync(connection, callback);
                     }
                 }
-            } catch (SocketTimeoutException e) {
-                if (connection.isConnected() && !shuttingDown) {
-                    receiveAsync(connection, callback);
-                }
-            } catch (IOException e) {
-                handleConnectionError(connection, e, "receive");
+            } catch (Exception e) {
+                handleConnectionError(connection, new IOException("JSON receive error", e), "receive");
             }
         });
     }
@@ -86,8 +84,6 @@ public class NetworkManager {
 
     public synchronized void shutdown() throws IOException {
         shuttingDown = true;
-        
-        // Shutdown thread pool
         connectionPool.shutdown();
         try {
             if (!connectionPool.awaitTermination(2, TimeUnit.SECONDS)) {
@@ -98,10 +94,9 @@ public class NetworkManager {
             Thread.currentThread().interrupt();
         }
         
-        // Close all connections
-        for (Connection connection : activeConnections) {
+        for (Connection conn : activeConnections) {
             try {
-                connection.disconnect();
+                conn.disconnect();
             } catch (IOException e) {
                 System.err.println("Error closing connection: " + e.getMessage());
             }
@@ -109,7 +104,7 @@ public class NetworkManager {
         activeConnections.clear();
     }
 
-    public interface DataCallback {
-        void onDataReceived(byte[] data);
+    public interface JsonCallback {
+        void onDataReceived(Map<String, String> data);
     }
 }
