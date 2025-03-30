@@ -42,7 +42,7 @@ class ClientHandler implements Runnable {
             }
 
             // Notify the client that they have successfully joined
-            out.println("Welcome " + username + "! You can start chatting.");
+            out.println("Welcome to our chatbot" + username + "! You can start chatting.");
             TCPserver.broadcast(username + " has joined the chat!", this);
 
             // Message loop
