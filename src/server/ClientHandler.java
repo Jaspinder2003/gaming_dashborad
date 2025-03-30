@@ -55,7 +55,8 @@ class ClientHandler implements Runnable {
                         break;
                     }
 
-                    System.out.println("Received from " + username + ": " + message);
+                    System.out.println("[" + java.time.LocalTime.now() + "] " + username + ": " + message);
+
                     TCPserver.broadcast(username + ": " + message, this);
                 } catch (IOException e) {
                     System.out.println("Error reading from " + username + ": " + e.getMessage());
@@ -72,6 +73,7 @@ class ClientHandler implements Runnable {
     public void sendMessage(String message) {
         if (out != null) {
             out.println(message);
+            out.flush(); //ensure message is pushed out immediately reducing delays and lag for optimization
         }
     }
 

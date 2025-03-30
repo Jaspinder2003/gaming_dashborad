@@ -31,9 +31,8 @@ public class TCPserver {
     public static void broadcast(String message, ClientHandler sender) {
         synchronized (clients) {
             for (ClientHandler client : clients) {
-                if (client != sender) {
                     client.sendMessage(message);
-                }
+
             }
         }
     }

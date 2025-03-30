@@ -1,5 +1,5 @@
 package server;
-
+//We can use Java's Non Blocking IO NIO to have better load handling capacity if userbase grows significantly for program
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -29,13 +29,16 @@ public class TCPclient {
                 try {
                     String message;
                     while ((message = in.readLine()) != null) {
-                        System.out.println(message); // Display server messages
+                        System.out.println("[" + java.time.LocalTime.now() + "] " + message);
+                        // Display server messages  and timestamp to see delays and latency issues
                     }
                 } catch (IOException e) {
                     System.out.println("Connection closed.");
                 }
             });
+            listener.setPriority(Thread.MAX_PRIORITY);  // Makes sure listener has high priority to minimize input buffering
             listener.start();
+
 
             // Main loop to send messages to the server
             while (true) {
@@ -44,6 +47,8 @@ public class TCPclient {
                     break;
                 }
                 out.println(message);
+                System.out.println("[" + java.time.LocalTime.now() + "] Sent: " + message);
+
             }
 
         } catch (IOException e) {
