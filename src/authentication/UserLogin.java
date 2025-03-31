@@ -68,8 +68,15 @@ public class UserLogin {
 
     // Handles guest login by saving a session under the name "Guest".
     private static void guestLogin() {
-        System.out.println("Guest login successful!");
-        saveSession("Guest");//temp
+        Random random = new Random();
+        StringBuilder randomNumbers = new StringBuilder();
+        for (int i = 0; i < 5; i++) { // Generates 5 random numbers and store them in a string
+            randomNumbers.append(random.nextInt(9) + 1); // Generates numbers from 1 to 100
+        }
+        saveSession("Guest" + randomNumbers); // Save session with guest details
+
+        // Print welcome message
+        System.out.println("Welcome! Guest" + randomNumbers + "!");
     }
 
     /**
