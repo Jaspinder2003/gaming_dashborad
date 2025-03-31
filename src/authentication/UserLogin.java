@@ -48,8 +48,6 @@ public class UserLogin {
             System.out.println("No registered accounts found. Please register first."); //what do i even say?
             return;
         }
-
-        while (true) { // Loops until valid credentials are entered
             System.out.print("Enter your username: ");
             String username = scanner.nextLine();
 
@@ -57,25 +55,35 @@ public class UserLogin {
             String password = scanner.nextLine();
 
             if (accounts.containsKey(username) && accounts.get(username).equals(password)) { // Checks if credentials match
-                System.out.println("Login successful! Welcome, " + username + ".");
-                saveSession(username); // Saves the session
-                return;
+                if (isMFAEnabled(username)) {
+                    if (MultifactorAuthentication.startMFAProcess(scanner, username)){
+                        System.out.println("Login successful! Welcome, " + username + ".");
+                        saveSession(username); // Saves the session
+                    }
+                    else {
+                        System.out.println("Login failed.");
+                    }
+                }
+                else {
+                    System.out.println("Login successful! Welcome, " + username + ".");
+                    saveSession(username); // Saves the session
+                }
             } else {
-                System.out.println("Invalid username or password. Please try again.");
+                // calls FailedLogin
+                FailedLogin loginManager = new FailedLogin();
+                FailedLogin.AuthResult result = loginManager.authenticate(username, password);
+                System.out.println(result.getMessage());
             }
-        }
     }
 
-    // Handles guest login by saving a session under the name "Guest".
+    // Handles guest login by saving a session under the name "Guest" + randomNumber.
     private static void guestLogin() {
         Random random = new Random();
         StringBuilder randomNumbers = new StringBuilder();
         for (int i = 0; i < 5; i++) { // Generates 5 random numbers and store them in a string
-            randomNumbers.append(random.nextInt(9) + 1); // Generates numbers from 1 to 100
+            randomNumbers.append(random.nextInt(9) + 1); // Generates numbers from 1 to 9
         }
         saveSession("Guest" + randomNumbers); // Save session with guest details
-
-        // Print welcome message
         System.out.println("Welcome! Guest" + randomNumbers + "!");
     }
 
@@ -117,5 +125,22 @@ public class UserLogin {
         } catch (IOException e) {
             System.out.println("Error saving session: " + e.getMessage());
         }
+    }
+    /**
+     * Checks if MFA is enabled for a given username.
+     */
+    private static boolean isMFAEnabled(String username) {
+        try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts.length > 3 && parts[0].equals(username)) {
+                    return parts[3].trim().equalsIgnoreCase("true");
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading the account database: " + e.getMessage());
+        }
+        return false; // Defaults to no MFA if there's an error or no match
     }
 }
