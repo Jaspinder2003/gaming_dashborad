@@ -128,18 +128,18 @@ public class ProfileEditor {
                             break;
                         }
 
-                        // MFA Verification (no password)
+
                         MultifactorAuthentication mfa = new MultifactorAuthentication();
                         if (!mfa.startMFAProcess(scanner, username)) {
                             System.out.println("MFA verification failed. Deletion aborted.");
                             break;
                         }
 
-                        // Use original AccountDeletion class (modified for MFA)
                         boolean deleted = new AccountDeletion().deleteAccount(username, details[0]);
                         if (deleted) {
                             System.out.println("Account deleted. Goodbye!");
-                            return; // Exit program
+                            UserLogout.logout();
+                            return;
                         } else {
                             System.out.println("Deletion failed. Account not found.");
                         }
