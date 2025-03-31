@@ -19,7 +19,6 @@ public class Player {
     List<Piece> capturedPieces;
     int materialAdvantage;
     Piece selection;
-    Piece movedPiece;
     List<Square> moveOptions;
     List<Square> attackedSquares;
     boolean promotingPawn;
@@ -64,15 +63,16 @@ public class Player {
     private void move() {
         Square destination = clickedSquare;
         Piece capturedPiece = clickedPiece;
-        movedPiece = selection;
+        Piece movedPiece = selection;
         selection = null;
         king.attacker = null;
 
         if (capturedPiece != null) {
             capturedPieces.add(capturedPiece);
-            capturedPiece.position = null;
             materialAdvantage += capturedPiece.value;
             opponent.materialAdvantage -= capturedPiece.value;
+            if (capturedPiece == kingSideRook) kingSideRook.captured = true;
+            else if (capturedPiece == queenSideRook) queenSideRook.captured = true;
         }
 
         game.boardLayout.remove(movedPiece.position);
@@ -80,13 +80,13 @@ public class Player {
         movedPiece.position = destination;
 
         if (movedPiece == king && !king.hasMoved) {
-            if (destination == kingSideRook.castleKingDest) {
+            if (destination == kingSideRook.kingCastleDest) {
                 game.boardLayout.remove(kingSideRook.position);
                 game.boardLayout.put(kingSideRook.castleDest, kingSideRook);
                 kingSideRook.position = kingSideRook.castleDest;
                 kingSideRook.hasMoved = true;
             }
-            if (destination == queenSideRook.castleKingDest) {
+            if (destination == queenSideRook.kingCastleDest) {
                 game.boardLayout.remove(queenSideRook.position);
                 game.boardLayout.put(queenSideRook.castleDest, queenSideRook);
                 queenSideRook.position = queenSideRook.castleDest;
@@ -99,7 +99,7 @@ public class Player {
             if (!r.hasMoved) r.hasMoved = true;
         }
 
-        updateAttackedSquares();
+        updateAttackedSquares(movedPiece);
         opponent.updateMoveOptions();
 
         if (opponent.moveOptions.isEmpty()) {
@@ -142,15 +142,14 @@ public class Player {
         // else handle invalid pieceType
     }
 
-    public void updateAttackedSquares() {
+    public void updateAttackedSquares(Piece movedPiece) {
         attackedSquares.clear();
 
-        for (Piece piece : opponent.pieces) {
-            piece.pinner = null;
-        }
+        for (Piece piece : opponent.pieces) piece.pinLine = null;
 
         for (Piece piece : pieces) {
-            piece.updateAttackedSquares();
+            if (piece instanceof PinnerPiece || piece == movedPiece) piece.updateAttackedSquares();
+
             for (Square square : piece.attackedSquares) {
                 if (!attackedSquares.contains(square)) attackedSquares.add(square);
             }

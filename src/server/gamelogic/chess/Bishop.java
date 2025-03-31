@@ -22,19 +22,12 @@ public class Bishop extends PinnerPiece {
     public void updateMoveOptions() {
         moveOptions.clear();
 
+        if (pinLine != null && (pinLine.equals("R") || pinLine.equals("F"))) return;
+
         int i;
         boolean pieceReached;
 
-        if (pinner == null || pinner.pinLine.equals("LH")) {
-            // Find move options for the diagonal direction characterized by decreasing rank and file
-            i = 1;
-            pieceReached = false;
-            while ((position.rankIndex - i >= 0) && (position.fileIndex - i >= 0) && !pieceReached) {
-                Square possibleMoveOption = ChessGame.BOARD[position.rankIndex - i][position.fileIndex - i];
-                pieceReached = processPossibleMoveOption(possibleMoveOption);
-                i++;
-            }
-
+        if (pinLine == null || pinLine.equals("LH")) {
             // Find move options for the diagonal direction characterized by increasing rank and file
             i = 1;
             pieceReached = false;
@@ -43,9 +36,18 @@ public class Bishop extends PinnerPiece {
                 pieceReached = processPossibleMoveOption(possibleMoveOption);
                 i++;
             }
+
+            // Find move options for the diagonal direction characterized by decreasing rank and file
+            i = 1;
+            pieceReached = false;
+            while ((position.rankIndex - i >= 0) && (position.fileIndex - i >= 0) && !pieceReached) {
+                Square possibleMoveOption = ChessGame.BOARD[position.rankIndex - i][position.fileIndex - i];
+                pieceReached = processPossibleMoveOption(possibleMoveOption);
+                i++;
+            }
         }
 
-        if (pinner == null || pinner.pinLine.equals("RF")) {
+        if (pinLine == null || pinLine.equals("RF")) {
             // Find move options for the diagonal direction characterized by increasing rank and decreasing file
             i = 1;
             pieceReached = false;
@@ -77,7 +79,7 @@ public class Bishop extends PinnerPiece {
         } else {
             if (pieceOnSquare == null) {
                 if (player.king.attacker instanceof PinnerPiece p) {
-                    if (p.squareToAttackLine.get(possibleMoveOption).equals(p.pinLine)) {
+                    if (p.kingAttackLine.equals(p.squareToAttackLine.get(possibleMoveOption))) {
                         moveOptions.add(possibleMoveOption);
                     }
                 }
@@ -91,97 +93,112 @@ public class Bishop extends PinnerPiece {
     @Override
     public void updateAttackedSquares() {
         attackedSquares.clear();
+        int i;
+        Piece firstPieceReached;
+        Piece secondPieceReached;
+
+        // Find attacked squares for the diagonal direction characterized by increasing rank and file
+        i = 1;
+        firstPieceReached = null;
+        while (position.rankIndex + i < 8 && position.fileIndex + i < 8 && firstPieceReached == null) {
+            Square attackedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
+            attackedSquares.add(attackedSquare);
+            squareToAttackLine.put(attackedSquare, "LH");
+            firstPieceReached = player.game.boardLayout.get(attackedSquare);
+            i++;
+        }
+        if (firstPieceReached == player.opponent.king) {
+            player.opponent.king.attacker = this;
+            kingAttackLine = "LH";
+        } else if (firstPieceReached != null && firstPieceReached.player == player.opponent){
+            // Figure out if first piece reached is pinned to king
+            secondPieceReached = null;
+            while (position.rankIndex + i < 8 && position.fileIndex + 1 < 8 && secondPieceReached == null) {
+                Square inspectedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
+                secondPieceReached = player.game.boardLayout.get(inspectedSquare);
+                i++;
+            }
+            if (secondPieceReached == player.opponent.king) {
+                firstPieceReached.pinLine = "LH";
+            }
+        }
 
         // Find attacked squares for the diagonal direction characterized by decreasing rank and file
-        int i = 1;
-        Piece firstPieceReached = null;
-        Piece secondPieceReached = null;
-        while (position.rankIndex - i >= 0 && position.fileIndex - i >= 0 && firstPieceReached != player.opponent.king && secondPieceReached == null) {
-            Square inspectedSquare = ChessGame.BOARD[position.rankIndex-i][position.fileIndex-i];
-            if (firstPieceReached == null) {
-                attackedSquares.add(inspectedSquare);
-                squareToAttackLine.put(inspectedSquare, "LH");
-                firstPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (firstPieceReached == player.opponent.king) {
-                    player.opponent.king.attacker = this;
-                }
-            } else {
-                secondPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (secondPieceReached == player.opponent.king) {
-                    firstPieceReached.pinner = this;
-                    pinLine = "LH";
-                }
-            }
+        i = 1;
+        firstPieceReached = null;
+        while (position.rankIndex - i >= 0 && position.fileIndex - i >= 0 && firstPieceReached == null) {
+            Square attackedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
+            attackedSquares.add(attackedSquare);
+            squareToAttackLine.put(attackedSquare, "LH");
+            firstPieceReached = player.game.boardLayout.get(attackedSquare);
             i++;
+        }
+        if (firstPieceReached == player.opponent.king) {
+            player.opponent.king.attacker = this;
+            kingAttackLine = "LH";
+        } else if (firstPieceReached != null && firstPieceReached.player == player.opponent){
+            // Figure out if first piece reached is pinned to king
+            secondPieceReached = null;
+            while (position.rankIndex - i >= 0 && position.fileIndex - i >= 0 && secondPieceReached == null) {
+                Square inspectedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
+                secondPieceReached = player.game.boardLayout.get(inspectedSquare);
+                i++;
+            }
+            if (secondPieceReached == player.opponent.king) {
+                firstPieceReached.pinLine = "LH";
+            }
         }
 
         // Find attacked squares for the diagonal direction characterized by increasing rank and decreasing file
         i = 1;
         firstPieceReached = null;
-        secondPieceReached = null;
-        while (position.rankIndex + i < 8 && position.fileIndex - i >= 0 && firstPieceReached != player.opponent.king && secondPieceReached == null) {
-            Square inspectedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
-            if (firstPieceReached == null) {
-                attackedSquares.add(inspectedSquare);
-                squareToAttackLine.put(inspectedSquare, "RF");
-                firstPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (firstPieceReached == player.opponent.king) {
-                    player.opponent.king.attacker = this;
-                }
-            } else {
-                secondPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (secondPieceReached == player.opponent.king) {
-                    firstPieceReached.pinner = this;
-                    pinLine = "RF";
-                }
-            }
+        while (position.rankIndex + i < 8 && position.fileIndex - i >= 0 && firstPieceReached == null) {
+            Square attackedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
+            attackedSquares.add(attackedSquare);
+            squareToAttackLine.put(attackedSquare, "RF");
+            firstPieceReached = player.game.boardLayout.get(attackedSquare);
             i++;
         }
-
-        // Find attacked squares for the diagonal direction characterized by increasing rank and file
-        i = 1;
-        firstPieceReached = null;
-        secondPieceReached = null;
-        while (position.rankIndex + i < 8 && position.fileIndex + i < 8 && firstPieceReached != player.opponent.king && secondPieceReached == null) {
-            Square inspectedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex + i];
-            if (firstPieceReached == null) {
-                attackedSquares.add(inspectedSquare);
-                squareToAttackLine.put(inspectedSquare, "LH");
-                firstPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (firstPieceReached == player.opponent.king) {
-                    player.opponent.king.attacker = this;
-                }
-            } else {
+        if (firstPieceReached == player.opponent.king) {
+            player.opponent.king.attacker = this;
+            kingAttackLine = "RF";
+        } else if (firstPieceReached != null && firstPieceReached.player == player.opponent){
+            // Figure out if first piece reached is pinned to king
+            secondPieceReached = null;
+            while (position.rankIndex + i < 8 && position.fileIndex - i >= 0 && secondPieceReached == null) {
+                Square inspectedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
                 secondPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (secondPieceReached == player.opponent.king) {
-                    firstPieceReached.pinner = this;
-                    pinLine = "LH";
-                }
+                i++;
             }
-            i++;
+            if (secondPieceReached == player.opponent.king) {
+                firstPieceReached.pinLine = "RF";
+            }
         }
 
         // Find attacked squares for the diagonal direction characterized by decreasing rank and increasing file
         i = 1;
         firstPieceReached = null;
-        secondPieceReached = null;
-        while (position.rankIndex - i >= 0 && position.fileIndex + 1 < 8 && firstPieceReached != player.opponent.king && secondPieceReached == null) {
-            Square inspectedSquare = ChessGame.BOARD[position.rankIndex - i][position.fileIndex + i];
-            if (firstPieceReached == null) {
-                attackedSquares.add(inspectedSquare);
-                squareToAttackLine.put(inspectedSquare, "RF");
-                firstPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (firstPieceReached == player.opponent.king) {
-                    player.opponent.king.attacker = this;
-                }
-            } else {
-                secondPieceReached = player.game.boardLayout.get(inspectedSquare);
-                if (secondPieceReached == player.opponent.king) {
-                    firstPieceReached.pinner = this;
-                    pinLine = "RF";
-                }
-            }
+        while (position.rankIndex - i >= 0 && position.fileIndex + i < 8 && firstPieceReached == null) {
+            Square attackedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
+            attackedSquares.add(attackedSquare);
+            squareToAttackLine.put(attackedSquare, "RF");
+            firstPieceReached = player.game.boardLayout.get(attackedSquare);
             i++;
+        }
+        if (firstPieceReached == player.opponent.king) {
+            player.opponent.king.attacker = this;
+            kingAttackLine = "RF";
+        } else if (firstPieceReached != null && firstPieceReached.player == player.opponent) {
+            // Figure out if first piece reached is pinned to king
+            secondPieceReached = null;
+            while (position.rankIndex - i >= 0 && position.fileIndex + i < 8 && secondPieceReached == null) {
+                Square inspectedSquare = ChessGame.BOARD[position.rankIndex + i][position.fileIndex - i];
+                secondPieceReached = player.game.boardLayout.get(inspectedSquare);
+                i++;
+            }
+            if (secondPieceReached == player.opponent.king) {
+                firstPieceReached.pinLine = "RF";
+            }
         }
     }
 }
