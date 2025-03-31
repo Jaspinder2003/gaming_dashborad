@@ -4,7 +4,7 @@ import java.io.*;
 import java.util.*;
 
 public class UserLogout {
-    private static final String SESSION_FILE = "session.csv"; // stores active user sessions
+    public static final String SESSION_FILE = "session.csv"; // stores active user sessions
 
     public static void main(String[] args) {
         logout(); // Initiates logout process
@@ -47,7 +47,7 @@ public class UserLogout {
      * Retrieves the list of currently logged-in users from the session file.
      * @return List of usernames currently logged in.
      */
-    private static List<String> getSessionUsers() {
+    public static List<String> getSessionUsers() {
         List<String> sessionUsers = new ArrayList<>();
         File file = new File(SESSION_FILE);
 
@@ -73,7 +73,7 @@ public class UserLogout {
      * Removes the specified user from the session file, effectively logging them out.
      * @param username The username to be removed from the session.
      */
-    private static void clearSession(String username) {
+    public static void clearSession(String username) {
         File file = new File(SESSION_FILE);
         if (!file.exists()) {
             return;
@@ -96,7 +96,8 @@ public class UserLogout {
         }
     }
 
-    private static void redirectToLogin() {
+    public static void redirectToLogin() {
         System.out.println("Redirecting to the login page");
+        UserLogin.main(null);
     }
 }
