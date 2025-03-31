@@ -4,8 +4,8 @@ import java.io.*;
 import java.util.*;
 
 public class UserLogin {
-    private static final String FILE_NAME = "accounts.csv"; // Stores registered user credentials
-    private static final String SESSION_FILE = "session.csv"; // Stores session data
+    public static final String FILE_NAME = "accounts.csv"; // Stores registered user credentials
+    public static final String SESSION_FILE = "session.csv"; // Stores session data
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -41,7 +41,7 @@ public class UserLogin {
      * Handles user login by verifying credentials from the accounts.csv file.
      * @param scanner Scanner object for user input.
      */
-    private static void login(Scanner scanner) {
+    public static void login(Scanner scanner) {
         Map<String, String> accounts = loadAccounts();
 
         if (accounts.isEmpty()) {
@@ -77,7 +77,7 @@ public class UserLogin {
     }
 
     // Handles guest login by saving a session under the name "Guest" + randomNumber.
-    private static void guestLogin() {
+    public static void guestLogin() {
         Random random = new Random();
         StringBuilder randomNumbers = new StringBuilder();
         for (int i = 0; i < 5; i++) { // Generates 5 random numbers and store them in a string
@@ -91,7 +91,7 @@ public class UserLogin {
      * Loads user accounts from the accounts.csv file into a HashMap.
      * @return Map containing usernames as keys and passwords as values.
      */
-    private static Map<String, String> loadAccounts() {
+    public static Map<String, String> loadAccounts() {
         Map<String, String> accounts = new HashMap<>();
         File file = new File(FILE_NAME);
 
@@ -119,7 +119,7 @@ public class UserLogin {
      * Saves the username of the logged-in user to the session file.
      * @param username: The username to be saved in the session.
      */
-    private static void saveSession(String username) {
+    public static void saveSession(String username) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE, true))) {
             writer.write(username + "\n");
         } catch (IOException e) {
@@ -130,7 +130,7 @@ public class UserLogin {
      * Checks if MFA is enabled for a given username.
      * @param username: The username for which MFA id enabled or disabled.
      */
-    private static boolean isMFAEnabled(String username) {
+    public static boolean isMFAEnabled(String username) {
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
             String line;
             while ((line = br.readLine()) != null) {
