@@ -54,23 +54,19 @@ public class ProfileEditor {
                 System.out.println("1. Change Username");
                 System.out.println("2. Change Email");
                 System.out.println("3. Change Password");
-                System.out.println("4. Exit");
+                System.out.println("4. Delete Account");
+                System.out.println("5. Enable Multifactor Authentication");
+                System.out.println("6. Exit");
                 System.out.print("Choose an option: ");
 
                 String choice = scanner.nextLine();
 
 
-                if (choice.equals("4")) {
+                if (choice.equals("6")) {
                     System.out.println("Goodbye!");
                     return;
                 }
 
-
-                MultifactorAuthentication mfa = new MultifactorAuthentication();
-                if (!mfa.startMFAProcess(scanner, username)) {
-                    System.out.println("MFA failed. Please try again");
-                    continue;
-                }
 
 
                 switch (choice) {
@@ -118,6 +114,34 @@ public class ProfileEditor {
                             } catch (IllegalArgumentException e) {
                                 System.out.println("Error: " + e.getMessage());
                             }
+                        }
+                        break;
+
+                    case "4":
+                        System.out.println("\n=== ACCOUNT DELETION ===");
+                        System.out.println("WARNING: This action is irreversible!");
+                        System.out.print("Type 'CONFIRM' to proceed: ");
+                        String confirmation = scanner.nextLine().trim();
+
+                        if (!confirmation.equals("CONFIRM")) {
+                            System.out.println("Deletion cancelled.");
+                            break;
+                        }
+
+                        // MFA Verification (no password)
+                        MultifactorAuthentication mfa = new MultifactorAuthentication();
+                        if (!mfa.startMFAProcess(scanner, username)) {
+                            System.out.println("MFA verification failed. Deletion aborted.");
+                            break;
+                        }
+
+                        // Use original AccountDeletion class (modified for MFA)
+                        boolean deleted = new AccountDeletion().deleteAccount(username, details[0]);
+                        if (deleted) {
+                            System.out.println("Account deleted. Goodbye!");
+                            return; // Exit program
+                        } else {
+                            System.out.println("Deletion failed. Account not found.");
                         }
                         break;
 
