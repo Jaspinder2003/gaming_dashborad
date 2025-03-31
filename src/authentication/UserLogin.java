@@ -117,7 +117,7 @@ public class UserLogin {
 
     /**
      * Saves the username of the logged-in user to the session file.
-     * @param username The username to be saved in the session.
+     * @param username: The username to be saved in the session.
      */
     private static void saveSession(String username) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE, true))) {
@@ -128,6 +128,7 @@ public class UserLogin {
     }
     /**
      * Checks if MFA is enabled for a given username.
+     * @param username: The username for which MFA id enabled or disabled.
      */
     private static boolean isMFAEnabled(String username) {
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
