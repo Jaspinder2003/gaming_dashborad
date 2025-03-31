@@ -1,0 +1,24 @@
+Regular version is on src
+OOP Version is on src_oop
+
+Both have been tested and is working as of March 31st 2025
+
+if on windows terminal
+Dependencies java fx my java fx is on "C:\Program Files\Java\javafx-sdk-24\lib"
+
+First go to directory of server 
+cd "C:\Users\Lianne Bulong\Desktop\SENG 300 P2\src_oop" this is my directory
+
+
+Then TO COMPILE
+javac --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javafx.controls,javafx.fxml server/*.java
+
+
+Then to run load tester
+java --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javafx.controls,javafx.fxml server.TCPserverLoadTester
+
+To run server
+java server.TCPserver
+
+To run a client open a different terminal and put 
+java server.TCPclient
