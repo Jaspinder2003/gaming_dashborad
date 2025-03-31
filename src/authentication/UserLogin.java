@@ -4,8 +4,8 @@ import java.io.*;
 import java.util.*;
 
 public class UserLogin {
-    private static final String FILE_NAME = "accounts.csv"; // Stores registered user credentials
-    private static final String SESSION_FILE = "session.csv"; // Stores session data
+    public static final String FILE_NAME = "accounts.csv"; // Stores registered user credentials
+    public static final String SESSION_FILE = "session.csv"; // Stores session data
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -41,42 +41,57 @@ public class UserLogin {
      * Handles user login by verifying credentials from the accounts.csv file.
      * @param scanner Scanner object for user input.
      */
-    private static void login(Scanner scanner) {
+    public static void login(Scanner scanner) {
         Map<String, String> accounts = loadAccounts();
 
         if (accounts.isEmpty()) {
             System.out.println("No registered accounts found. Please register first."); //what do i even say?
             return;
         }
-
-        while (true) { // Loops until valid credentials are entered
             System.out.print("Enter your username: ");
             String username = scanner.nextLine();
 
             System.out.print("Enter your password: ");
             String password = scanner.nextLine();
 
-            if (accounts.containsKey(username) && PasswordHasher.verifyPassword(password, accounts.get(username))) { // Checks if credentials match
-                System.out.println("Login successful! Welcome, " + username + ".");
-                saveSession(username); // Saves the session
-                return;
+            if (accounts.containsKey(username) && accounts.get(username).equals(password)) { // Checks if credentials match
+                if (isMFAEnabled(username)) {
+                    if (MultifactorAuthentication.startMFAProcess(scanner, username)){
+                        System.out.println("Login successful! Welcome, " + username + ".");
+                        saveSession(username); // Saves the session
+                    }
+                    else {
+                        System.out.println("Login failed.");
+                    }
+                }
+                else {
+                    System.out.println("Login successful! Welcome, " + username + ".");
+                    saveSession(username); // Saves the session
+                }
             } else {
-                System.out.println("Invalid username or password. Please try again.");
+                // calls FailedLogin
+                FailedLogin loginManager = new FailedLogin();
+                FailedLogin.AuthResult result = loginManager.authenticate(username, password);
+                System.out.println(result.getMessage());
             }
-        }
     }
 
-    // Handles guest login by saving a session under the name "Guest".
-    private static void guestLogin() {
-        System.out.println("Guest login successful!");
-        saveSession("Guest");//temp
+    // Handles guest login by saving a session under the name "Guest" + randomNumber.
+    public static void guestLogin() {
+        Random random = new Random();
+        StringBuilder randomNumbers = new StringBuilder();
+        for (int i = 0; i < 5; i++) { // Generates 5 random numbers and store them in a string
+            randomNumbers.append(random.nextInt(9) + 1); // Generates numbers from 1 to 9
+        }
+        saveSession("Guest" + randomNumbers); // Save session with guest details
+        System.out.println("Welcome! Guest" + randomNumbers + "!");
     }
 
     /**
      * Loads user accounts from the accounts.csv file into a HashMap.
      * @return Map containing usernames as keys and passwords as values.
      */
-    private static Map<String, String> loadAccounts() {
+    public static Map<String, String> loadAccounts() {
         Map<String, String> accounts = new HashMap<>();
         File file = new File(FILE_NAME);
 
@@ -102,13 +117,31 @@ public class UserLogin {
 
     /**
      * Saves the username of the logged-in user to the session file.
-     * @param username The username to be saved in the session.
+     * @param username: The username to be saved in the session.
      */
-    private static void saveSession(String username) {
+    public static void saveSession(String username) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE, true))) {
             writer.write(username + "\n");
         } catch (IOException e) {
             System.out.println("Error saving session: " + e.getMessage());
         }
+    }
+    /**
+     * Checks if MFA is enabled for a given username.
+     * @param username: The username for which MFA id enabled or disabled.
+     */
+    public static boolean isMFAEnabled(String username) {
+        try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts.length > 3 && parts[0].equals(username)) {
+                    return parts[3].trim().equalsIgnoreCase("true");
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading the account database: " + e.getMessage());
+        }
+        return false; // Defaults to no MFA if there's an error or no match
     }
 }
