@@ -56,7 +56,7 @@ public class UserLogin {
             System.out.print("Enter your password: ");
             String password = scanner.nextLine();
 
-            if (accounts.containsKey(username) && accounts.get(username).equals(password)) { // Checks if credentials match
+            if (accounts.containsKey(username) && PasswordHasher.verifyPassword(password, accounts.get(username))) { // Checks if credentials match
                 System.out.println("Login successful! Welcome, " + username + ".");
                 saveSession(username); // Saves the session
                 return;
