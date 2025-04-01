@@ -39,6 +39,7 @@ credentials.
 
 ## UserLogin
 #### login(Scanner scanner)
+
 -   Handles user login by verifying credentials from the accounts.csv file.
 -   _**Return Value Type:**_ void
 
@@ -61,3 +62,24 @@ credentials.
 
 -   Checks if Multi-Factor Authentication (MFA) is enabled for a given username.
 -   _**Return Value Type:**_ boolean
+
+## UserLogout
+#### logout()
+
+-   Handles the logout process, verifying the user’s identity and removing them from the session file.
+-   _**Return Value Type:**_ void
+
+#### getSessionUsers()
+
+-   Retrieves the list of currently logged-in users from the session file.
+-   _**Return Value Type:**_ List<String>
+
+#### clearSession(String username)
+
+-   Removes the specified user from the session file, effectively logging them out.
+-   _**Return Value Type:**_ void
+
+#### redirectToLogin()
+
+-   Redirects the user to the login page after logout.
+-   _**Return Value Type:**_ void
