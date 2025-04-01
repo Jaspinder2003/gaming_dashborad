@@ -142,8 +142,11 @@ public class AccountRegistrationCSV {
     private static void saveAccount(String username, String password, String email) throws IOException {
         // Open the file in append mode and write the account details
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME, true))) {
-            bw.write(username + "," + password + "," + email);
+            String hashed_password= PasswordHasher.generateStorablePassword(password);
+            bw.write(username + "," + hashed_password + "," + email);
             bw.newLine(); // Move to the next line for the next entry
         }
     }
+
+
 }
