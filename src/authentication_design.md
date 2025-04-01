@@ -36,3 +36,28 @@ then saves the new account.
 4) saveAccount(String username, String password, String email): Appends a new account to the CSV file with the given 
 credentials.
 ->  Called by createNewAccount(Scanner scanner) to permanently store the account after validation
+
+## UserLogin
+#### login(Scanner scanner)
+-   Handles user login by verifying credentials from the accounts.csv file.
+-   _**Return Value Type:**_ void
+
+#### guestLogin()
+
+-   Handles guest login by creating a temporary session under a randomly generated guest username.
+-   _**Return Value Type:**_ void
+
+#### loadAccounts()
+
+-   Loads user accounts from the accounts.csv file into a HashMap.
+-   _**Return Value Type:**_ Map<String, String>
+
+#### saveSession(String username)
+
+-   Saves the username of the logged-in user to the session file.
+-   _**Return Value Type:**_ void
+
+#### isMFAEnabled(String username)
+
+-   Checks if Multi-Factor Authentication (MFA) is enabled for a given username.
+-   _**Return Value Type:**_ boolean
