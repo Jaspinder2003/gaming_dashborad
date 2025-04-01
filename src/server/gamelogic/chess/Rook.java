@@ -30,7 +30,10 @@ public class Rook extends PinnerPiece {
             kingCastleDestIndex = 2;
             player.queenSideRook = this;
         }
+
         position = ChessGame.BOARD[rankIndex][fileIndex];
+        player.game.boardLayout.put(position, this);
+
         castleDest = ChessGame.BOARD[rankIndex][castleDestIndex];
         kingCastleDest = ChessGame.BOARD[rankIndex][kingCastleDestIndex];
     }
@@ -43,11 +46,13 @@ public class Rook extends PinnerPiece {
 
     @Override
     public void updateMoveOptions() {
-        // Update moveOptions
+        moveOptions.clear();
+        addGridWiseMoveOptions();
     }
 
     @Override
     public void updateAttackedSquares() {
-
+        attackedSquares.clear();
+        addGridWiseAttackLines();
     }
 }

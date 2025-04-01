@@ -1,7 +1,10 @@
 package server.gamelogic.chess;
 
+import java.util.List;
+
 public class King extends Piece {
     Piece attacker;
+    List<Square> opponentAttackedSquares;
     boolean hasMoved;
 
     public King(Player player) {
@@ -15,6 +18,7 @@ public class King extends Piece {
         else fileIndex = 7;
 
         position = ChessGame.BOARD[fileIndex][4];
+        player.game.boardLayout.put(position, this);
     }
 
     @Override
@@ -67,16 +71,16 @@ public class King extends Piece {
             if (!player.kingSideRook.hasMoved && !player.kingSideRook.captured &&
                     player.game.boardLayout.get(player.kingSideRook.castleDest) == null &&
                     player.game.boardLayout.get(player.kingSideRook.kingCastleDest) == null &&
-                    !player.opponent.attackedSquares.contains(player.kingSideRook.castleDest) &&
-                    !player.opponent.attackedSquares.contains(player.kingSideRook.kingCastleDest)) {
+                    !opponentAttackedSquares.contains(player.kingSideRook.castleDest) &&
+                    !opponentAttackedSquares.contains(player.kingSideRook.kingCastleDest)) {
                 moveOptions.add(player.kingSideRook.kingCastleDest);
             }
             if (!player.queenSideRook.hasMoved && !player.queenSideRook.captured &&
                     player.game.boardLayout.get(player.queenSideRook.castleDest) == null &&
                     player.game.boardLayout.get(player.queenSideRook.kingCastleDest) == null &&
                     player.game.boardLayout.get(ChessGame.BOARD[position.rankIndex][1]) == null &&
-                    !player.opponent.attackedSquares.contains(player.queenSideRook.castleDest) &&
-                    !player.opponent.attackedSquares.contains(player.queenSideRook.kingCastleDest)) {
+                    !opponentAttackedSquares.contains(player.queenSideRook.castleDest) &&
+                    !opponentAttackedSquares.contains(player.queenSideRook.kingCastleDest)) {
                 moveOptions.add(player.queenSideRook.kingCastleDest);
             }
         }
@@ -85,7 +89,7 @@ public class King extends Piece {
     private void processPossibleMoveOption(Square possibleMoveOption) {
         Piece pieceOnSquare = player.game.boardLayout.get(possibleMoveOption);
         if ((pieceOnSquare == null || pieceOnSquare.player == player.opponent)
-                && !player.opponent.attackedSquares.contains(possibleMoveOption))
+                && !opponentAttackedSquares.contains(possibleMoveOption))
             moveOptions.add(possibleMoveOption);
     }
 

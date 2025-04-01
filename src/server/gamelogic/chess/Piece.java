@@ -1,5 +1,6 @@
 package server.gamelogic.chess;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Piece implements IPiece{
@@ -16,12 +17,16 @@ public abstract class Piece implements IPiece{
 
     public Piece(Player player, int value) {
         this.player = player;
+        player.pieces.add(this);
         isWhite = player.playsForWhite;
         this.value = value;
+        moveOptions = new ArrayList<>();
+        attackedSquares = new ArrayList<>();
     }
 
     public Piece(Player player, int value, Square position) {
         this(player, value);
         this.position = position;
+        player.game.boardLayout.put(position, this);
     }
 }

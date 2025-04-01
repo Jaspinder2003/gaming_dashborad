@@ -19,11 +19,10 @@ public class Player {
     List<Piece> capturedPieces;
     int materialAdvantage;
     Piece selection;
-    List<Square> moveOptions;
-    List<Square> attackedSquares;
     boolean promotingPawn;
     Square clickedSquare;
     Piece clickedPiece;
+    boolean hasMoved;
 
     public Player(ChessGame game, boolean playsForWhite) {
         this.game = game;
@@ -32,7 +31,6 @@ public class Player {
         initializePieces();
         capturedPieces = new ArrayList<>();
         materialAdvantage = 0;
-        attackedSquares = new ArrayList<>();
     }
 
     public void processInput(ChessCommand input) {
@@ -53,7 +51,8 @@ public class Player {
         clickedPiece = game.boardLayout.get(clickedSquare);
 
         if (selection != null && selection.moveOptions.contains(clickedSquare)) {
-            if (selection instanceof Pawn p && clickedSquare.rankIndex == 7) promotingPawn = true;
+            if (selection instanceof Pawn && clickedSquare.rankIndex == 7) promotingPawn = true;
+            // Return instruction prompting for piece type selection for pawn promotion
             else move();
         }
         else if ((clickedPiece != null) && pieces.contains(clickedPiece)) select();
@@ -99,28 +98,35 @@ public class Player {
             if (!r.hasMoved) r.hasMoved = true;
         }
 
-        updateAttackedSquares(movedPiece);
-        opponent.updateMoveOptions();
+        if (hasMoved) {
+            updateAttackedSquares(movedPiece);
+            opponent.updateMoveOptions();
 
-        if (opponent.moveOptions.isEmpty()) {
-            if (opponent.king.attacker != null) {
-                // Checkmate
-            } else {
-                // Draw
+            if (opponent.hasMoveOptions()) game.activePlayer = opponent;
+            else {
+                if (opponent.king.attacker != null) {
+                    // Checkmate
+                } else {
+                    // Draw
+                }
             }
-        } else game.activePlayer = opponent;
+        } else {
+            hasMoved = true;
+            if (opponent.hasMoved) opponent.updateMoveOptions();
+            game.activePlayer = opponent;
+        }
     }
 
     private void select() {
         this.selection = clickedPiece;
         // Create select instruction
-        // Send select instruction through socket that represents player's connection
+        // Return select instruction for sending through socket that represents player's connection
     }
 
     private void deselect() {
         selection = null;
         // Create deselect instruction
-        // Send deselect instruction through socket that represents player's connection
+        // Return deselect instruction for sending through socket that represents player's connection
     }
 
     private void promotePawn(char pieceType) {
@@ -128,7 +134,6 @@ public class Player {
         if ((type == Queen.class) || (type == Rook.class) || (type == Knight.class) || (type == Bishop.class)) {
             try {
                 Piece newPiece = type.getDeclaredConstructor(Player.class, Square.class).newInstance(this, selection.position);
-                game.boardLayout.put(selection.position, newPiece);
                 pieces.remove(selection);
                 pieces.add(newPiece);
                 selection = newPiece;
@@ -142,7 +147,8 @@ public class Player {
         // else handle invalid pieceType
     }
 
-    public void updateAttackedSquares(Piece movedPiece) {
+    protected void updateAttackedSquares(Piece movedPiece) {
+        List<Square> attackedSquares = opponent.king.opponentAttackedSquares;
         attackedSquares.clear();
 
         for (Piece piece : opponent.pieces) piece.pinLine = null;
@@ -156,14 +162,15 @@ public class Player {
         }
     }
 
-    public void updateMoveOptions() {
-        moveOptions.clear();
+    protected void updateMoveOptions() {
+        for (Piece piece : pieces) piece.updateMoveOptions();
+    }
+
+    protected boolean hasMoveOptions() {
         for (Piece piece : pieces) {
-            piece.updateMoveOptions();
-            for (Square square : piece.moveOptions) {
-                if (!moveOptions.contains(square)) moveOptions.add(square);
-            }
+            if (!piece.moveOptions.isEmpty()) return true;
         }
+        return false;
     }
 
     public void initializePieces() {

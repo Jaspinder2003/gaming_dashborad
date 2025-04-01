@@ -4,18 +4,39 @@ public class Knight extends Piece {
 
     public Knight(Player player, boolean isOnKingsSide) {
         super(player,3);
-        if (isWhite) {
-            if (isOnKingsSide) position = ChessGame.BOARD[0][6];
-            else position = ChessGame.BOARD[0][1];
-        }
-        else {
-            if (isOnKingsSide) position = ChessGame.BOARD[7][6];
-            else position = ChessGame.BOARD[7][1];
-        }
+
+        int rankIndex;
+        int fileIndex;
+
+        if (isWhite) rankIndex = 0;
+        else rankIndex = 7;
+
+        if (isOnKingsSide) fileIndex = 6;
+        else fileIndex = 1;
+
+        position = ChessGame.BOARD[rankIndex][fileIndex];
+        player.game.boardLayout.put(position, this);
+
+        initializeMoveOptions();
     }
 
     public Knight(Player player, Square position) {
         super(player,3, position);
+    }
+
+    protected void initializeMoveOptions() {
+        Square lowFileOption;
+        Square highFileOption;
+        int rankIndex;
+
+        if (isWhite) rankIndex = position.rankIndex + 2;
+        else rankIndex = position.rankIndex - 2;
+
+        lowFileOption = ChessGame.BOARD[rankIndex][position.fileIndex - 1];
+        highFileOption = ChessGame.BOARD[rankIndex][position.fileIndex + 1];
+
+        moveOptions.add(lowFileOption);
+        moveOptions.add(highFileOption);
     }
 
     @Override
@@ -84,45 +105,62 @@ public class Knight extends Piece {
     public void updateAttackedSquares() {
         attackedSquares.clear();
         Square attackedSquare;
+        Piece pieceOnSquare;
 
         if (position.rankIndex + 2 < 8 && position.fileIndex + 1 < 8) {
             attackedSquare = ChessGame.BOARD[position.rankIndex + 2][position.fileIndex + 1];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
 
         if (position.rankIndex + 1 < 8 && position.fileIndex + 2 < 8) {
             attackedSquare = ChessGame.BOARD[position.rankIndex + 1][position.fileIndex + 2];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
 
         if (position.rankIndex - 2 >= 0 && position.fileIndex - 1 >= 0) {
             attackedSquare = ChessGame.BOARD[position.rankIndex - 2][position.fileIndex - 1];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
 
         if (position.rankIndex - 1 >= 0 && position.fileIndex - 2 >= 0) {
             attackedSquare = ChessGame.BOARD[position.rankIndex - 1][position.fileIndex - 2];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
 
         if (position.rankIndex + 2 < 8 && position.fileIndex - 1 >= 0) {
             attackedSquare = ChessGame.BOARD[position.rankIndex + 2][position.fileIndex - 1];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
 
         if (position.rankIndex + 1 < 8 && position.fileIndex - 2 >= 0) {
             attackedSquare = ChessGame.BOARD[position.rankIndex + 1][position.fileIndex - 2];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
 
         if (position.rankIndex - 2 >= 0 && position.fileIndex + 1 < 8) {
             attackedSquare = ChessGame.BOARD[position.rankIndex - 2][position.fileIndex + 1];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
 
         if (position.rankIndex - 1 >= 0 && position.fileIndex + 2 < 8) {
             attackedSquare = ChessGame.BOARD[position.rankIndex - 1][position.fileIndex + 2];
             attackedSquares.add(attackedSquare);
+            pieceOnSquare = player.game.boardLayout.get(attackedSquare);
+            if (pieceOnSquare == player.opponent.king) player.opponent.king.attacker = this;
         }
     }
 

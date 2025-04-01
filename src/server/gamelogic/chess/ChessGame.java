@@ -6,8 +6,7 @@ public class ChessGame {
     public static final Square[][] BOARD = new Square[8][8];
     public static final HashMap<String, Square> NAME_TO_SQUARE = new HashMap<>();
     public static final HashMap<Character, Class<? extends Piece>> SYMBOL_TO_PIECE = new HashMap<>();
-    final Player whitePlayer;
-    final Player blackPlayer;
+    public final PlayerPair players;
     public Player activePlayer;
     public HashMap<Square, Piece> boardLayout;
 
@@ -29,11 +28,9 @@ public class ChessGame {
     }
 
     public ChessGame() {
-        whitePlayer = new Player(this, true);
-        blackPlayer = new Player(this, false);
-        whitePlayer.opponent = blackPlayer;
-        blackPlayer.opponent = whitePlayer;
-        activePlayer = whitePlayer;
+        boardLayout = new HashMap<>();
+        players = new PlayerPair(this);
+        activePlayer = players.whitePlayer;
     }
 
     private static String findSquareName(int i, int j) {
