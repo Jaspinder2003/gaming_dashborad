@@ -83,3 +83,50 @@ credentials.
 
 -   Redirects the user to the login page after logout.
 -   _**Return Value Type:**_ void
+
+## ResetCredentials
+
+#### resetPassword(Scanner scanner)
+
+-   Resets the user's password after verifying their email.
+-   _**Return Value Type:**_ void
+
+#### resetUsername(Scanner scanner)
+
+-   Resets the user's username after verifying their email.
+-   _**Return Value Type:**_ void
+
+#### isValidPassword(String password)
+
+-   Checks if the provided password meets security requirements.
+-   _**Return Value Type:**_ boolean
+
+#### isUsernameTaken(List<String[]> accounts, String username)
+
+-   Checks if the provided username is already taken in the user database.
+-   _**Return Value Type:**_ boolean
+
+#### loadAccounts()
+
+-   Loads user accounts from the accounts.csv file.
+-   _**Return Value Type:**_ List<String[]>
+
+#### saveAccounts(List<String[]> accounts)
+
+-   Saves updated user account information back to the accounts.csv file.
+-   _**Return Value Type:**_ void
+
+#### findAccountByEmail(List<String[]> accounts, String email)
+
+-   Finds and retrieves a user account based on the provided email.
+-   _**Return Value Type:**_ String[]
+
+#### verifyEmailWithCode(Scanner scanner, String email)
+
+-   Simulates email verification by generating a one-time code and prompting the user for input.
+-   _**Return Value Type:**_ boolean
+
+#### generateOneTimeCode(int length)
+
+-   Generates a random numeric one-time code of a specified length.
+-   _**Return Value Type:**_ String
