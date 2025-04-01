@@ -12,7 +12,7 @@ public class AccountRegistrationCSV {
         System.out.println("Welcome!");
 
         // Loop to allow multiple account creations
-        while (true) {
+
             System.out.println("Do you want to create a new account? (yes/no)");
             String response = scanner.nextLine();
 
@@ -25,9 +25,9 @@ public class AccountRegistrationCSV {
                 }
             } else {
                 System.out.println("Exiting. Goodbye!");
-                break; // Exit the loop if the user doesn't want to register
+                ; // Exit the loop if the user doesn't want to register
             }
-        }
+
 
         scanner.close(); // Close the scanner resource
     }
@@ -38,25 +38,10 @@ public class AccountRegistrationCSV {
     public static void createNewAccount(Scanner scanner) throws IOException {
         // Load existing accounts from the CSV file into a map
         Map<String, String[]> accounts = loadAccounts();
-        int usernameAttempts = 0;
-        int passwordAttempts = 0;
-        int emailAttempts = 0;
-        while (true) {
+
             System.out.print("Enter Username: ");
             String username = scanner.nextLine();
 
-            // Check if the username is already taken & Allow for Loop over 3 times.
-            if (accounts.containsKey(username)) {
-                usernameAttempts++;
-                System.out.println("Error: Username already exists. Try again.");
-
-                if (usernameAttempts >= 3) {
-                    System.out.println("Too many failed attempts. Exiting account creation.");
-                    return; // Exit the method after 3 failed attempts
-                }
-
-                continue;
-            }
 
             System.out.println("Password Requirements:");
             System.out.println("- 8+ characters");
@@ -68,40 +53,34 @@ public class AccountRegistrationCSV {
             System.out.print("Verify Password: ");
             String verifyPassword = scanner.nextLine();
 
-            // Check if passwords match
-            if (!password.equals(verifyPassword)) {
-                System.out.println("Error: Passwords do not match. Try again.");
-                continue;
-            }
-
-            System.out.print("Enter Email: ");
+            System.out.print("Enter Email that includes @: ");
             String email = scanner.nextLine();
 
             boolean isValidEmail = email != null && !email.isEmpty() && email.contains("@");
 
-            if (!isValidEmail) {
-                emailAttempts++;
-                System.out.println("Error: Invalid Email Format. Try again.");
-
-                if (emailAttempts >= 3) {
-                    System.out.println("Too many failed attempts. Exiting account creation.");
-                    return; // Exit the method after 3 failed attempts
-                }
-
-                continue;
-            }
-
 
             // Save the new account to the CSV file
+        if( !accounts.containsKey(username) && isValidEmail ) {
             saveAccount(username, password, email);
             System.out.println("Account created successfully! Please login.");
-
-            usernameAttempts = 0;
-            passwordAttempts = 0;
-            emailAttempts = 0;
-            break; // Exit the loop after successful account creation
+        } else if (accounts.containsKey(username) && username != null) {
+            System.out.println("Error: Username already exists. Try again.");
+        } else if (!isValidEmail ) {
+            System.out.println("Error: Invalid Email Format. Try again.");
+        } else if (!password.equals(verifyPassword)) {
+            System.out.println("Error: Passwords Don't Match. Try again.");
+        } else if(!isProperPassword(password)){
+            System.out.println("Error: Please Input Password that matches requirements");
         }
+        }
+        // Exit the loop after successful account creation
+
+    private static boolean isProperPassword(String password) {
+        return password.length() >= 8 && password.matches(".*\\d.*") && password.matches(".*[A-Z].*") && !password.contains(" ");
     }
+
+
+
 
     /**
      * Reads the accounts from the CSV file and stores them in a map.
