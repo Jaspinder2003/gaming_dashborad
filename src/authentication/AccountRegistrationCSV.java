@@ -60,7 +60,7 @@ public class AccountRegistrationCSV {
 
 
             // Save the new account to the CSV file
-        if( !accounts.containsKey(username) && isValidEmail ) {
+        if( !accounts.containsKey(username) && isValidEmail && isProperPassword(password) && password.equals(verifyPassword) ) {
             saveAccount(username, password, email);
             System.out.println("Account created successfully! Please login.");
         } else if (accounts.containsKey(username) && username != null) {
