@@ -75,11 +75,9 @@ public class AccountRegistrationCSV {
         // Exit the loop after successful account creation
 
     private static boolean isProperPassword(String password) {
-        return password.length() >= 8 && password.matches(".*\\d.*") && password.matches(".*[A-Z].*") && !password.contains(" ");
+        return password.length() >= 8 && password.matches(".*\\d.*") && password.matches(".*[A-Z].*")
+                && !password.contains(" ") && password != null;
     }
-
-
-
 
     /**
      * Reads the accounts from the CSV file and stores them in a map.
