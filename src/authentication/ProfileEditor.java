@@ -11,7 +11,6 @@ public class ProfileEditor {
         this("accounts.csv"); // default filename
     }
 
-
     ProfileEditor(String fileName) {
         this.fileName = fileName;
         this.scanner = new Scanner(System.in);
@@ -61,13 +60,10 @@ public class ProfileEditor {
 
                 String choice = scanner.nextLine();
 
-
                 if (choice.equals("6")) {
                     System.out.println("Goodbye!");
                     return;
                 }
-
-
 
                 switch (choice) {
                     case "1":
@@ -128,10 +124,9 @@ public class ProfileEditor {
                             break;
                         }
 
-
                         MultifactorAuthentication mfa = new MultifactorAuthentication();
                         if (!mfa.startMFAProcess(scanner, username)) {
-                            System.out.println("MFA verification failed. Deletion aborted.");
+                            System.out.println("MFA verification failed.");
                             break;
                         }
 
@@ -145,9 +140,77 @@ public class ProfileEditor {
                         }
                         break;
 
+                    case "5":
+                        String currentMfaStatus = details.length > 2 ? details[2] : "disabled";
+
+                        System.out.println("\nCurrent MFA Status: " +
+                                (currentMfaStatus.equalsIgnoreCase("enabled") ? "ENABLED" : "DISABLED"));
+
+                        System.out.println("Would you like to:");
+                        System.out.println("1. Enable MFA");
+                        System.out.println("2. Disable MFA");
+                        System.out.println("3. Cancel");
+                        System.out.print("Choose an option: ");
+
+                        String mfaChoice = scanner.nextLine();
+
+                        switch (mfaChoice) {
+                            case "1":
+                                if (currentMfaStatus.equalsIgnoreCase("enabled")) {
+                                    System.out.println("MFA is already enabled!");
+                                } else {
+                                    MultifactorAuthentication mfa2 = new MultifactorAuthentication();
+                                    if (mfa2.startMFAProcess(scanner, username)) {
+                                        Map<String, String[]> accounts = loadAccounts();
+                                        String[] userDetails = accounts.get(username);
+
+                                        if (userDetails.length < 3) {
+                                            userDetails = Arrays.copyOf(userDetails, 3);
+                                        }
+
+                                        userDetails[2] = "enabled";
+                                        accounts.put(username, userDetails);
+                                        writeAllAccounts(accounts);
+
+                                        System.out.println("MFA has been successfully enabled!");
+                                        details = userDetails; // Update local details
+                                    } else {
+                                        System.out.println("MFA setup failed. Please try again.");
+                                    }
+                                }
+                                break;
+
+                            case "2":
+                                if (!currentMfaStatus.equalsIgnoreCase("enabled")) {
+                                    System.out.println("MFA is already disabled!");
+                                } else {
+                                    MultifactorAuthentication mfa2 = new MultifactorAuthentication();
+                                    if (mfa2.startMFAProcess(scanner, username)) {
+                                        Map<String, String[]> accounts = loadAccounts();
+                                        String[] userDetails = accounts.get(username);
+                                        userDetails[2] = "disabled";
+                                        accounts.put(username, userDetails);
+                                        writeAllAccounts(accounts);
+
+                                        System.out.println("MFA has been successfully disabled!");
+                                        details = userDetails; // Update local details
+                                    } else {
+                                        System.out.println("Verification failed. MFA remains enabled.");
+                                    }
+                                }
+                                break;
+
+                            case "3":
+                                System.out.println("MFA settings unchanged.");
+                                break;
+
+                            default:
+                                System.out.println("Invalid choice. MFA settings unchanged.");
+                        }
+                        break;
 
                     default:
-                        System.out.println("Invalid choice!");
+                        System.out.println("Invalid option. Please try again.");
                 }
             }
         } catch (IOException e) {
@@ -159,7 +222,7 @@ public class ProfileEditor {
 
     // Masking methods
     String getPassword() {
-        return "****";
+        return "********";
     }
 
     String getEmail(String email) {
@@ -175,7 +238,7 @@ public class ProfileEditor {
             return localPart.charAt(0) + "****@" + domain;
         } else if (localPart.length() > 1) {
             return localPart.charAt(0) + "****" +
-                    localPart.charAt(localPart.length()-1) + "@" + domain;
+                    localPart.charAt(localPart.length() - 1) + "@" + domain;
         }
         return "****";
     }
@@ -231,7 +294,19 @@ public class ProfileEditor {
     void writeAllAccounts(Map<String, String[]> accounts) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName))) {
             for (Map.Entry<String, String[]> entry : accounts.entrySet()) {
-                bw.write(entry.getKey() + "," + entry.getValue()[0] + "," + entry.getValue()[1]);
+                String username = entry.getKey();
+                String[] details = entry.getValue();
+                // Ensure we have at least 3 elements (password, email, mfa)
+                if (details.length < 3) {
+                    details = Arrays.copyOf(details, 3);
+                    details[2] = "disabled"; // default MFA value
+                }
+                bw.write(String.join(",",
+                        username,
+                        details[0], // password
+                        details[1], // email
+                        details[2]  // mfa status
+                ));
                 bw.newLine();
             }
         }
@@ -251,7 +326,13 @@ public class ProfileEditor {
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split(",");
                 if (parts.length >= 3) {
-                    accounts.put(parts[0], new String[]{parts[1], parts[2]});
+                    String username = parts[0];
+                    String[] details = new String[]{
+                            parts[1], // password
+                            parts[2],  // email
+                            parts.length > 3 ? parts[3] : "disabled" // mfa status
+                    };
+                    accounts.put(username, details);
                 }
             }
         }
