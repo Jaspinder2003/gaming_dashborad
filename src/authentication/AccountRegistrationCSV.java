@@ -58,7 +58,6 @@ public class AccountRegistrationCSV {
 
             boolean isValidEmail = email != null && !email.isEmpty() && email.contains("@");
 
-
             // Save the new account to the CSV file
         if( !accounts.containsKey(username) && isValidEmail && isProperPassword(password) && password.equals(verifyPassword) ) {
             saveAccount(username, password, email);
