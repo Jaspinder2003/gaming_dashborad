@@ -286,7 +286,7 @@ public class ProfileEditor {
         String[] details = accounts.get(username);
         if (details == null) throw new IllegalArgumentException("User not found");
 
-        details[0] = newPassword;
+        details[0] = PasswordHasher.generateStorablePassword(newPassword);
         writeAllAccounts(accounts);
     }
 
