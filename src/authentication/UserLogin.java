@@ -72,6 +72,7 @@ public class UserLogin {
                 }
             } else {
                 // calls FailedLogin
+                System.out.println("Invalid password. Please try again.");
                 FailedLogin.main(username);
             }
     }
