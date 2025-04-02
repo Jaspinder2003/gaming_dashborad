@@ -25,9 +25,8 @@ public class FailedLogin {
             System.out.println(result.getMessage());
 
             // Check if login was successful
-            if (result.isSuccess()) {
-                loggedIn = true;
-            } else if (result.getMessage().contains("Account locked")) {
+            if (result.isSuccess()) loggedIn = true;
+            else if (result.getMessage().contains("Account locked")) {
                 // If account is locked, exit the loop
                 break;
             }
