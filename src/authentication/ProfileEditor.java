@@ -58,9 +58,10 @@ public class ProfileEditor {
                 System.out.println("6. Exit");
                 System.out.print("Choose an option: ");
 
-                String choice = scanner.nextLine();
+                String choice = scanner.nextLine().trim();
+                Integer choiceInt = Integer.parseInt(choice);
 
-                if (choice.equals("6") || !choice.equals("1-6")) {
+                if (choice.equals("6") || (choiceInt > 5) || (choiceInt < 1)) {
                     System.out.println("Goodbye!");
                     return;
                 }
@@ -159,7 +160,7 @@ public class ProfileEditor {
                                 if (currentMfaStatus.equalsIgnoreCase("enabled")) {
                                     System.out.println("MFA is already enabled!");
                                 } else {
-                                    MultifactorAuthentication mfa2 = new MultifactorAuthentication();
+                                    authentication.MultifactorAuthentication mfa2 = new authentication.MultifactorAuthentication();
                                     if (mfa2.startMFAProcess(scanner, username)) {
                                         Map<String, String[]> accounts = loadAccounts();
                                         String[] userDetails = accounts.get(username);
@@ -184,7 +185,7 @@ public class ProfileEditor {
                                 if (!currentMfaStatus.equalsIgnoreCase("enabled")) {
                                     System.out.println("MFA is already disabled!");
                                 } else {
-                                    MultifactorAuthentication mfa2 = new MultifactorAuthentication();
+                                    authentication.MultifactorAuthentication mfa2 = new MultifactorAuthentication();
                                     if (mfa2.startMFAProcess(scanner, username)) {
                                         Map<String, String[]> accounts = loadAccounts();
                                         String[] userDetails = accounts.get(username);
@@ -286,7 +287,7 @@ public class ProfileEditor {
         String[] details = accounts.get(username);
         if (details == null) throw new IllegalArgumentException("User not found");
 
-        details[0] = PasswordHasher.generateStorablePassword(newPassword);
+        details[0] = authentication.PasswordHasher.generateStorablePassword(newPassword);
         writeAllAccounts(accounts);
     }
 
