@@ -31,7 +31,7 @@ public class ResetCredentials {
     /**
      * Resets the user's password after verifying their email.
      */
-    private static void resetPassword(Scanner scanner) {
+    static void resetPassword(Scanner scanner) {
         List<String[]> accounts = loadAccounts();
 
         System.out.print("Enter your registered email: ");
@@ -58,7 +58,7 @@ public class ResetCredentials {
             }
         } while (!isValidPassword(newPassword));
 
-        account[1] = newPassword;  // Update password in memory
+        account[1] = PasswordHasher.generateStorablePassword(newPassword);  // Update password in memory
         saveAccounts(accounts); // Saves updated account information
         System.out.println("Password successfully reset. You can now log in with your new password.");
     }
@@ -66,7 +66,7 @@ public class ResetCredentials {
     /**
      * Resets the user's username after verifying their email.
      */
-    private static void resetUsername(Scanner scanner) {
+    static void resetUsername(Scanner scanner) {
         List<String[]> accounts = loadAccounts();
 
         System.out.print("Enter your registered email: ");
@@ -98,14 +98,14 @@ public class ResetCredentials {
         System.out.println("Username successfully changed. You can now log in with your new username.");
     }
 
-    private static boolean isValidPassword(String password) {
+    static boolean isValidPassword(String password) {
         return password.length() >= 8 && password.matches(".*\\d.*") && password.matches(".*[A-Z].*") && !password.contains(" ");
     }
 
     /**
      * Checks if a username is already taken.
      */
-    private static boolean isUsernameTaken(List<String[]> accounts, String username) {
+    static boolean isUsernameTaken(List<String[]> accounts, String username) {
         for (String[] account : accounts) {
             if (account[0].equalsIgnoreCase(username)) {
                 return true;
@@ -117,7 +117,7 @@ public class ResetCredentials {
     /**
      * Loads user accounts from the CSV file.
      */
-    private static List<String[]> loadAccounts() {
+    static List<String[]> loadAccounts() {
         List<String[]> accounts = new ArrayList<>();
         File file = new File(FILE_NAME);
 
@@ -144,7 +144,7 @@ public class ResetCredentials {
     /**
      * Saves user accounts back to the CSV file.
      */
-    private static void saveAccounts(List<String[]> accounts) {
+    static void saveAccounts(List<String[]> accounts) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
             for (String[] account : accounts) {
                 writer.write(String.join(",", account) + "\n");
@@ -157,7 +157,7 @@ public class ResetCredentials {
     /**
      * Finds a user account based on the provided email.
      */
-    private static String[] findAccountByEmail(List<String[]> accounts, String email) {
+    static String[] findAccountByEmail(List<String[]> accounts, String email) {
         for (String[] account : accounts) {
             if (account[2].equalsIgnoreCase(email)) {
                 return account;
@@ -169,7 +169,7 @@ public class ResetCredentials {
     /**
      * Simulates email verification by generating a one-time code and prompting the user to enter it.
      */
-    private static boolean verifyEmailWithCode(Scanner scanner, String email) {
+    static boolean verifyEmailWithCode(Scanner scanner, String email) {
         String code = generateOneTimeCode(6);
         System.out.println("A one-time verification code has been sent to: " + email);
         System.out.println("(For simulation purposes, your code is: " + code + ")");
@@ -193,7 +193,7 @@ public class ResetCredentials {
     /**
      * Generates a random numeric one-time code of a specified length.
      */
-    private static String generateOneTimeCode(int length) {
+    static String generateOneTimeCode(int length) {
         Random random = new Random();
         StringBuilder codeBuilder = new StringBuilder(length);
         for (int i = 0; i < length; i++) {
