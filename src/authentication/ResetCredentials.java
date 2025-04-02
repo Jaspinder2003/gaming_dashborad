@@ -130,7 +130,7 @@ public class ResetCredentials {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split(",");
-                if (parts.length == 3) {
+                if (parts.length == 4) {
                     accounts.add(parts);
                 }
             }
