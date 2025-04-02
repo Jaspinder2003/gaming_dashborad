@@ -33,15 +33,15 @@ public class Pawn extends Piece {
             Square squareInFront;
             if (isWhite) squareInFront = ChessGame.BOARD[position.rankIndex + 1][position.fileIndex];
             else squareInFront = ChessGame.BOARD[position.rankIndex - 1][position.fileIndex];
-            if (player.game.boardLayout.get(squareInFront) == null)
+            if (player.game.boardLayout.get(squareInFront) == null) {
                 moveOptions.add(squareInFront);
-
-            if (position.rankIndex == originRankIndex) {
-                Square squareTwoInFront;
-                if (isWhite) squareTwoInFront = ChessGame.BOARD[3][position.fileIndex];
-                else squareTwoInFront = ChessGame.BOARD[4][position.fileIndex];
-                if (player.game.boardLayout.get(squareTwoInFront) == null)
-                    moveOptions.add(squareTwoInFront);
+                if (position.rankIndex == originRankIndex) {
+                    Square squareTwoInFront;
+                    if (isWhite) squareTwoInFront = ChessGame.BOARD[originRankIndex + 2][position.fileIndex];
+                    else squareTwoInFront = ChessGame.BOARD[originRankIndex - 2][position.fileIndex];
+                    if (player.game.boardLayout.get(squareTwoInFront) == null)
+                        moveOptions.add(squareTwoInFront);
+                }
             }
         }
 

@@ -1,10 +1,10 @@
 package commonfiles.commands;
 
 public abstract class GameCommand extends Command {
-    public final String game;
+    public final String gameName;
 
-    public GameCommand(String type, String game) {
+    public GameCommand(String type, String gameName) {
         super("GAME", type);
-        this.game = game;
+        this.gameName = gameName;
     }
 }

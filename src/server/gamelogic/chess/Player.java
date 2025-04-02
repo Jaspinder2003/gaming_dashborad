@@ -55,7 +55,7 @@ public class Player {
             // Return instruction prompting for piece type selection for pawn promotion
             else move();
         }
-        else if ((clickedPiece != null) && pieces.contains(clickedPiece)) select();
+        else if (clickedPiece != null && clickedPiece.player == this) select();
         else deselect();
     }
 
@@ -109,6 +109,7 @@ public class Player {
                 } else {
                     // Draw
                 }
+                game.activePlayer = null;
             }
         } else {
             hasMoved = true;
