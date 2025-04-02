@@ -11,14 +11,28 @@ public class FailedLogin {
     public static void main(String[] args) {
         FailedLogin manager = new FailedLogin();
         Scanner scanner = new Scanner(System.in);
+        AuthResult result;
+        boolean loggedIn = false;
 
-        System.out.print("Username: ");
-        String user = scanner.nextLine();
-        System.out.print("Password: ");
-        String pass = scanner.nextLine();
+        // Loop until user successfully logs in or reaches max attempts
+        while (!loggedIn) {
+            System.out.print("Username: ");
+            String user = scanner.nextLine();
+            System.out.print("Password: ");
+            String pass = scanner.nextLine();
 
-        AuthResult result = manager.authenticate(user, pass);
-        System.out.println(result.getMessage());
+            result = manager.authenticate(user, pass);
+            System.out.println(result.getMessage());
+
+            // Check if login was successful
+            if (result.isSuccess()) {
+                loggedIn = true;
+            } else if (result.getMessage().contains("Account locked")) {
+                // If account is locked, exit the loop
+                break;
+            }
+        }
+
         scanner.close();
     }
 
