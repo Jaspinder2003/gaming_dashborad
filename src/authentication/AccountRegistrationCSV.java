@@ -56,15 +56,13 @@ public class AccountRegistrationCSV {
             System.out.print("Enter Email that includes @: ");
             String email = scanner.nextLine();
 
-            boolean isValidEmail = email != null && !email.isEmpty() && email.contains("@");
-
             // Save the new account to the CSV file
-        if( !accounts.containsKey(username) && isValidEmail && isProperPassword(password) && password.equals(verifyPassword) ) {
+        if( !accounts.containsKey(username) && isValidEmail(email) && isProperPassword(password) && password.equals(verifyPassword) ) {
             saveAccount(username, password, email);
             System.out.println("Account created successfully! Please login.");
         } else if (accounts.containsKey(username) && username != null) {
             System.out.println("Error: Username already exists. Try again.");
-        } else if (!isValidEmail ) {
+        } else if (!isValidEmail(email) ) {
             System.out.println("Error: Invalid Email Format. Try again.");
         } else if (!password.equals(verifyPassword)) {
             System.out.println("Error: Passwords Don't Match. Try again.");
@@ -107,6 +105,13 @@ public class AccountRegistrationCSV {
 
         return accounts;
     }
+    private static boolean isValidEmail(String email) {
+        if (email == null || email.isEmpty()) return false;
+        String[] parts = email.split("@");
+        return parts.length == 2 &&
+                !parts[0].isEmpty() &&
+                !parts[1].isEmpty();
+    }
 
 
     /**
@@ -118,7 +123,7 @@ public class AccountRegistrationCSV {
     private static void saveAccount(String username, String password, String email) throws IOException {
         // Open the file in append mode and write the account details
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME, true))) {
-            String hashed_password= PasswordHasher.generateStorablePassword(password);
+            String hashed_password= authentication.PasswordHasher.generateStorablePassword(password);
             bw.write(username + "," + hashed_password + "," + email);
             bw.newLine(); // Move to the next line for the next entry
         }
