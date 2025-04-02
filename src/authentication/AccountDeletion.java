@@ -12,7 +12,7 @@ public class AccountDeletion {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        while(true){
+
         System.out.print("Enter username: ");
         String username = scanner.nextLine();
 
@@ -25,7 +25,7 @@ public class AccountDeletion {
             System.out.println("Account deleted successfully.");
         } else {
             System.out.println("Account not found or credentials incorrect.");
-        }}
+        }
 
 
     }
@@ -55,7 +55,7 @@ public class AccountDeletion {
                 // Assuming CSV format is: username,password,email
                 if (parts.length >= 2 &&
                         parts[0].equals(username) &&
-                        parts[1].equals(password)) {
+                        PasswordHasher.verifyPassword(password,parts[1])) {
                     // Found the account to delete, don't add it to remainingAccounts
                     accountDeleted = true;
                 } else {
