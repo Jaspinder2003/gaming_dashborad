@@ -60,7 +60,7 @@ public class ProfileEditor {
 
                 String choice = scanner.nextLine();
 
-                if (choice.equals("6")) {
+                if (choice.equals("6") || !choice.equals("1-6")) {
                     System.out.println("Goodbye!");
                     return;
                 }
