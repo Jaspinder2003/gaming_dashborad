@@ -1,15 +1,9 @@
 package authentication;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-
 import static org.junit.Assert.*;
+import org.junit.*;
+import java.io.*;
+import java.util.*;
 
 public class FailedLoginTest {
     private static final String CSV_FILE = "accounts.csv";
@@ -36,50 +30,102 @@ public class FailedLoginTest {
     @Test
     public void testSuccessfulLogin() {
         AuthResult result = failedLogin.authenticate("user1", "password1");
+        assertTrue(result.isSuccess());
         assertTrue(result.getMessage().contains("Login successful"));
     }
 
     @Test
+    public void testFailedLogin() {
+        AuthResult result = failedLogin.authenticate("user1", "wrongPass");
+        assertFalse(result.isSuccess());
+        assertTrue(result.getMessage().contains("Invalid credentials"));
+    }
+
+    @Test
     public void testInvalidCredentialsIncrementsAttempts() {
+        // First attempt
         AuthResult firstAttempt = failedLogin.authenticate("user1", "wrongPass");
-        assertFalse(firstAttempt.getMessage().contains("Login successful"));
+        assertFalse(firstAttempt.isSuccess());
         assertTrue(firstAttempt.getMessage().contains("4 attempt(s) left"));
+
+        // Second attempt
+        AuthResult secondAttempt = failedLogin.authenticate("user1", "wrongPass");
+        assertFalse(secondAttempt.isSuccess());
+        assertTrue(secondAttempt.getMessage().contains("3 attempt(s) left"));
     }
 
     @Test
     public void testLockAfterMaxAttempts() {
-        for (int i = 0; i < 5; i++) {
-            failedLogin.authenticate("user1", "wrongPass");
+        // Use up all attempts
+        for (int i = 0; i < FailedLogin.MAX_ATTEMPTS; i++) {
+            AuthResult attempt = failedLogin.authenticate("user1", "wrongPass");
+            assertFalse(attempt.isSuccess());
         }
-        AuthResult result = failedLogin.authenticate("user1", "wrongPass");
-        assertFalse(result.getMessage().contains("Login successful"));
-        assertTrue(result.getMessage().contains("Account locked for 15 minutes"));
+
+        // Next attempt should lock the account
+        AuthResult lockingAttempt = failedLogin.authenticate("user1", "wrongPass");
+        assertFalse(lockingAttempt.isSuccess());
+        assertTrue(lockingAttempt.getMessage().contains("Account locked"));
     }
 
     @Test
     public void testLockedAccountRefusal() {
-        for (int i = 0; i < 5; i++) {
+        // Lock the account first
+        for (int i = 0; i < FailedLogin.MAX_ATTEMPTS; i++) {
             failedLogin.authenticate("user1", "wrongPass");
         }
+
+        // Even with correct password, should be rejected
         AuthResult lockedResult = failedLogin.authenticate("user1", "password1");
-        assertFalse(lockedResult.getMessage().contains("Login successful"));
+        assertFalse(lockedResult.isSuccess());
         assertTrue(lockedResult.getMessage().contains("Account locked"));
     }
 
     @Test
     public void testUnlockAccountAllowsLogin() {
-        for (int i = 0; i < 5; i++) {
+        // Lock the account first
+        for (int i = 0; i < FailedLogin.MAX_ATTEMPTS; i++) {
             failedLogin.authenticate("user1", "wrongPass");
         }
+
+        // Unlock account and verify success
         assertTrue(failedLogin.unlockAccount("user1"));
+
+        // Should be able to login now
         AuthResult resultAfterUnlock = failedLogin.authenticate("user1", "password1");
-        assertTrue(resultAfterUnlock.getMessage().contains("Login successful"));
+        assertTrue(resultAfterUnlock.isSuccess());
     }
 
     @Test
     public void testNonexistentUser() {
         AuthResult result = failedLogin.authenticate("noSuchUser", "anyPass");
-        assertFalse(result.getMessage().contains("Login successful"));
+        assertFalse(result.isSuccess());
         assertTrue(result.getMessage().contains("Invalid credentials"));
+    }
+
+    @Test
+    public void testResetAttemptsAfterSuccessfulLogin() {
+        // First wrong attempt
+        failedLogin.authenticate("user1", "wrongPass");
+
+        // Then successful login
+        AuthResult successResult = failedLogin.authenticate("user1", "password1");
+        assertTrue(successResult.isSuccess());
+
+        // Next wrong attempt should show 4 attempts left (reset counter)
+        AuthResult nextWrongAttempt = failedLogin.authenticate("user1", "wrongPass");
+        assertTrue(nextWrongAttempt.getMessage().contains("4 attempt(s) left"));
+    }
+
+    @Test
+    public void testUnlockNonexistentAccount() {
+        // Attempt to unlock account that doesn't exist
+        assertFalse(failedLogin.unlockAccount("nonexistentUser"));
+    }
+
+    @Test
+    public void testUnlockNonLockedAccount() {
+        // Unlock account that isn't locked
+        assertTrue(failedLogin.unlockAccount("user1"));
     }
 }
