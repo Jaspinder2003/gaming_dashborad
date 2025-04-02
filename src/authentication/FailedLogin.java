@@ -68,6 +68,7 @@ public class FailedLogin {
                     (MAX_ALLOWED_ATTEMPTS - attempts) + " attempt(s) left.");
         }
         failedAttempts.remove(username);
+        authentication.UserLogin.saveSession(username);
         return new AuthResult(true, "Login successful.");
     }
 
