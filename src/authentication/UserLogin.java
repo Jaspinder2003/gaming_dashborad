@@ -136,7 +136,7 @@ public class UserLogin {
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split(",");
                 if (parts.length > 3 && parts[0].equals(username)) {
-                    return parts[3].trim().equalsIgnoreCase("true");
+                    return parts[3].trim().equalsIgnoreCase("enabled");
                 }
             }
         } catch (IOException e) {
