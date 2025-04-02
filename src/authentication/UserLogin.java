@@ -53,6 +53,10 @@ public class UserLogin {
             System.out.print("Enter your username: ");
             String username = scanner.nextLine();
 
+            if (!accounts.containsKey(username)) {
+                System.out.println("Invalid username. Please try again.");
+                return;
+            }
             System.out.print("Enter your password: ");
             String password = scanner.nextLine();
 

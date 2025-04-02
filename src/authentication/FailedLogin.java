@@ -1,5 +1,7 @@
 package authentication;
 
+import authentication.PasswordHasher;
+
 import java.io.IOException;
 import java.util.Map;
 import java.util.HashMap;
@@ -20,6 +22,7 @@ public class FailedLogin {
 //            String user = scanner.nextLine();
             System.out.print("Password: ");
             String pass = scanner.nextLine();
+
 
             result = manager.authenticate(username, pass);
             System.out.println(result.getMessage());
@@ -58,7 +61,8 @@ public class FailedLogin {
             long secondsLeft = (lockedAccounts.get(username) - System.currentTimeMillis()) / 1000;
             return new AuthResult(false, "Account locked. Try again in " + secondsLeft + " seconds.");
         }
-        if (!userCredentials.containsKey(username) || !userCredentials.get(username).equals(password)) {
+        String storedPassword = userCredentials.get(username);
+        if (!userCredentials.containsKey(username) || !authentication.PasswordHasher.verifyPassword(password,storedPassword)) {
             int attempts = failedAttempts.merge(username, 1, Integer::sum);
             if (attempts >= MAX_ALLOWED_ATTEMPTS) {
                 lockAccount(username);
@@ -94,6 +98,7 @@ public class FailedLogin {
         }
         return false;
     }
+
 
     public static class AuthResult {
         private final boolean success;
