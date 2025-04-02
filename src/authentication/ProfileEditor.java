@@ -125,16 +125,20 @@ public class ProfileEditor {
                             break;
                         }
 
-                        MultifactorAuthentication mfa = new MultifactorAuthentication();
+                        System.out.println(("Please Enter Your Password: "));
+                        String finalPassword = scanner.nextLine();
+
+
+                        authentication.MultifactorAuthentication mfa = new authentication.MultifactorAuthentication();
                         if (!mfa.startMFAProcess(scanner, username)) {
                             System.out.println("MFA verification failed.");
                             break;
                         }
 
-                        boolean deleted = new AccountDeletion().deleteAccount(username, details[0]);
+                            boolean deleted = authentication.AccountDeletion.deleteAccount(username, finalPassword);
                         if (deleted) {
                             System.out.println("Account deleted. Goodbye!");
-                            UserLogout.logout();
+                            authentication.UserLogout.logout();
                             return;
                         } else {
                             System.out.println("Deletion failed. Account not found.");
@@ -185,7 +189,7 @@ public class ProfileEditor {
                                 if (!currentMfaStatus.equalsIgnoreCase("enabled")) {
                                     System.out.println("MFA is already disabled!");
                                 } else {
-                                    authentication.MultifactorAuthentication mfa2 = new MultifactorAuthentication();
+                                    authentication.MultifactorAuthentication mfa2 = new authentication.MultifactorAuthentication();
                                     if (mfa2.startMFAProcess(scanner, username)) {
                                         Map<String, String[]> accounts = loadAccounts();
                                         String[] userDetails = accounts.get(username);
