@@ -1,5 +1,7 @@
 package authentication;
 
+import authentication.FailedLogin;
+
 import java.io.*;
 import java.util.*;
 
@@ -54,9 +56,9 @@ public class UserLogin {
             System.out.print("Enter your password: ");
             String password = scanner.nextLine();
 
-            if (accounts.containsKey(username) && PasswordHasher.verifyPassword(password, accounts.get(username))) { // Checks if credentials match
+            if (accounts.containsKey(username) && authentication.PasswordHasher.verifyPassword(password, accounts.get(username))) { // Checks if credentials match
                 if (isMFAEnabled(username)) {
-                    if (MultifactorAuthentication.startMFAProcess(scanner, username)){
+                    if (authentication.MultifactorAuthentication.startMFAProcess(scanner, username)){
                         System.out.println("Login successful! Welcome, " + username + ".");
                         saveSession(username); // Saves the session
                     }
@@ -70,9 +72,7 @@ public class UserLogin {
                 }
             } else {
                 // calls FailedLogin
-                FailedLogin loginManager = new FailedLogin();
-                FailedLogin.AuthResult result = loginManager.authenticate(username, password);
-                System.out.println(result.getMessage());
+                FailedLogin.main(username);
             }
     }
 

@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class FailedLogin {
 
-    public static void main(String[] args) {
+    public static void main(String username) {
         FailedLogin manager = new FailedLogin();
         Scanner scanner = new Scanner(System.in);
         AuthResult result;
@@ -16,12 +16,12 @@ public class FailedLogin {
 
         // Loop until user successfully logs in or reaches max attempts
         while (!loggedIn) {
-            System.out.print("Username: ");
-            String user = scanner.nextLine();
+//            System.out.print("Username: ");
+//            String user = scanner.nextLine();
             System.out.print("Password: ");
             String pass = scanner.nextLine();
 
-            result = manager.authenticate(user, pass);
+            result = manager.authenticate(username, pass);
             System.out.println(result.getMessage());
 
             // Check if login was successful
@@ -44,7 +44,7 @@ public class FailedLogin {
 
     public FailedLogin() {
         try {
-            Map<String, String[]> accounts = AccountRegistrationCSV.loadAccounts();
+            Map<String, String[]> accounts = authentication.AccountRegistrationCSV.loadAccounts();
             for (Map.Entry<String, String[]> entry : accounts.entrySet()) {
                 userCredentials.put(entry.getKey(), entry.getValue()[0]);
             }
@@ -105,4 +105,7 @@ public class FailedLogin {
         public boolean isSuccess() { return success; }
         public String getMessage() { return message; }
     }
+
+
+
 }
