@@ -39,6 +39,7 @@ public class GameManager {
         response.put("status", "started");
         response.put("gameId", gameId);
         response.put("gameState", game.getGameState());
+        response.put("playerNumber", game.getPlayerNumber(playerId));
         return response;
     }
 
@@ -64,10 +65,12 @@ public class GameManager {
         switch (gameType.toLowerCase()) {
             case "connect4":
                 return new Connect4Game(player1, player2);
-            case "ticTacToe":
+            case "tictactoe":
                 return new TicTacToeGame(player1, player2);
-            case "checkers":
-                return new CheckersGame(player1, player2);
+            case "go":
+                return new GoGame(player1, player2);
+            case "chess":
+                return new ChessGame(player1, player2);
             default:
                 throw new IllegalArgumentException("Unknown game type");
         }
