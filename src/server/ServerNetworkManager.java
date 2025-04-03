@@ -42,13 +42,10 @@ public class ServerNetworkManager {
             String inputLine;
             while ((inputLine = in.readLine()) != null) {
                 JSONObject message = new JSONObject(inputLine);
-                messageHandler.accept(message);
-
-                // Example response
-                JSONObject response = new JSONObject();
-                response.put("status", "received");
-                response.put("original", message);
-                out.println(response.toString());
+                JSONObject wrapper = new JSONObject();
+                wrapper.put("socket", clientSocket);
+                wrapper.put("data", message);
+                messageHandler.accept(wrapper);
             }
         } catch (IOException e) {
             System.err.println("Client handling error: " + e.getMessage());

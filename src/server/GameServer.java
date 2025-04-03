@@ -3,6 +3,7 @@ package server;
 import org.json.JSONObject;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.net.Socket;
 
 public class GameServer {
     private final GameManager gameManager = new GameManager();
@@ -15,27 +16,29 @@ public class GameServer {
         ServerNetworkManager server = new ServerNetworkManager();
 
         try {
-            server.start(8080, (socket, json) -> {
-                String type = json.getString("type");
-                String playerId = json.getString("playerId");
-                PrintWriter out = socket.getOutputStream();
-
+            server.start(8080, (message) -> {
                 try {
+                    Socket socket = (Socket) message.get("socket");
+                    JSONObject data = message.getJSONObject("data");
+                    String type = data.getString("type");
+                    String playerId = data.getString("playerId");
+                    PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+
                     switch (type) {
                         case "CREATE_LOBBY":
-                            handleCreateLobby(playerId, json, out);
+                            handleCreateLobby(playerId, data, out);
                             break;
                         case "JOIN_LOBBY":
-                            handleJoinLobby(playerId, json, out);
+                            handleJoinLobby(playerId, data, out);
                             break;
                         case "MAKE_MOVE":
-                            handleMakeMove(playerId, json, out);
+                            handleMakeMove(playerId, data, out);
                             break;
                         default:
                             sendError(out, "Unknown command");
                     }
                 } catch (Exception e) {
-                    sendError(out, "Processing error: " + e.getMessage());
+                    e.printStackTrace();
                 }
             });
 

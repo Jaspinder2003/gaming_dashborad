@@ -82,7 +82,11 @@ public class GameClient {
         request.put("playerId", playerId);
         request.put("lobbyId", lobbyId);
 
-        network.sendMessage(request);
+        try {
+            network.sendMessage(request);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void handleServerMessage(JSONObject message) {
