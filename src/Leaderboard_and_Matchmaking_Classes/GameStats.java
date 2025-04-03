@@ -65,14 +65,6 @@ public class GameStats {
         this.ELO = ELO;
     }
 
-    /**
-     * This function updates the player ranking among other players. This can be changed later
-     * to fit how Leaderboards update their ranks
-     */
-    public void setRank() {
-        LeaderboardData.updateRank(ELO);
-    }
-
     public int getGamesPlayed() {
         return gamesPlayed;
     }
@@ -98,7 +90,7 @@ public class GameStats {
      *
      * @return The adjusted winrate after a new game
      */
-    private double newWinRate() {
+    private void newWinRate() {
         winRate = Math.floor((double)gamesWon / (double)gamesPlayed * 10000) / 100;
     }
 

@@ -15,9 +15,9 @@ public class LeaderboardData {
     /**
      * Constructor for LeaderboardData
      */
-    public LeaderboardData() {
-        this.playerIds = new ArrayList<>();
-        this.playerScores = new ArrayList<>();
+    public LeaderboardData(List<String> playerIds, List<Integer> playerScores) {
+        this.playerIds = playerIds;
+        this.playerScores = playerScores;
     }
 
     /**
@@ -27,6 +27,18 @@ public class LeaderboardData {
      */
     public List<String> getPlayerIds() {
         return playerIds;
+    }
+
+    public void addPlayerId(String playerId) {
+        this.playerIds.add(playerId);
+    }
+
+    public void addPlayerScore(int playerScore) {
+        this.playerScores.add(playerScore);
+    }
+
+    public int getlast(){
+        return this.playerIds.size();
     }
 
     /**

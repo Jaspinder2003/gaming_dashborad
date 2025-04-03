@@ -5,33 +5,38 @@ package Leaderboard_and_Matchmaking_Classes;
 // gameType could be changed to a Game object or maybe an int
 // Import player profile once it is created
 
+import java.io.IOException;
+
 public class PlayerStats {
 
     /**
      * Adds player statistics from a completed game to the database
      *
-     * @param player1 The profile of the player who went first
-     * @param player2 The profile of the player who went second
+     * @param player1 The username of the player who went first
+     * @param player2 The username of the player who went second
      * @param player1Won Whether or not player1 won the game that was played
      * @param gameType The type of game played (chess, checkers, etc.)
      * @param turns How many turns were played until the winning move
-     * @param time The amount of time the match took to complete
      */
-    public void updatePlayerStats(Profile player1, Profile player2, boolean player1Won, String gameType, int turns, int time) {
+    public void updatePlayerStats(String player1, String player2, boolean player1Won, String gameType, int turns) throws IOException {
 
         // Get the mmr from the two players prior to the match, including how far apart they are
-        int mmr1 = player1.getElo();
-        int mmr2 = player2.getElo();
+        PlayerStatData player1stats = PlayerStatDatabase.getPlayerStatData(player1);
+        PlayerStatData player2stats = PlayerStatDatabase.getPlayerStatData(player2);
+        GameStats player1gstats = player1stats.getGameStats(gameType);
+        GameStats player2gstats = player2stats.getGameStats(gameType);
+        int mmr1 = player1gstats.getELO();
+        int mmr2 = player2gstats.getELO();
         int mmrDifference = mmr2 - mmr1;
         int rankChange = 20;
 
         // Add a win to the profile of the winning player, a loss to the other
         if (player1Won) {
-            PlayerStatDatabase.addWin(player1, gameType, turns, time);
-            PlayerStatDatabase.addLoss(player2, gameType, turns, time);
+            player1gstats.addWin();
+            player2gstats.addLoss();
         } else {
-            PlayerStatDatabase.addWin(player2, gameType, turns, time);
-            PlayerStatDatabase.addLoss(player1, gameType, turns, time);
+            player1gstats.addWin();
+            player2gstats.addLoss();
         }
 
         // Logic for ELO/MMR changes based on who won will be based on relative ranking differences
@@ -66,14 +71,19 @@ public class PlayerStats {
                 mmr1 -= rankChange;
             }
         }
+        if(mmr1 < 0){
+            mmr1 = 0;
+        }
+        if(mmr2 < 0){
+            mmr2 = 0;
+        }
 
         // Update the database with the new mmr numbers and send it to update the leaderboard data
-        // updateLeaderboard might only need to be called once depending on if it updates only for the 1 player
-        PlayerStatDatabase.updateElo(player1, mmr1);
-        PlayerStatDatabase.updateElo(player2, mmr2);
-        Leaderboard.updateLeaderboard(gameType, player1);
-        Leaderboard.updateLeaderboard(gameType, player2);
-
+        player1gstats.setELO(mmr1);
+        player2gstats.setELO(mmr2);
+        PlayerStatDatabase.updateStats(gameType, player1stats);
+        PlayerStatDatabase.updateStats(gameType, player2stats);
+        Leaderboard.updateRankings(gameType);
     }
 
 }

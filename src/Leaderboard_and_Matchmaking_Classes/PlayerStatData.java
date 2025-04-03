@@ -57,27 +57,27 @@ public class PlayerStatData {
         this.matchHistory = matchHistory;
     }
 
-    /**
-     * Update the ArrayList of matchHistory to keep it up to date, a limit of 20 recent matches are kept
-     *
-     * @param lastGame The game just played to be added
-     */
-    public void updateMatchHistory(MatchData lastGame) {
-        matchHistory.add(lastGame);
-        if (matchHistory.size() > 20) {
-            matchHistory = matchHistory.subList(0, 20);
-        }
-        overallGamesPlayed;
-        // lastGame.getWin is a placeholder until the function is added
-        if (lastGame.getWin()) {
-            gameStats.get(lastGame.getGame).addWin();
-            overallGamesWon++;
-        } else {
-            gameStats.get(lastGame.getGame).addLoss();
-        }
-        this.setMatchWinRate();
-
-    }
+//    /**
+//     * Update the ArrayList of matchHistory to keep it up to date, a limit of 20 recent matches are kept
+//     *
+//     * @param lastGame The game just played to be added
+//     */
+//    public void updateMatchHistory(MatchData lastGame) {
+//        matchHistory.add(lastGame);
+//        if (matchHistory.size() > 20) {
+//            matchHistory = matchHistory.subList(0, 20);
+//        }
+//        overallGamesPlayed;
+//        // lastGame.getWin is a placeholder until the function is added
+//        if (lastGame.getWin()) {
+//            gameStats.get(lastGame.getGame).addWin();
+//            overallGamesWon++;
+//        } else {
+//            gameStats.get(lastGame.getGame).addLoss();
+//        }
+//        this.setMatchWinRate();
+//
+//    }
 
     public int getOverallGamesPlayed() {
         return overallGamesPlayed;
@@ -87,7 +87,7 @@ public class PlayerStatData {
         return overallGamesWon;
     }
 
-    public int getOverallWinRate() {
+    public double getOverallWinRate() {
         return overallWinRate;
     }
 

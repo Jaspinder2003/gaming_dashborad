@@ -95,6 +95,60 @@ public class PlayerStatDatabase {
     }
 
     /**
+     * makes a leaderboard data with the data from the csv file.
+     * used for displaying and updating the leaderboard
+     * @param gameType
+     * @return
+     * @throws IOException
+     */
+    public static LeaderboardData getLeaderboard(String gameType) throws IOException {
+        List<String[]> stats = loadStats();
+        List<String> leaderboard = new ArrayList<>();
+        List<Integer> ELOList = new ArrayList<>();
+        for (String[] stat : stats) {
+            if (gameType.equals("chess")) {
+                leaderboard.add(stat[0]);
+                ELOList.add(Integer.parseInt(stat[3]));
+            }else if (gameType.equals("connect4")) {
+                leaderboard.add(stat[0]);
+                ELOList.add(Integer.parseInt(stat[7]));
+            }else if (gameType.equals("go")) {
+                leaderboard.add(stat[0]);
+                ELOList.add(Integer.parseInt(stat[11]));
+            }else if (gameType.equals("tictactoe")) {
+                leaderboard.add(stat[0]);
+                ELOList.add(Integer.parseInt(stat[15]));
+            }
+        }
+        return new LeaderboardData(leaderboard, ELOList);
+    }
+
+    /**
+     * Takes leaderboard data and the gametype that data is for and updates a players rankings base on the leaderboard data
+     * with the username at the first index of the playerIds list being the number 1 player and so on
+     * @param gameType
+     * @param leaderboardData
+     * @throws IOException
+     */
+    public static void updateRanking(String gameType, LeaderboardData leaderboardData) throws IOException {
+        List<String[]> stats = loadStats();
+        List<String> leaderboard = leaderboardData.getPlayerIds();
+
+        for (String[] stat : stats) {
+            int index = leaderboard.indexOf(stat[0]);
+            if (gameType.equals("chess")) {
+                stat[4] = String.valueOf(index + 1);
+            }else if (gameType.equals("connect4")) {
+                stat[8] = String.valueOf(index + 1);
+            }else if (gameType.equals("go")) {
+                stat[12] = String.valueOf(index + 1);
+            }else if (gameType.equals("tictactoe")) {
+                stat[16] = String.valueOf(index + 1);
+            }
+        }
+    }
+
+    /**
      * Takes a username and a that players stats and if the username is in the csv file it replaces that players stats with the players stats in the param
      * used when updating a players stats after a game
      * @param username
@@ -144,6 +198,7 @@ public class PlayerStatDatabase {
     }
 
 
+
     /**
      * adds the stating stats for a new player to the csv file
      * should be called when making a new account in authentication
@@ -154,7 +209,12 @@ public class PlayerStatDatabase {
     private static void saveNewStats(String username, PlayerStatData playerStats) throws IOException {
         // Open the file in append mode and write the account details
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME, true))) {
-            bw.write(username + ",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0");
+            // when creating new stats the player is set to the lowest rank
+            String lastChessRank = String.valueOf(Leaderboard.lastPosition("chess"));
+            String lastConnect4Rank = String.valueOf(Leaderboard.lastPosition("connect4"));
+            String lastGoRank = String.valueOf(Leaderboard.lastPosition("go"));
+            String lastTictactoeRank = String.valueOf(Leaderboard.lastPosition("tictactoe"));
+            bw.write(username + ",0,0,0," + lastChessRank + ",0,0,0," + lastConnect4Rank + ",0,0,0," + lastGoRank + ",0,0,0," + lastTictactoeRank);
             bw.newLine(); // Move to the next line for the next entry
         }
     }
