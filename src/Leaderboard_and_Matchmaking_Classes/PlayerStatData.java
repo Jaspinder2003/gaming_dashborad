@@ -30,22 +30,31 @@ public class PlayerStatData {
     /**
      * Creating a new player with no stats yet
      */
-    public newPlayerData() {
+//    public newPlayerData() {
+//
+//        overallGamesPlayed = 0;
+//        overallGamesWon = 0;
+//        overallWinRate = 0;
+//        gameStats = new HashMap<String gameType, GameStats gameStats>();
+//        GameStats gameOne = newProfile();
+//        GameStats gameTwo = newProfile();
+//        GameStats gameThree = newProfile();
+//        GameStats gameFour = newProfile(); // Can add more if more games are added;
+//        gameStats.put("Chess", gameOne);
+//        gameStats.put("Go", gameTwo);
+//        gameStats.put("Connect4", gameThree);
+//        gameStats.put("Tictactoe", gameFour);
+//        matchHistory = new ArrayList<MatchData>();
+//
+//    }
 
-        overallGamesPlayed = 0;
-        overallGamesWon = 0;
-        overallWinRate = 0;
-        gameStats = new HashMap<String gameType, GameStats gameStats>();
-        GameStats gameOne = newProfile();
-        GameStats gameTwo = newProfile();
-        GameStats gameThree = newProfile();
-        GameStats gameFour = newProfile(); // Can add more if more games are added;
-        gameStats.put("Chess", gameOne);
-        gameStats.put("Go", gameTwo);
-        gameStats.put("Connect4", gameThree);
-        gameStats.put("Tictactoe", gameFour);
-        matchHistory = new ArrayList<MatchData>();
 
+    public PlayerStatData(int overallGamesPlayed, int overallGamesWon, int overallWinRate, Map<String, GameStats> gameStats, List<MatchData> matchHistory) {
+        this.overallGamesPlayed = overallGamesPlayed;
+        this.overallGamesWon = overallGamesWon;
+        this.overallWinRate = overallWinRate;
+        this.gameStats = gameStats;
+        this.matchHistory = matchHistory;
     }
 
     /**
@@ -82,7 +91,7 @@ public class PlayerStatData {
         return overallWinRate;
     }
 
-    public int getGameStats(String game) {
+    public GameStats getGameStats(String game) {
         return gameStats.get(game);
     }
 
@@ -92,7 +101,7 @@ public class PlayerStatData {
 
     // Helper to calculate winrate whenever it changes
     private double setMatchWinRate() {
-        winRate = Math.floor((double)overallGamesWon / (double)overallGamesPlayed * 10000) / 100;
+        return Math.floor((double)overallGamesWon / (double)overallGamesPlayed * 10000) / 100;
     }
 
 }

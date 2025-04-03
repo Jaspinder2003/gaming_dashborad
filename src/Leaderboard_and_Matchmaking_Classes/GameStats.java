@@ -29,15 +29,15 @@ public class GameStats {
 
     }
 
-    /**
-     * Creates a player profile for a new player who does not have games played yet
-     */
-    public newProfile() {
-        this.gamesPlayed = 0;
-        this.gamesWon = 0;
-        this.winRate = 0;
-        this.ELO = 0; // Assign to the starting ELO, might not be 0 later on
-    }
+//    /**
+//     * Creates a player profile for a new player who does not have games played yet
+//     */
+//    public newProfile() {
+//        this.gamesPlayed = 0;
+//        this.gamesWon = 0;
+//        this.winRate = 0;
+//        this.ELO = 0; // Assign to the starting ELO, might not be 0 later on
+//    }
 
     /**
      * Adds a game that counts as a victory to the profile
