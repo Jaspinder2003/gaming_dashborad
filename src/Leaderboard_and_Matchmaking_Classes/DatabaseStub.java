@@ -10,7 +10,7 @@ import java.util.HashMap;
  * username,games_played,games_won,elo,rank,games_played,games_won, elo,rank,games_played,games_won elo,rank,games_played,games_won,elo,rank,opponent_username,game_outcome,total_turns,...(continues for as many games as they played)
  * number of strings (17 + 3 per match)
  */
-public class PlayerStatDatabase {
+public class DatabaseStub {
 
     private static final String FILE_NAME = "stats.csv";
 

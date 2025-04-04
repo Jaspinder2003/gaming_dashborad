@@ -4,92 +4,19 @@ import java.io.IOException;
 import java.util.List;
 
 public class Leaderboard {
-    // Field
-//    private int rank;
-//    private LeaderboardDatabase leaderboardDatabase;
-//
-//    // Constructor
-//    public Leaderboard() {
-//        this.rank = 0; // Default rank
-//        this.leaderboardDatabase = new LeaderboardDatabase();
-//    }
 
-//    /**
-//     * Updates the leaderboard for a specific game type with a player's profile information
-//     *
-//     * @param gameType The type of game (e.g., "chess", "tictactoe", "connectfour", "go")
-//     * @param profile The player's profile to update
-//     * @param playerProfile Additional player-specific profile information
-//     * @return The updated rank of the player
-//     */
-//    public int updateLeaderboard(String gameType, String playerId, int score) {
-//        // Check if parameters are valid
-//        if (gameType == null || gameType.isEmpty()) {
-//            throw new IllegalArgumentException("Game type cannot be null or empty");
-//        }
-//        if (playerId == null || playerId.isEmpty()) {
-//            throw new IllegalArgumentException("Player ID cannot be null or empty");
-//        }
-//
-//        // Get the leaderboard for the specific game type
-//        LeaderboardData leaderboardData = leaderboardDatabase.getLeaderboard(gameType);
-//
-//        // If leaderboard doesn't exist for this game type, create it
-//        if (leaderboardData == null) {
-//            leaderboardData = new LeaderboardData();
-//            leaderboardDatabase.addLeaderboard(gameType, leaderboardData);
-//        }
-//
-//        // Check if player already exists in the leaderboard
-//        List<String> playerIds = leaderboardData.getPlayerIds();
-//        List<Integer> playerScores = leaderboardData.getPlayerScores();
-//
-//        int playerIndex = -1;
-//        for (int i = 0; i < playerIds.size(); i++) {
-//            if (playerIds.get(i).equals(playerId)) {
-//                playerIndex = i;
-//                break;
-//            }
-//        }
-//
-//        // Add or update player
-//        if (playerIndex == -1) {
-//            // New player, add to leaderboard
-//            playerIds.add(playerId);
-//            playerScores.add(score);
-//        } else {
-//            // Existing player, update score
-//            playerScores.set(playerIndex, score);
-//        }
-//
-//        // Update the leaderboard data
-//        leaderboardData.setPlayerIds(playerIds);
-//        leaderboardData.setPlayerScores(playerScores);
-//
-//        // Sort the leaderboard based on scores (higher scores first)
-//        sortLeaderboard(leaderboardData);
-//
-//        // Find player's new position (rank)
-//        for (int i = 0; i < playerIds.size(); i++) {
-//            if (playerIds.get(i).equals(playerId)) {
-//                this.rank = i + 1; // +1 because ranks start at 1, not 0
-//                break;
-//            }
-//        }
-//
-//        return this.rank;
-//    }
 
     /**
-     * this updates players rank according to the
+     * this updates players rank according to the players elo
+     * used after a game to update the leaderboard/players ranks
      *
      * @param gameType
      * @throws IOException
      */
     public static void updateRankings(String gameType) throws IOException {
-        LeaderboardData leaderboard = PlayerStatDatabase.getLeaderboard(gameType);
+        LeaderboardData leaderboard = DatabaseStub.getLeaderboard(gameType);
         Leaderboard.sortLeaderboard(leaderboard);
-        PlayerStatDatabase.updateRanking(gameType, leaderboard);
+        DatabaseStub.updateRanking(gameType, leaderboard);
     }
 
     /**
@@ -100,7 +27,7 @@ public class Leaderboard {
      * @throws IOException
      */
     public static int lastPosition(String gameType) throws IOException {
-        LeaderboardData leaderboard = PlayerStatDatabase.getLeaderboard(gameType);
+        LeaderboardData leaderboard = DatabaseStub.getLeaderboard(gameType);
         return leaderboard.getlast() + 1;
     }
 
@@ -137,82 +64,60 @@ public class Leaderboard {
     }
 
     /**
-     * Displays the leaderboard for a specific game type
+     * gets the leaderboard data of a game that holds 2 arrays first array holds the players usernames with the index of the player being their rank
+     * (ie playerIds[0] is the rank 1 player) the player scores array holds the associated players ELO
+     * This is to be called by the gui team to get the leaderboard that needs to be displayed.
      *
-     * @param gameType The type of game to display the leaderboard for
+     * @param gameType
+     * @return
+     * @throws IOException
      */
-    public void displayLeaderboard(String gameType) throws IOException {
-        // Check if parameter is valid
-        if (gameType == null || gameType.isEmpty()) {
-            throw new IllegalArgumentException("Game type cannot be null or empty");
-        }
-
-        // Get the leaderboard data
-        LeaderboardData leaderboardData = PlayerStatDatabase.getLeaderboard(gameType);
-        if (leaderboardData == null) {
-            System.out.println("No rankings available for game type: " + gameType);
-            return;
-        }
-        Leaderboard.sortLeaderboard(leaderboardData);
-        List<String> playerIds = leaderboardData.getPlayerIds();
-        List<Integer> playerScores = leaderboardData.getPlayerScores();
-
-        if (playerIds.isEmpty()) {
-            System.out.println("No rankings available for game type: " + gameType);
-            return;
-        }
-
-        // Display header
-        System.out.println("=== Leaderboard for " + gameType + " ===");
-        System.out.println("Rank\tPlayer ID\tScore");
-        System.out.println("--------------------------------------------");
-
-        // Display each player in the rankings
-        for (int i = 0; i < playerIds.size(); i++) {
-            String playerId = playerIds.get(i);
-            int score = playerScores.get(i);
-            int rank = i + 1; // Rank is 1-based
-
-            System.out.println(rank + "\t" + playerId + "\t" + score);
-        }
-
-        System.out.println("--------------------------------------------");
+    public static LeaderboardData getLeaderboard(String gameType) throws IOException {
+        LeaderboardData leaderboard = DatabaseStub.getLeaderboard(gameType);
+        Leaderboard.sortLeaderboard(leaderboard);
+        return leaderboard;
     }
-}
 
 //    /**
-//     * Get the current rank
+//     * Displays the leaderboard for a specific game type
 //     *
-//     * @return The current rank
+//     * @param gameType The type of game to display the leaderboard for
 //     */
-//    public int getRank() {
-//        return rank;
-//    }
+//    public static void displayLeaderboard(String gameType) throws IOException {
+//        // Check if parameter is valid
+//        if (gameType == null || gameType.isEmpty()) {
+//            throw new IllegalArgumentException("Game type cannot be null or empty");
+//        }
 //
-//    /**
-//     * Set the current rank
-//     *
-//     * @param rank The new rank
-//     */
-//    public void setRank(int rank) {
-//        this.rank = rank;
-//    }
+//        // Get the leaderboard data
+//        LeaderboardData leaderboardData = PlayerStatDatabase.getLeaderboard(gameType);
+//        if (leaderboardData == null) {
+//            System.out.println("No rankings available for game type: " + gameType);
+//            return;
+//        }
+//        Leaderboard.sortLeaderboard(leaderboardData);
+//        List<String> playerIds = leaderboardData.getPlayerIds();
+//        List<Integer> playerScores = leaderboardData.getPlayerScores();
 //
-//    /**
-//     * Get the leaderboard database
-//     *
-//     * @return The leaderboard database
-//     */
-//    public LeaderboardDatabase getLeaderboardDatabase() {
-//        return leaderboardDatabase;
-//    }
+//        if (playerIds.isEmpty()) {
+//            System.out.println("No rankings available for game type: " + gameType);
+//            return;
+//        }
 //
-//    /**
-//     * Set the leaderboard database
-//     *
-//     * @param leaderboardDatabase The new leaderboard database
-//     */
-//    public void setLeaderboardDatabase(LeaderboardDatabase leaderboardDatabase) {
-//        this.leaderboardDatabase = leaderboardDatabase;
+//        // Display header
+//        System.out.println("=== Leaderboard for " + gameType + " ===");
+//        System.out.println("Rank\tPlayer ID\tScore");
+//        System.out.println("--------------------------------------------");
+//
+//        // Display each player in the rankings
+//        for (int i = 0; i < playerIds.size(); i++) {
+//            String playerId = playerIds.get(i);
+//            int score = playerScores.get(i);
+//            int rank = i + 1; // Rank is 1-based
+//
+//            System.out.println(rank + "\t" + playerId + "\t" + score);
+//        }
+//
+//        System.out.println("--------------------------------------------");
 //    }
-//}
+}

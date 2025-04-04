@@ -21,8 +21,8 @@ public class PlayerStats {
     public void updatePlayerStats(String player1, String player2, boolean player1Won, String gameType, int turns) throws IOException {
 
         // Get the mmr from the two players prior to the match, including how far apart they are
-        PlayerStatData player1stats = PlayerStatDatabase.getPlayerStatData(player1);
-        PlayerStatData player2stats = PlayerStatDatabase.getPlayerStatData(player2);
+        PlayerStatData player1stats = DatabaseStub.getPlayerStatData(player1);
+        PlayerStatData player2stats = DatabaseStub.getPlayerStatData(player2);
         GameStats player1gstats = player1stats.getGameStats(gameType);
         GameStats player2gstats = player2stats.getGameStats(gameType);
         int mmr1 = player1gstats.getELO();
@@ -81,8 +81,8 @@ public class PlayerStats {
         // Update the database with the new mmr numbers and send it to update the leaderboard data
         player1gstats.setELO(mmr1);
         player2gstats.setELO(mmr2);
-        PlayerStatDatabase.updateStats(gameType, player1stats);
-        PlayerStatDatabase.updateStats(gameType, player2stats);
+        DatabaseStub.updateStats(gameType, player1stats);
+        DatabaseStub.updateStats(gameType, player2stats);
         Leaderboard.updateRankings(gameType);
     }
 
