@@ -11,10 +11,11 @@ public class AccountRegistrationCSV {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Welcome!");
 
-        // Loop to allow multiple account creations
+        // Welcome Message Given Here
 
             System.out.println("Do you want to create a new account? (yes/no)");
             String response = scanner.nextLine();
+            // Given option to start
 
             if (response.equalsIgnoreCase("yes")) {
                 try {
@@ -25,7 +26,7 @@ public class AccountRegistrationCSV {
                 }
             } else {
                 System.out.println("Exiting. Goodbye!");
-                ; // Exit the loop if the user doesn't want to register
+                ; // Exit  if the user doesn't want to register
             }
 
 
@@ -41,7 +42,7 @@ public class AccountRegistrationCSV {
 
             System.out.print("Enter Username: ");
             String username = scanner.nextLine();
-
+        // Get username
 
             System.out.println("Password Requirements:");
             System.out.println("- 8+ characters");
@@ -49,13 +50,15 @@ public class AccountRegistrationCSV {
             System.out.println("- No spaces");
             System.out.print("Enter Password: ");
             String password = scanner.nextLine();
+        // Get password and paste requirements to screen
 
             System.out.print("Verify Password: ");
             String verifyPassword = scanner.nextLine();
 
+        // Password verifying mechanism
             System.out.print("Enter Email that includes @: ");
             String email = scanner.nextLine();
-
+        // Get email and verify format
             // Save the new account to the CSV file
         if( !accounts.containsKey(username) && isValidEmail(email) && isProperPassword(password) && password.equals(verifyPassword) ) {
             saveAccount(username, password, email);
@@ -71,7 +74,9 @@ public class AccountRegistrationCSV {
             System.out.println("Error: Please Input Password that matches requirements");
         }
         }
-        // Exit the loop after successful account creation
+        // Exit after successful account creation
+
+    // password verifying mechanism
 
     private static boolean isProperPassword(String password) {
         return password.length() >= 8 && password.matches(".*\\d.*") && password.matches(".*[A-Z].*")
@@ -106,6 +111,10 @@ public class AccountRegistrationCSV {
 
         return accounts;
     }
+
+
+    // email verifying mechanism
+
     private static boolean isValidEmail(String email) {
         if (email == null || email.isEmpty()) return false;
         String[] parts = email.split("@");
