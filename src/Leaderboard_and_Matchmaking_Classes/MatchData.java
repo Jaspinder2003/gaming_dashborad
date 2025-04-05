@@ -7,14 +7,24 @@ public class MatchData {
 
     private String playerUsername;
     private String opponentUsername;
+    private String gameType;
     private String outcome;
     private int turns;
 
-    public MatchData(String playerUsername, String opponentUsername, String outcome, int turns) {
+    public MatchData(String playerUsername, String opponentUsername, String gameType,  String outcome, int turns) {
         this.playerUsername = playerUsername;
         this.opponentUsername = opponentUsername;
+        this.gameType = gameType;
         this.outcome = outcome;
         this.turns = turns;
+    }
+
+    public String getGameType() {
+        return gameType;
+    }
+
+    public void setGameType(String gameType) {
+        this.gameType = gameType;
     }
 
     public String getPlayerUsername() {

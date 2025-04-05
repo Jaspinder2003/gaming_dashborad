@@ -33,13 +33,13 @@ public class PlayerStats {
         if (player1Won) {
             player1stats.addWin(gameType);
             player2stats.addLoss(gameType);
-            player1stats.addMatch(player1, player2, "Win", turns);
-            player2stats.addMatch(player2, player1, "Loss", turns);
+            player1stats.addMatch(player1, player2, "Win", gameType, turns);
+            player2stats.addMatch(player2, player1, "Loss", gameType,turns);
         } else {
             player1stats.addWin(gameType);
             player2stats.addLoss(gameType);
-            player1stats.addMatch(player1, player2, "Loss", turns);
-            player2stats.addMatch(player2, player1, "Win", turns);
+            player1stats.addMatch(player1, player2, "Loss", gameType,turns);
+            player2stats.addMatch(player2, player1, "Win", gameType,turns);
         }
 
         // Logic for ELO/MMR changes based on who won will be based on relative ranking differences

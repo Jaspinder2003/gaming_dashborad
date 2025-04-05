@@ -94,8 +94,8 @@ public class PlayerStatData {
      * @param outcome
      * @param turns
      */
-    public void addMatch(String playerUsername, String opponentUsername, String outcome, int turns) {
-        MatchData match = new MatchData(playerUsername, opponentUsername, outcome, turns);
+    public void addMatch(String playerUsername, String opponentUsername, String gameType, String outcome, int turns) {
+        MatchData match = new MatchData(playerUsername, opponentUsername, gameType, outcome, turns);
         this.matchHistory.addFirst(match);
         if (this.matchHistory.size() > 20) {
             this.matchHistory = this.matchHistory.subList(0, 20);

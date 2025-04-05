@@ -7,8 +7,8 @@ import java.util.HashMap;
  * This class is a stub for the database.
  * The stub database will hold the data in a csv file in the following format
  *         | games stats for chess         | game stats for connect 4       | game stats for go             | game stats for tic-tac-toe    |match history
- * username,games_played,games_won,elo,rank,games_played,games_won, elo,rank,games_played,games_won elo,rank,games_played,games_won,elo,rank,opponent_username,game_outcome,total_turns,...(continues for as many games as they played)
- * number of strings (17 + 3 per match)
+ * username,games_played,games_won,elo,rank,games_played,games_won, elo,rank,games_played,games_won elo,rank,games_played,games_won,elo,rank,opponent_username, game_type,game_outcome,total_turns,...(continues for as many games as they played)
+ * number of strings (17 + 4 per match)
  */
 public class DatabaseStub {
 
@@ -77,8 +77,8 @@ public class DatabaseStub {
             if (stat[0].equals(userName)) {
                 // generates the match history
                 List<MatchData> matchHistory = new ArrayList<>();
-                for (int i = stat.length - 1; i < 17; i -= 3){
-                    matchHistory.addFirst(new MatchData(stat[0], stat[i], stat[i-1], Integer.parseInt(stat[i-2])));
+                for (int i = stat.length - 1; i < 17; i -= 4){
+                    matchHistory.addFirst(new MatchData(stat[0], stat[i], stat[i-1], stat[i-2], Integer.parseInt(stat[i-3])));
                 }
                 int gamesPlayed = (Integer.parseInt(stat[1]) + Integer.parseInt(stat[5]) + Integer.parseInt(stat[9]) + Integer.parseInt(stat[13]));
                 int gamesWon = (Integer.parseInt(stat[2]) + Integer.parseInt(stat[6]) + Integer.parseInt(stat[10]) + Integer.parseInt(stat[14]));
@@ -188,9 +188,10 @@ public class DatabaseStub {
                 List<MatchData> matchHistory = playerStatData.getMatchHistory();
                 for (MatchData match : matchHistory) {
                     stat[i] = match.getOpponentUsername();
-                    stat[i+1] = match.getOutcome();
-                    stat[i+2] = String.valueOf(match.getTurns());
-                    i += 3;
+                    stat[i+1] = match.getGameType();
+                    stat[i+2] = match.getOutcome();
+                    stat[i+3] = String.valueOf(match.getTurns());
+                    i += 4;
                 }
             }
         }
