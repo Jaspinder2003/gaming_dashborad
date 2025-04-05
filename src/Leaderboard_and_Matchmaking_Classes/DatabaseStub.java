@@ -204,10 +204,9 @@ public class DatabaseStub {
      * adds the stating stats for a new player to the csv file
      * should be called when making a new account in authentication
      * @param username
-     * @param playerStats
      * @throws IOException
      */
-    private static void saveNewStats(String username, PlayerStatData playerStats) throws IOException {
+    private static void saveNewStats(String username) throws IOException {
         // Open the file in append mode and write the account details
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME, true))) {
             // when creating new stats the player is set to the lowest rank

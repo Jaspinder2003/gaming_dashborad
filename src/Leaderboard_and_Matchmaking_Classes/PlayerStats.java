@@ -89,6 +89,13 @@ public class PlayerStats {
         Leaderboard.updateRankings(gameType);
     }
 
+    /**
+     * gets the player stats for the entered username.
+     * used for displaying the players stats
+     * @param username
+     * @return
+     * @throws IOException
+     */
     public static PlayerStatData getPlayersStats(String username) throws IOException {
         return DatabaseStub.getPlayerStatData(username);
     }
