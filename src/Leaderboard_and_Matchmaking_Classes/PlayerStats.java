@@ -1,7 +1,6 @@
 package Leaderboard_and_Matchmaking_Classes;
 
 // This class is for giving the information from a completed game to the player statistics database
-// TODO: Update the function to reference placeholder functions correctly once they have been created
 // gameType could be changed to a Game object or maybe an int
 // Import player profile once it is created
 
@@ -18,7 +17,7 @@ public class PlayerStats {
      * @param gameType The type of game played (chess, checkers, etc.)
      * @param turns How many turns were played until the winning move
      */
-    public void updatePlayerStats(String player1, String player2, boolean player1Won, String gameType, int turns) throws IOException {
+    public static void updatePlayerStats(String player1, String player2, boolean player1Won, String gameType, int turns) throws IOException {
 
         // Get the mmr from the two players prior to the match, including how far apart they are
         PlayerStatData player1stats = DatabaseStub.getPlayerStatData(player1);
@@ -32,11 +31,15 @@ public class PlayerStats {
 
         // Add a win to the profile of the winning player, a loss to the other
         if (player1Won) {
-            player1gstats.addWin();
-            player2gstats.addLoss();
+            player1stats.addWin(gameType);
+            player2stats.addLoss(gameType);
+            player1stats.addMatch(player1, player2, "Win", turns);
+            player2stats.addMatch(player2, player1, "Loss", turns);
         } else {
-            player1gstats.addWin();
-            player2gstats.addLoss();
+            player1stats.addWin(gameType);
+            player2stats.addLoss(gameType);
+            player1stats.addMatch(player1, player2, "Loss", turns);
+            player2stats.addMatch(player2, player1, "Win", turns);
         }
 
         // Logic for ELO/MMR changes based on who won will be based on relative ranking differences
@@ -78,12 +81,16 @@ public class PlayerStats {
             mmr2 = 0;
         }
 
-        // Update the database with the new mmr numbers and send it to update the leaderboard data
+        // Update the database with the new mmr numbers and player stats
         player1gstats.setELO(mmr1);
         player2gstats.setELO(mmr2);
         DatabaseStub.updateStats(gameType, player1stats);
         DatabaseStub.updateStats(gameType, player2stats);
         Leaderboard.updateRankings(gameType);
+    }
+
+    public static PlayerStatData getPlayersStats(String username) throws IOException {
+        return DatabaseStub.getPlayerStatData(username);
     }
 
 }

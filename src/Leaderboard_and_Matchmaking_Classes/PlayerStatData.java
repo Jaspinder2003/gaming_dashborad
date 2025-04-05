@@ -27,58 +27,6 @@ public class PlayerStatData {
         this.matchHistory = matchHistory;
     }
 
-    /**
-     * Creating a new player with no stats yet
-     */
-//    public newPlayerData() {
-//
-//        overallGamesPlayed = 0;
-//        overallGamesWon = 0;
-//        overallWinRate = 0;
-//        gameStats = new HashMap<String gameType, GameStats gameStats>();
-//        GameStats gameOne = newProfile();
-//        GameStats gameTwo = newProfile();
-//        GameStats gameThree = newProfile();
-//        GameStats gameFour = newProfile(); // Can add more if more games are added;
-//        gameStats.put("Chess", gameOne);
-//        gameStats.put("Go", gameTwo);
-//        gameStats.put("Connect4", gameThree);
-//        gameStats.put("Tictactoe", gameFour);
-//        matchHistory = new ArrayList<MatchData>();
-//
-//    }
-
-
-    public PlayerStatData(int overallGamesPlayed, int overallGamesWon, int overallWinRate, Map<String, GameStats> gameStats, List<MatchData> matchHistory) {
-        this.overallGamesPlayed = overallGamesPlayed;
-        this.overallGamesWon = overallGamesWon;
-        this.overallWinRate = overallWinRate;
-        this.gameStats = gameStats;
-        this.matchHistory = matchHistory;
-    }
-
-//    /**
-//     * Update the ArrayList of matchHistory to keep it up to date, a limit of 20 recent matches are kept
-//     *
-//     * @param lastGame The game just played to be added
-//     */
-//    public void updateMatchHistory(MatchData lastGame) {
-//        matchHistory.add(lastGame);
-//        if (matchHistory.size() > 20) {
-//            matchHistory = matchHistory.subList(0, 20);
-//        }
-//        overallGamesPlayed;
-//        // lastGame.getWin is a placeholder until the function is added
-//        if (lastGame.getWin()) {
-//            gameStats.get(lastGame.getGame).addWin();
-//            overallGamesWon++;
-//        } else {
-//            gameStats.get(lastGame.getGame).addLoss();
-//        }
-//        this.setMatchWinRate();
-//
-//    }
-
     public int getOverallGamesPlayed() {
         return overallGamesPlayed;
     }
@@ -91,6 +39,22 @@ public class PlayerStatData {
         return overallWinRate;
     }
 
+    public GameStats getChessStats(String game) {
+        return gameStats.get("chess");
+    }
+
+    public GameStats getGoStats(String game) {
+        return gameStats.get("go");
+    }
+
+    public GameStats getConnect4Stats(String game) {
+        return gameStats.get("connect4");
+    }
+
+    public GameStats getTictactoeStats(String game) {
+        return gameStats.get("tictactoe");
+    }
+
     public GameStats getGameStats(String game) {
         return gameStats.get(game);
     }
@@ -98,6 +62,46 @@ public class PlayerStatData {
     public List<MatchData> getMatchHistory() {
         return matchHistory;
     }
+
+    /**
+     * adds a win to the players stats updating their overall and games stats
+     * @param gameType
+     */
+    public void addWin(String gameType) {
+        this.overallGamesPlayed ++;
+        this.overallGamesWon ++;
+        setMatchWinRate();
+        GameStats game = getGameStats(gameType);
+        game.addWin();
+    }
+
+    /**
+     * adds a loss to the players stats updating their overall and games stats
+     * @param gameType
+     */
+    public void addLoss(String gameType) {
+        this.overallGamesPlayed ++;
+        setMatchWinRate();
+        GameStats game = getGameStats(gameType);
+        game.addLoss();
+    }
+
+    /**
+     *  used to add a new match to the match history and keeps the match history to a max of 20 matches
+     *  the newest match will be in index 0 and the oldest match will be in index 20
+     * @param playerUsername
+     * @param opponentUsername
+     * @param outcome
+     * @param turns
+     */
+    public void addMatch(String playerUsername, String opponentUsername, String outcome, int turns) {
+        MatchData match = new MatchData(playerUsername, opponentUsername, outcome, turns);
+        this.matchHistory.addFirst(match);
+        if (this.matchHistory.size() > 20) {
+            this.matchHistory = this.matchHistory.subList(0, 20);
+        }
+    }
+
 
     // Helper to calculate winrate whenever it changes
     private double setMatchWinRate() {
