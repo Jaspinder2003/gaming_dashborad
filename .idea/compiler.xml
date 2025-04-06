@@ -6,10 +6,10 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="chatroom-server" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="chatroom-server" target="17" />
       <module name="seng-w25-project" target="23" />
     </bytecodeTargetLevel>
   </component>
