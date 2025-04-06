@@ -1,5 +1,6 @@
-
 package server;
+
+
 
 public class AuthMessage {
     private String type;

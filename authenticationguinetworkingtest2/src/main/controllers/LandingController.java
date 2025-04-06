@@ -1,4 +1,5 @@
-package ca.ucalgary.seng.p3.client.controllers;
+package main.controllers;
+
 
 import javafx.animation.FadeTransition;
 import javafx.animation.TranslateTransition;
@@ -59,4 +60,3 @@ public class LandingController {
     }
 
 }
-

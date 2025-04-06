@@ -1,3 +1,5 @@
+package main.authentication;
+
 //package ca.ucalgary.seng.p3.server.authentication;
 //
 //import java.util.ArrayList;

@@ -1,4 +1,5 @@
-package ca.ucalgary.seng.p3.client.controllers;
+package main.controllers;
+
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

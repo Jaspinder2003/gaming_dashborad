@@ -1,4 +1,6 @@
-//package ca.ucalgary.seng.p3.server.authentication;
+package main.authentication;
+
+//package authentication;
 //
 //import java.io.BufferedReader;
 //import java.io.FileReader;

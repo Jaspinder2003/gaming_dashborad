@@ -1,4 +1,5 @@
-package ca.ucalgary.seng.p3.client.controllers;
+package main.controllers;
+
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -248,4 +249,3 @@ public class HomeController {
         PageNavigator.navigateTo("settings");
     }
 }
-

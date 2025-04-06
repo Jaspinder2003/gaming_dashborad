@@ -1,5 +1,6 @@
-
 package server;
+
+
 
 public class Message {
     private String type;

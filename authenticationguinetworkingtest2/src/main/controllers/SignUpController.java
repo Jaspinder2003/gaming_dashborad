@@ -1,5 +1,6 @@
-package ca.ucalgary.seng.p3.client.controllers;
-import controllers.ClientSocketService;
+package main.controllers;
+
+import main.controllers.ClientSocketService;
 import ca.ucalgary.seng.p3.server.authentication.AccountRegistrationCSV;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

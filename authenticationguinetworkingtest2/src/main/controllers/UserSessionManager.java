@@ -1,4 +1,5 @@
-package ca.ucalgary.seng.p3.client.controllers;
+package main.controllers;
+
 
 import java.util.ArrayList;
 import java.util.List;

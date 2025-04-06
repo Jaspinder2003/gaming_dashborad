@@ -1,4 +1,5 @@
-package ca.ucalgary.seng.p3.server.authentication;
+package main.authentication;
+
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

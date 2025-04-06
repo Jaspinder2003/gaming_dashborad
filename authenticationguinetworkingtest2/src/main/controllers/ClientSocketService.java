@@ -1,4 +1,5 @@
-package controllers;
+package main.controllers;
+
 import com.google.gson.Gson;
 import server.AuthMessage;
 import server.Message;

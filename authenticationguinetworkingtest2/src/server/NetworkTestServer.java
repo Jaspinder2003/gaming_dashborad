@@ -1,5 +1,6 @@
-// NetworkTestServer.java
 package server;
+
+// NetworkTestServer.java
 
 import java.io.*;
 import java.net.*;

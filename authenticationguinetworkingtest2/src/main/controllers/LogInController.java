@@ -1,6 +1,7 @@
-package ca.ucalgary.seng.p3.client.controllers;
+package main.controllers;
+
 import ca.ucalgary.seng.p3.server.authentication.*;
-import controllers.ClientSocketService;
+import main.controllers.ClientSocketService;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;

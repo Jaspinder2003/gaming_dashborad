@@ -1,5 +1,6 @@
-
 package server;
+
+
 
 public class User {
     private String username;

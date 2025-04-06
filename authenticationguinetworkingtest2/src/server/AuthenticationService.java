@@ -1,7 +1,8 @@
-
 package server;
 
-import ca.ucalgary.seng.p3.server.authentication.PasswordHasher;
+
+
+import main.authentication.PasswordHasher;
 
 import java.io.*;
 import java.util.HashMap;
