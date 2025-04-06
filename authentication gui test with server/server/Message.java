@@ -5,6 +5,14 @@ public class Message {
     private String type;
     private String sender;
     private String content;
+    private String status;
+
+    public String getStatus() {
+    return status;
+}
+public void setStatus(String status) {
+this.status = status;
+}
 
     public Message() {}
 

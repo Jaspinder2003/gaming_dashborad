@@ -1,4 +1,4 @@
-package ca.ucalgary.seng.p3.client;
+package main;
 
 
 /**Run GUI from here**/

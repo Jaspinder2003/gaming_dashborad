@@ -24,7 +24,9 @@ public class ClientHandler implements Runnable {
     public void run() {
         try {
             String jsonLine;
+            System.out.println("[SERVER] Waiting for client message...");
             while ((jsonLine = in.readLine()) != null) {
+                System.out.println("[SERVER] Received: " + jsonLine);
                 Message message = gson.fromJson(jsonLine, Message.class);
                 chatRoom.broadcast(message);
             }
