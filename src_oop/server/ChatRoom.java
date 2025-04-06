@@ -1,25 +1,25 @@
 
 package server;
 
+import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class ChatRoom {
-    private final Set<User> users = ConcurrentHashMap.newKeySet();
+    private final Set<User> users = new HashSet<>();
 
-    public void join(User user) {
+    public synchronized void join(User user) {
         users.add(user);
-        broadcast(new Message(user.getUsername() + " has joined the chat.", user));
+        broadcast(new Message("status", user.getUsername(), user.getUsername() + " has joined the chat."));
     }
 
-    public void leave(User user) {
+    public synchronized void leave(User user) {
         users.remove(user);
-        broadcast(new Message(user.getUsername() + " has left the chat.", user));
+        broadcast(new Message("status", user.getUsername(), user.getUsername() + " has left the chat."));
     }
 
-    public void broadcast(Message message) {
+    public synchronized void broadcast(Message message) {
         for (User u : users) {
-            u.getHandler().sendMessage(message.format());
+            u.getHandler().sendMessage(message);
         }
     }
 }

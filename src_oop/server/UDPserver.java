@@ -1,50 +1,36 @@
 
 package server;
 
-import java.io.IOException;
-import java.net.*;
-import java.util.*;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
 
 public class UDPserver {
-    private static final int PORT = 9090;
-    private static final int BUFFER_SIZE = 1024;
-    private static final ChatRoom chatRoom = new ChatRoom();
-    private static final Map<InetSocketAddress, UDPUser> userMap = new HashMap<>();
-
     public static void main(String[] args) {
-        try (DatagramSocket socket = new DatagramSocket(PORT)) {
-            byte[] buffer = new byte[BUFFER_SIZE];
+        int port = 12345;
+        byte[] buffer = new byte[1024];
 
-            System.out.println("UDP Server started on port " + PORT);
+        try (DatagramSocket socket = new DatagramSocket(port)) {
+            System.out.println("UDP server is listening on port " + port);
 
             while (true) {
                 DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                 socket.receive(packet);
 
                 String received = new String(packet.getData(), 0, packet.getLength());
-                InetSocketAddress senderAddr = new InetSocketAddress(packet.getAddress(), packet.getPort());
+                String username = "user_" + packet.getPort(); // mock user
 
-                UDPUser user = userMap.get(senderAddr);
-                if (user == null) {
-                    user = new UDPUser(received.trim(), senderAddr);
-                    userMap.put(senderAddr, user);
-                    chatRoom.join(user);
-                    continue;
-                }
+                UDPUser user = new UDPUser(username, packet.getAddress(), packet.getPort());
+                Message message = new Message("chat", username, received);
 
-                Message message = new Message(received, user);
-                chatRoom.broadcast(message);
+                String json = new com.google.gson.Gson().toJson(message);
+                byte[] response = json.getBytes();
 
-                // Send response to all users
-                for (UDPUser u : userMap.values()) {
-                  byte[] response = message.format().getBytes();
-                    DatagramPacket responsePacket = new DatagramPacket(response, response.length,
-                            u.getAddress().getAddress(), u.getAddress().getPort());
-                    socket.send(responsePacket);
-                }
+                DatagramPacket responsePacket = new DatagramPacket(
+                        response, response.length, packet.getAddress(), packet.getPort());
+                socket.send(responsePacket);
             }
-
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

@@ -5,9 +5,8 @@ public class User {
     private String username;
     private ClientHandler handler;
 
-    public User(String username, ClientHandler handler) {
+    public User(String username) {
         this.username = username;
-        this.handler = handler;
     }
 
     public String getUsername() {
@@ -16,5 +15,9 @@ public class User {
 
     public ClientHandler getHandler() {
         return handler;
+    }
+
+    public void setHandler(ClientHandler handler) {
+        this.handler = handler;
     }
 }

@@ -1,57 +1,40 @@
 
 package server;
 
-import java.io.*;
-import java.net.Socket;
+import com.google.gson.Gson;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 public class ClientHandler implements Runnable {
-    private Socket socket;
-    private BufferedReader in;
-    private PrintWriter out;
-    private User user;
-    private ChatRoom chatRoom;
+    private final BufferedReader in;
+    private final PrintWriter out;
+    private final ChatRoom chatRoom;
+    private final User user;
+    private final Gson gson = new Gson();
 
-    public ClientHandler(Socket socket, ChatRoom chatRoom) {
-        this.socket = socket;
+    public ClientHandler(BufferedReader in, PrintWriter out, ChatRoom chatRoom, User user) {
+        this.in = in;
+        this.out = out;
         this.chatRoom = chatRoom;
+        this.user = user;
     }
 
     @Override
     public void run() {
         try {
-            in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            out = new PrintWriter(socket.getOutputStream(), true);
-
-            out.println("Enter your username: ");
-            String username = in.readLine();
-
-            this.user = new User(username, this);
-            chatRoom.join(user);
-
-            String message;
-            while ((message = in.readLine()) != null) {
-                chatRoom.broadcast(new Message(message, user));
+            String jsonLine;
+            while ((jsonLine = in.readLine()) != null) {
+                Message message = gson.fromJson(jsonLine, Message.class);
+                chatRoom.broadcast(message);
             }
-
         } catch (IOException e) {
             System.out.println("Client disconnected: " + e.getMessage());
-        } finally {
-            cleanup();
         }
     }
 
-    public void sendMessage(String message) {
-        out.println(message);
-    }
-
-    private void cleanup() {
-        try {
-            chatRoom.leave(user);
-            if (in != null) in.close();
-            if (out != null) out.close();
-            if (socket != null) socket.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public void sendMessage(Message message) {
+        String json = gson.toJson(message);
+        out.println(json);
     }
 }

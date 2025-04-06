@@ -1,17 +1,23 @@
 
 package server;
 
-import java.net.InetSocketAddress;
+import java.net.InetAddress;
 
 public class UDPUser extends User {
-    private InetSocketAddress address;
+    private InetAddress address;
+    private int port;
 
-    public UDPUser(String username, InetSocketAddress address) {
-        super(username, null);
+    public UDPUser(String username, InetAddress address, int port) {
+        super(username);
         this.address = address;
+        this.port = port;
     }
 
-    public InetSocketAddress getAddress() {
+    public InetAddress getAddress() {
         return address;
+    }
+
+    public int getPort() {
+        return port;
     }
 }

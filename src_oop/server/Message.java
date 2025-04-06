@@ -1,23 +1,40 @@
 
 package server;
 
-import java.time.LocalDateTime;
-
 public class Message {
-    private final String content;
-    private final User sender;
-    private final LocalDateTime timestamp;
+    private String type;
+    private String sender;
+    private String content;
 
-    public String format() {
-    return "[" + timestamp.toLocalTime() + "] " + sender.getUsername() + ": " + content;
-}
+    public Message() {}
 
-
-    public Message(String content, User sender) {
-        this.content = content;
+    public Message(String type, String sender, String content) {
+        this.type = type;
         this.sender = sender;
-        this.timestamp = LocalDateTime.now();
+        this.content = content;
     }
 
+    public String getType() {
+        return type;
+    }
 
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getSender() {
+        return sender;
+    }
+
+    public void setSender(String sender) {
+        this.sender = sender;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
 }
