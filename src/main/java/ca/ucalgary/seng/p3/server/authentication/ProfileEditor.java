@@ -249,7 +249,7 @@ public class ProfileEditor {
     }
 
     // Account operations
-    String[] getAccountDetails(String username) throws IOException {
+    public String[] getAccountDetails(String username) throws IOException {
         Map<String, String[]> accounts = loadAccounts();
         return accounts.get(username);
     }

@@ -1,5 +1,5 @@
 package ca.ucalgary.seng.p3.client;
-import ca.ucalgary.seng.p3.client.controllers.LogInController;
+import ca.ucalgary.seng.p3.client.reflection.AuthReflector;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -7,10 +7,18 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Main application class that demonstrates how to set up the reflection-based
+ * authentication system.
+ */
 public class GameApplication extends Application{
     @Override
     public void start(Stage primaryStage) throws IOException {
-        // Load first window (Player 1)
+        // Initialize the Auth Reflector (magic method finder)
+        // Just getting the instance is enough to set it up
+        AuthReflector.getInstance();
+
+        // Now load the UI as usual
         FXMLLoader fxmlLoader1 = new FXMLLoader(GameApplication.class.getResource("/landing.fxml"));
         Scene scene1 = new Scene(fxmlLoader1.load(), 900, 600);
         Stage stage1 = new Stage();
@@ -23,7 +31,7 @@ public class GameApplication extends Application{
         //logs user out automatically when they exit screen
         stage1.setOnCloseRequest(event -> {
             try {
-                LogInController.performLogout();
+                ca.ucalgary.seng.p3.client.controllers.LogInController.performLogout();
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -32,7 +40,7 @@ public class GameApplication extends Application{
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
 }
 
