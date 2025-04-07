@@ -14,23 +14,32 @@ public class GameServer {
         ServerNetworkManager server = new ServerNetworkManager();
 
         try {
-            server.start(8080, (message) -> {
+            server.start(8080, (wrapper) -> {
                 try {
-                    Socket socket = (Socket) message.get("socket");
-                    JSONObject data = message.getJSONObject("data");
-                    System.out.println("Received from client: " + data.toString());
+                    // Retrieve the originating socket and the JSON message.
+                    Socket clientSocket = (Socket) wrapper.get("socket");
+                    JSONObject data = wrapper.getJSONObject("data");
+                    System.out.println("Received from client " + clientSocket.getRemoteSocketAddress()
+                            + ": " + data.toString());
 
-                    // Echo back the received message for acknowledgment/logging.
-                    PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-                    out.println(data.toString());
+                    // Check if this client is matched with an opponent.
+                    Socket opponentSocket = MatchManager.getOpponent(clientSocket);
+                    if (opponentSocket != null && !opponentSocket.isClosed()) {
+                        // Forward the message to the opponent.
+                        PrintWriter out = new PrintWriter(opponentSocket.getOutputStream(), true);
+                        out.println(data.toString());
+                        System.out.println("Forwarded message to opponent: " + opponentSocket.getRemoteSocketAddress());
+                    } else {
+                        // If not matched (or no opponent available), you may send an error or do nothing.
+                        System.out.println("No opponent found for " + clientSocket.getRemoteSocketAddress());
+                    }
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             });
 
-            System.out.println("Server running...");
-            // Keep the server running until user input (press Enter to exit)
-            System.in.read();
+            System.out.println("Multi-Client Server running...");
+            System.in.read(); // Keeps the server alive until input is provided.
         } catch (IOException e) {
             System.err.println("Server error: " + e.getMessage());
         } finally {

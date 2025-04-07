@@ -18,12 +18,12 @@ public class GameClient {
 
     public void start() {
         try {
-            // Connect to the server (for logging/synchronization if needed)
+            // Connect to the server for logging/synchronization.
             network.connect("localhost", 8080, this::handleServerMessage);
             System.out.println("Connected to server.");
 
             // Ask the user which game to play.
-            System.out.print("Enter game type (connect4, tictactoe, go, chess): ");
+            System.out.print("Enter game type (chess, connect4, tictactoe, go): ");
             String gameType = scanner.nextLine().trim();
             game = GameFactory.createGame(gameType);
             System.out.println("Game " + gameType + " started!");
@@ -42,11 +42,6 @@ public class GameClient {
             System.out.println("\nCurrent Game State:");
             System.out.println(game.getGameState().toString(2));
 
-            if (game.isGameOver()) {
-                System.out.println("Game over! Winner: " + game.getWinner());
-                break;
-            }
-
             System.out.print("Enter your move (or 'quit' to exit): ");
             String input = scanner.nextLine().trim();
             if ("quit".equalsIgnoreCase(input)) {
@@ -54,23 +49,52 @@ public class GameClient {
             }
 
             try {
-                // Delegate move parsing to the game instance.
+                // Parse the user input into a move object.
                 JSONObject move = game.parseMove(input);
-                game.processMove(move);
-                // Build the outgoing JSON request
+                // Update local game state with the new move.
+                boolean gameOver = game.updateGame(move);
+                // Build a JSON object with the move and send to the server.
                 JSONObject request = new JSONObject();
-                if (request.has("move")) request.remove("move");
                 request.put("move", move);
                 network.sendMessage(request);
+
+                // If the move ends the game, create final stats and send.
+                if (gameOver) {
+                    JSONObject finalStats = new JSONObject();
+                    finalStats.put("finalStats", true);
+                    finalStats.put("winner", game.getWinner());
+                    finalStats.put("playerOneTurns", game.getPlayerOneTurns());
+                    finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
+                    finalStats.put("gameType", game.getGameState().optString("gameType"));
+                    finalStats.put("moves", game.getGameState().opt("moves"));
+                    network.sendMessage(finalStats);
+                    System.out.println("Final stats sent to server: " + finalStats.toString());
+                }
             } catch (Exception e) {
                 System.out.println("Invalid move: " + e.getMessage());
             }
         }
     }
 
-    private void handleServerMessage(JSONObject message) {
-        // Log any echoed message from the server.
-        System.out.println("Server echoed: " + message.toString());
+    private void handleServerMessage(JSONObject update) {
+        // Process an incoming update (e.g., opponent's move).
+        boolean gameOver = game.updateGame(update);
+        if (gameOver) {
+            JSONObject finalStats = new JSONObject();
+            finalStats.put("finalStats", true);
+            finalStats.put("winner", game.getWinner());
+            finalStats.put("playerOneTurns", game.getPlayerOneTurns());
+            finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
+            finalStats.put("gameType", game.getGameState().optString("gameType"));
+            finalStats.put("moves", game.getGameState().opt("moves"));
+            try {
+                network.sendMessage(finalStats);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            System.out.println("Final stats sent to server: " + finalStats.toString());
+        }
+        System.out.println("Received update: " + update.toString());
     }
 
     public static void main(String[] args) {
