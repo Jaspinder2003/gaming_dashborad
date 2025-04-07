@@ -88,7 +88,7 @@ public class Connect4_Board {
 
         if( column < 0 || column > 6){
             return false;
-        }else if(isColumnFull()){
+        }else if(isColumnFull(column)){
             return false;
         }
         else{
@@ -248,26 +248,15 @@ public class Connect4_Board {
     }
 
     /*  isColumnFull() Checks if any of the columns in the board are full.*/
-    public boolean isColumnFull(){
-        int i = 0;
-
-
-        while(i < COLUMNS){
-            if(!Board[0][i].equals("[ ]") && !Board[0][i].equals("[ ]\n")){
-                System.out.println("column full");
-
-                return true;
-            }else{
-                i++;
-            }
+    public boolean isColumnFull(int column){
+        //To Check if the specified column is full
+        if(!Board[0][column].equals("[ ]") && !Board[0][column].equals("[ ]\n")){
+            System.out.println("column full");
+            return true;
+        }else{
+            return false;
         }
-
-        return false;
     }
-
-
-
-
 
 
     /* printBoard() prints the current  state of the board. */
