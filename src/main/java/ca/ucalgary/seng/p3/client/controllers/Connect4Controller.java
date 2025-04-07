@@ -77,7 +77,7 @@ public class Connect4Controller {
         updateGUIBoard();
 
         if (gameBoard.checkWin(currentPlayer.getSelectedSymbol())) {
-            showAlert(Alert.AlertType.INFORMATION, "Game Over", "Congratulations!" + currentPlayer.getName() + " wins!");
+            showAlert(Alert.AlertType.INFORMATION, "Game Over", "Congratulations " + currentPlayer.getName() + "! You have won this game!");
             disableBoard();
             return;
         }
