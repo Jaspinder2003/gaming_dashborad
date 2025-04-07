@@ -22,7 +22,8 @@ public class ViewPlayerProfile {
         stats.put("goStats", getGameStats(playerStats.getGameStats("go")));
         stats.put("tictactoeStats", getGameStats(playerStats.getGameStats("tictactoe")));
 
-        //stats.put("matchHistory", playerStats.getMatchHistory());
+        // Add match history to stats
+        stats.put("matchHistory", MatchHistory.getMatchHistory(username));
 
         return stats;
     }
@@ -48,6 +49,7 @@ public class ViewPlayerProfile {
         return stats;
     }
 
+
     private static Map<String, Integer> getLeaderboardPosition(String username, String gameType) throws IOException {
         LeaderboardData leaderboard = DatabaseStub.getLeaderboard(gameType);
         int index = leaderboard.getPlayerIds().indexOf(username);
@@ -61,7 +63,7 @@ public class ViewPlayerProfile {
 
     public static void main(String[] args) {
         try {
-            String testPlayer = "player1";
+            String testPlayer = "player2";
 
             System.out.println("=== Player Statistics for " + testPlayer + " ===");
             System.out.println("--------------------------------------------");
@@ -84,7 +86,22 @@ public class ViewPlayerProfile {
             printGameStats("Go", (Map<String, Integer>) playerStats.get("goStats"));
             printGameStats("Tic-Tac-Toe", (Map<String, Integer>) playerStats.get("tictactoeStats"));
 
-            // Match history pending
+            // Match history
+            System.out.println("\nMatch History:");
+            List<MatchData> matchHistory = (List<MatchData>) playerStats.get("matchHistory");
+            if (matchHistory.isEmpty()) {
+                System.out.println("No match history available.");
+            } else {
+                System.out.println("Opponent       Game Type       Result       Turns");
+                System.out.println("----------------------------------------------");
+                for (MatchData match : matchHistory) {
+                    System.out.printf("%-15s %-15s %-12s %d\n",
+                            match.getOpponentUsername(),
+                            match.getGameType(),
+                            match.getOutcome(),
+                            match.getTurns());
+                }
+            }
 
             // Leaderboard positions
             System.out.println("\nLeaderboard Positions:");
