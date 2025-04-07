@@ -1,108 +1,119 @@
 package authentication;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
+import Leaderboard_and_Matchmaking_Classes.*;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class ViewPlayerProfile {
-    private static final String ACCOUNTS_FILE = "accounts.csv";
-    private String username;
-    private String email;
-    private MatchHistory matchHistory;
 
-    public ViewPlayerProfile(String username, MatchHistory matchHistory) {
-        this.username = username;
-        this.matchHistory = matchHistory;
-        loadProfile();
+    public static Map<String, Object> getPlayerStats(String username) throws IOException {
+        PlayerStatData playerStats = DatabaseStub.getPlayerStatData(username);
+        Map<String, Object> stats = new HashMap<>();
+
+        stats.put("username", username);
+        stats.put("overallGamesPlayed", playerStats.getOverallGamesPlayed());
+        stats.put("overallGamesWon", playerStats.getOverallGamesWon());
+        stats.put("overallWinRate", playerStats.getOverallWinRate());
+
+        stats.put("chessStats", getGameStats(playerStats.getGameStats("chess")));
+        stats.put("connect4Stats", getGameStats(playerStats.getGameStats("connect4")));
+        stats.put("goStats", getGameStats(playerStats.getGameStats("go")));
+        stats.put("tictactoeStats", getGameStats(playerStats.getGameStats("tictactoe")));
+
+        //stats.put("matchHistory", playerStats.getMatchHistory());
+
+        return stats;
     }
 
-    private void loadProfile() {
-        Map<String, String[]> accounts = new HashMap<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(ACCOUNTS_FILE))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                String[] parts = line.split(",");
-                if (parts.length >= 3) {
-                    accounts.put(parts[0], new String[]{parts[1], parts[2]});
-                }
-            }
+    public static Map<String, Map<String, Integer>> getLeaderboardPositions(String username) throws IOException {
+        Map<String, Map<String, Integer>> positions = new HashMap<>();
+
+        positions.put("chess", getLeaderboardPosition(username, "chess"));
+        positions.put("connect4", getLeaderboardPosition(username, "connect4"));
+        positions.put("go", getLeaderboardPosition(username, "go"));
+        positions.put("tictactoe", getLeaderboardPosition(username, "tictactoe"));
+
+        return positions;
+    }
+
+    private static Map<String, Integer> getGameStats(GameStats gameStats) {
+        Map<String, Integer> stats = new HashMap<>();
+        stats.put("gamesPlayed", gameStats.getGamesPlayed());
+        stats.put("gamesWon", gameStats.getGamesWon());
+        stats.put("elo", gameStats.getELO());
+        stats.put("rank", gameStats.getRank());
+        stats.put("winRate", (int)(gameStats.getWinRate()));
+        return stats;
+    }
+
+    private static Map<String, Integer> getLeaderboardPosition(String username, String gameType) throws IOException {
+        LeaderboardData leaderboard = DatabaseStub.getLeaderboard(gameType);
+        int index = leaderboard.getPlayerIds().indexOf(username);
+
+        Map<String, Integer> position = new HashMap<>();
+        position.put("rank", index != -1 ? index + 1 : -1);
+        position.put("elo", index != -1 ? leaderboard.getPlayerScores().get(index) : 0);
+
+        return position;
+    }
+
+    public static void main(String[] args) {
+        try {
+            String testPlayer = "player1";
+
+            System.out.println("=== Player Statistics for " + testPlayer + " ===");
+            System.out.println("--------------------------------------------");
+
+            // Get all stats
+            Map<String, Object> playerStats = getPlayerStats(testPlayer);
+            Map<String, Map<String, Integer>> leaderboardPositions = getLeaderboardPositions(testPlayer);
+
+            // Overall stats
+            System.out.println("Overall Statistics:");
+            System.out.println("Games Played: " + playerStats.get("overallGamesPlayed"));
+            System.out.println("Games Won: " + playerStats.get("overallGamesWon"));
+            System.out.printf("Win Rate: %.2f%%\n", playerStats.get("overallWinRate"));
+            System.out.println();
+
+            // Game-specific stats
+            System.out.println("Game-Specific Statistics:");
+            printGameStats("Chess", (Map<String, Integer>) playerStats.get("chessStats"));
+            printGameStats("Connect 4", (Map<String, Integer>) playerStats.get("connect4Stats"));
+            printGameStats("Go", (Map<String, Integer>) playerStats.get("goStats"));
+            printGameStats("Tic-Tac-Toe", (Map<String, Integer>) playerStats.get("tictactoeStats"));
+
+            // Match history pending
+
+            // Leaderboard positions
+            System.out.println("\nLeaderboard Positions:");
+            System.out.printf("  %-12s: Rank %d (ELO: %d)\n", "Chess",
+                    leaderboardPositions.get("chess").get("rank"),
+                    leaderboardPositions.get("chess").get("elo"));
+            System.out.printf("  %-12s: Rank %d (ELO: %d)\n", "Connect4",
+                    leaderboardPositions.get("connect4").get("rank"),
+                    leaderboardPositions.get("connect4").get("elo"));
+            System.out.printf("  %-12s: Rank %d (ELO: %d)\n", "Go",
+                    leaderboardPositions.get("go").get("rank"),
+                    leaderboardPositions.get("go").get("elo"));
+            System.out.printf("  %-12s: Rank %d (ELO: %d)\n", "Tictactoe",
+                    leaderboardPositions.get("tictactoe").get("rank"),
+                    leaderboardPositions.get("tictactoe").get("elo"));
+
         } catch (IOException e) {
-            System.out.println("Error loading account data: " + e.getMessage());
-            return;
-        }
-
-        if (accounts.containsKey(username)) {
-            this.email = accounts.get(username)[1];
-        } else {
-            System.out.println("User not found in the database.");
+            System.err.println("Error during testing: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
-    public void displayProfile() {
-        if (email == null) {
-            System.out.println("Profile not available for user: " + username);
-            return;
-        }
-
-        System.out.println("\n=== Player Profile ===");
-        System.out.println("Username: " + username);
-        System.out.println("Email: " + email);
-        System.out.println("=====================");
-
-        // Create a temporary GameStats object to represent the player for match history lookup
-        GameStats playerStats = new GameStats(username);
-        matchHistory.displayMatchHistoryForPlayer(playerStats);
-    }
-
-    // Inner class to represent player stats for match history lookup
-    private static class GameStats {
-        private String username;
-
-        public GameStats(String username) {
-            this.username = username;
-        }
-
-        public String getUsername() {
-            return username;
-        }
-
-        // Dummy implementations for match history compatibility
-        public int getELO() {
-            return 0; // Actual implementation would fetch from database
-        }
-
-        public int getGamesPlayed() {
-            return 0; // Actual implementation would fetch from database
-        }
-
-        public int getGamesWon() {
-            return 0; // Actual implementation would fetch from database
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            GameStats gameStats = (GameStats) obj;
-            return username.equals(gameStats.username);
-        }
-
-        @Override
-        public int hashCode() {
-            return username.hashCode();
-        }
-    }
-    public class Main {
-        public static void main(String[] args) {
-            // Initialize match history
-            MatchHistory matchHistory = new MatchHistory();
-
-            // Create and display profile for a player
-            ViewPlayerProfile profile = new ViewPlayerProfile("someUsername", matchHistory);
-            profile.displayProfile();
-        }
+    private static void printGameStats(String gameName, Map<String, Integer> stats) {
+        System.out.println("  " + gameName + ":");
+        System.out.println("    Games Played: " + stats.get("gamesPlayed"));
+        System.out.println("    Games Won: " + stats.get("gamesWon"));
+        System.out.printf("    Win Rate: %.2f%%\n", stats.get("winRate").doubleValue());
+        System.out.println("    ELO Rating: " + stats.get("elo"));
+        System.out.println("    Rank: " + stats.get("rank"));
+        System.out.println();
     }
 }

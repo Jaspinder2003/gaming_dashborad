@@ -1,0 +1,5 @@
+player1,10,7,1250,1,15,10,1400,2,5,2,800,5,20,15,1100,3,player2,chess,Win,35,player3,chess,Loss,28,player4,connect4,Win,42
+player2,8,5,1200,2,12,8,1350,3,7,3,850,4,15,10,1050,4,player1,chess,Loss,35,player5,go,Win,60,player6,tictactoe,Loss,15
+player3,15,9,1300,3,20,12,1450,1,10,4,900,3,25,18,1150,2,player1,chess,Win,28,player4,connect4,Loss,30,player7,go,Win,45
+player4,5,2,1100,5,8,3,1250,5,3,1,750,6,10,4,950,6,player3,connect4,Win,30,player8,tictactoe,Loss,12,player9,chess,Win,25
+player5,12,8,1150,4,18,10,1300,4,8,5,950,2,15,8,1000,5,player2,go,Loss,60,player10,connect4,Win,38,player11,chess,Loss,22
