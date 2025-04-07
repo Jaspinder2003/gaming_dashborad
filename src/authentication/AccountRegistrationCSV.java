@@ -62,7 +62,7 @@ public class AccountRegistrationCSV {
             // Save the new account to the CSV file
         if( !accounts.containsKey(username) && isValidEmail(email) && isProperPassword(password) && password.equals(verifyPassword) ) {
             saveAccount(username, password, email);
-            //Leaderboard_and_Matchmaking_Classes.DatabaseStub.saveNewStats(username);
+            Leaderboard_and_Matchmaking_Classes.DatabaseStub.saveNewStats(username);
             System.out.println("Account created successfully! Please login.");
         } else if (accounts.containsKey(username) && username != null) {
             System.out.println("Error: Username already exists. Try again.");
