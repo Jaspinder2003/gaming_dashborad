@@ -73,7 +73,7 @@
 
                     <!-- First row -->
                     <Button fx:id="btn00" onAction="#handleCellClick" prefHeight="163.0" prefWidth="170.0" text=""
-                            style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0;" />
+                            style="-fx-background-color: transparent; -fx-border-color: transparent;" />
                     <Button fx:id="btn01" onAction="#handleCellClick" prefHeight="163.0" prefWidth="170.0" text="" GridPane.columnIndex="1"
                             style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0;" />
                     <Button fx:id="btn02" onAction="#handleCellClick" prefHeight="163.0" prefWidth="170.0" text="" GridPane.columnIndex="2"
