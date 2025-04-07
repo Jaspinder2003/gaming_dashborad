@@ -1,5 +1,5 @@
 
-package server;
+package main.java.server;
 
 import java.util.HashSet;
 import java.util.Set;

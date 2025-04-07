@@ -1,5 +1,5 @@
 
-package server;
+package main.java.server;
 
 import java.net.InetAddress;
 

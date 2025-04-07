@@ -1,5 +1,5 @@
-package server.gamelogic.connect4;
-import server.gamelogic.connect4.Player;
+package main.java.server.gamelogic.connect4;
+import main.java.server.gamelogic.connect4.Player;
 
 import java.util.Scanner;
 

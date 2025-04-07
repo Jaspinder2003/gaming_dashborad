@@ -1,4 +1,4 @@
-package server.gamelogic.chess;
+package main.java.server.gamelogic.chess;
 
 import java.util.ArrayList;
 import java.util.List;

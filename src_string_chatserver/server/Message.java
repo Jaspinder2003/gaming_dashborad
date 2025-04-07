@@ -1,5 +1,5 @@
 
-package server;
+package main.java.server;
 
 public class Message {
     private String type;

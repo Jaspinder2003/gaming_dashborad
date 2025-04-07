@@ -1,4 +1,4 @@
-package server.gamelogic.connect4;
+package main.java.server.gamelogic.connect4;
 
 public class Connect4_Board {
     private final int ROWS = 6;
