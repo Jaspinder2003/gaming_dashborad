@@ -9,7 +9,7 @@ import java.io.IOException;
 public class GameApplication extends Application{
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(GameApplication.class.getResource("/landing.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(GameApplication.class.getResource("/connect4.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
 
         stage.setTitle("Board Games");
