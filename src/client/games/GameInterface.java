@@ -1,11 +1,11 @@
-package server.games;
+package client.games;
 
 import org.json.JSONObject;
 
 public interface GameInterface {
+    void processMove(JSONObject move);
     JSONObject getGameState();
-    JSONObject processMove(String playerId, JSONObject moveData);
     boolean isGameOver();
     String getWinner();
-    int getPlayerNumber(String playerId);
+    JSONObject parseMove(String input) throws Exception;
 }

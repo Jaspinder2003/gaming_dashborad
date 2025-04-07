@@ -6,8 +6,6 @@ import java.io.PrintWriter;
 import java.net.Socket;
 
 public class GameServer {
-    private final GameManager gameManager = new GameManager();
-
     public static void main(String[] args) {
         new GameServer().start();
     }
@@ -20,61 +18,23 @@ public class GameServer {
                 try {
                     Socket socket = (Socket) message.get("socket");
                     JSONObject data = message.getJSONObject("data");
-                    String type = data.getString("type");
-                    String playerId = data.getString("playerId");
-                    PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+                    System.out.println("Received from client: " + data.toString());
 
-                    switch (type) {
-                        case "CREATE_LOBBY":
-                            handleCreateLobby(playerId, data, out);
-                            break;
-                        case "JOIN_LOBBY":
-                            handleJoinLobby(playerId, data, out);
-                            break;
-                        case "MAKE_MOVE":
-                            handleMakeMove(playerId, data, out);
-                            break;
-                        default:
-                            sendError(out, "Unknown command");
-                    }
+                    // Echo back the received message for acknowledgment/logging.
+                    PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+                    out.println(data.toString());
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             });
 
-            System.out.println("Multi-Game Server running...");
+            System.out.println("Server running...");
+            // Keep the server running until user input (press Enter to exit)
             System.in.read();
-
         } catch (IOException e) {
             System.err.println("Server error: " + e.getMessage());
         } finally {
             server.stop();
         }
-    }
-
-    private void handleCreateLobby(String playerId, JSONObject data, PrintWriter out) {
-        String gameType = data.getString("gameType");
-        JSONObject response = gameManager.createLobby(playerId, gameType);
-        out.println(response.toString());
-    }
-
-    private void handleJoinLobby(String playerId, JSONObject data, PrintWriter out) {
-        String lobbyId = data.getString("lobbyId");
-        JSONObject response = gameManager.joinLobby(playerId, lobbyId);
-        out.println(response.toString());
-    }
-
-    private void handleMakeMove(String playerId, JSONObject data, PrintWriter out) {
-        String gameId = data.getString("gameId");
-        JSONObject move = data.getJSONObject("move");
-        JSONObject response = gameManager.processGameMove(gameId, playerId, move);
-        out.println(response.toString());
-    }
-
-    private void sendError(PrintWriter out, String message) {
-        JSONObject response = new JSONObject();
-        response.put("status", "error");
-        response.put("message", message);
-        out.println(response.toString());
     }
 }
