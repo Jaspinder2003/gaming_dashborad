@@ -69,7 +69,7 @@ public class Connect4Controller {
         Color discColor = isLocalPlayerTurn ? Color.RED : Color.YELLOW;
 
         if (!gameBoard.validMove(column)) {
-            showAlert(Alert.AlertType.WARNING, "Invalid Move", "Column " + (column + 1) + " is full or out of bounds.");
+            showAlert(Alert.AlertType.WARNING, "Invalid Move", "Column " + (column + 1) + " is Full.");
             return;
         }
 
@@ -77,7 +77,7 @@ public class Connect4Controller {
         updateGUIBoard();
 
         if (gameBoard.checkWin(currentPlayer.getSelectedSymbol())) {
-            showAlert(Alert.AlertType.INFORMATION, "Game Over", currentPlayer.getName() + " wins!");
+            showAlert(Alert.AlertType.INFORMATION, "Game Over", "Congratulations!" + currentPlayer.getName() + " wins!");
             disableBoard();
             return;
         }
@@ -157,13 +157,12 @@ public class Connect4Controller {
         updateTurnIndicator();
     }
     private boolean isBoardFull() {
-        // Check each column; if any column can accept a disc, the board is not full
         for (int col = 0; col < COLUMNS; col++) {
             if (gameBoard.validMove(col)) {
-                return false; // Found a column that can accept a disc, so board is not full
+                return false;
             }
         }
-        return true; // No columns can accept a disc, so board is full
+        return true;
     }
 
     @FXML
