@@ -1,0 +1,7 @@
+
+
+javac -cp "json-20230227.jar" --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javafx.controls,javafx.fxml server/*.java
+
+java -cp ".;json-20230227.jar" server.TCPserver
+
+java -cp ".;json-20230227.jar" server.TCPclient
