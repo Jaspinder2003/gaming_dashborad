@@ -5,3 +5,10 @@ javac -cp "json-20230227.jar" --module-path "C:\Program Files\Java\javafx-sdk-24
 java -cp ".;json-20230227.jar" server.TCPserver
 
 java -cp ".;json-20230227.jar" server.TCPclient
+
+How to use Maven to Run Server
+--
+Do all in CD:/../src/main/java
+1. mvn clean
+2. mvn compile
+3. mvn install

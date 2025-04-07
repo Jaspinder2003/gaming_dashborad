@@ -10,7 +10,7 @@ public class TCPConnection extends Connection {
     private volatile boolean closing = false;
 
     public TCPConnection(SocketAddress remoteAddress) {
-        super(remoteAddress, ProtocolType.TCP);
+        super(remoteAddress);
     }
 
     @Override
@@ -51,7 +51,7 @@ public class TCPConnection extends Connection {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         byte[] temp = new byte[1024];
         int bytesRead;
-        
+
         while ((bytesRead = inputStream.read(temp)) != -1) {
             buffer.write(temp, 0, bytesRead);
             if (inputStream.available() == 0) break;

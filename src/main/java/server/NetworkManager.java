@@ -6,22 +6,31 @@ import java.net.SocketTimeoutException;
 import java.util.*;
 import java.util.concurrent.*;
 
+/**
+ * Manages network connections and communication.
+ * Streamlined to support TCP connections only.
+ */
 public class NetworkManager {
     private final Set<Connection> activeConnections = ConcurrentHashMap.newKeySet();
     private final ExecutorService connectionPool = Executors.newCachedThreadPool();
     private volatile boolean shuttingDown = false;
 
-    public Connection createConnection(SocketAddress remoteAddress, Connection.ProtocolType protocolType) {
+    /**
+     * Creates a new TCP connection to the specified address
+     */
+    public Connection createConnection(SocketAddress remoteAddress) {
         if (shuttingDown) {
             throw new IllegalStateException("Manager is shutting down");
         }
-        
-        Connection connection = protocolType == Connection.ProtocolType.TCP ?
-                new TCPConnection(remoteAddress) : new UDPConnection(remoteAddress);
+
+        Connection connection = new TCPConnection(remoteAddress);
         activeConnections.add(connection);
         return connection;
     }
 
+    /**
+     * Establishes a connection
+     */
     public void establishConnection(Connection connection) throws IOException {
         if (shuttingDown) {
             throw new IllegalStateException("Manager is shutting down");
@@ -29,6 +38,9 @@ public class NetworkManager {
         connection.connect();
     }
 
+    /**
+     * Closes a connection and removes it from active connections
+     */
     public void closeConnection(Connection connection) throws IOException {
         if (connection != null) {
             connection.disconnect();
@@ -36,9 +48,12 @@ public class NetworkManager {
         }
     }
 
+    /**
+     * Sends data asynchronously over the specified connection
+     */
     public void sendAsync(Connection connection, byte[] data) {
         if (shuttingDown) return;
-        
+
         connectionPool.execute(() -> {
             try {
                 if (connection.isConnected()) {
@@ -50,9 +65,12 @@ public class NetworkManager {
         });
     }
 
+    /**
+     * Sets up asynchronous reception of data from the specified connection
+     */
     public void receiveAsync(Connection connection, DataCallback callback) {
         if (shuttingDown) return;
-        
+
         connectionPool.execute(() -> {
             try {
                 if (connection.isConnected()) {
@@ -75,6 +93,9 @@ public class NetworkManager {
         });
     }
 
+    /**
+     * Handles connection errors
+     */
     private void handleConnectionError(Connection connection, IOException e, String operation) {
         System.err.println("Error during " + operation + ": " + e.getMessage());
         try {
@@ -84,9 +105,12 @@ public class NetworkManager {
         }
     }
 
+    /**
+     * Shuts down the manager and closes all connections
+     */
     public synchronized void shutdown() throws IOException {
         shuttingDown = true;
-        
+
         // Shutdown thread pool
         connectionPool.shutdown();
         try {
@@ -97,7 +121,7 @@ public class NetworkManager {
             connectionPool.shutdownNow();
             Thread.currentThread().interrupt();
         }
-        
+
         // Close all connections
         for (Connection connection : activeConnections) {
             try {
@@ -109,6 +133,9 @@ public class NetworkManager {
         activeConnections.clear();
     }
 
+    /**
+     * Callback interface for receiving data
+     */
     public interface DataCallback {
         void onDataReceived(byte[] data);
     }

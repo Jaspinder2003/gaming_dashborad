@@ -4,22 +4,15 @@ import java.io.IOException;
 import java.net.SocketAddress;
 
 /**
- * Base abstract class for all network connections
- * Defines the common interface for TCP and UDP connections
+ * Base class for TCP network connections.
+ * Simplified to remove UDP protocol support.
  */
 public abstract class Connection {
     protected SocketAddress remoteAddress;
     protected boolean isConnected = false;
-    protected ProtocolType protocolType;
 
-    public enum ProtocolType {
-        TCP,
-        UDP
-    }
-
-    public Connection(SocketAddress remoteAddress, ProtocolType protocolType) {
+    public Connection(SocketAddress remoteAddress) {
         this.remoteAddress = remoteAddress;
-        this.protocolType = protocolType;
     }
 
     public abstract void connect() throws IOException;
@@ -29,10 +22,6 @@ public abstract class Connection {
 
     public boolean isConnected() {
         return isConnected;
-    }
-
-    public ProtocolType getProtocolType() {
-        return protocolType;
     }
 
     public SocketAddress getRemoteAddress() {
