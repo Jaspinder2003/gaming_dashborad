@@ -31,39 +31,56 @@ public class Match_History {
         return getMatchHistory(this.username);
     }
 
-    public void viewMatchHistory() {
+    public List<String[]> viewMatchHistory() {
+        List<String[]> matchHistoryList = new ArrayList<>();
         try {
             List<MatchData> matches = getMatchHistory(username);
+
             if (matches.isEmpty()) {
-                System.out.println("No match history available for " + username);
-                return;
+                matchHistoryList.add(new String[] { "no matches played" });
+                return matchHistoryList;
             }
 
-            System.out.println("Match History for " + username + ":");
             for (MatchData match : matches) {
-                System.out.println(match.getGameType()+","+match.getOutcome()+","+match.getPlayerUsername()+","+match.getOpponentUsername()+","+match.getTurns());
+                String[] matchRow = new String[] {
+                        match.getGameType(),
+                        match.getOutcome(),
+                        match.getPlayerUsername(),
+                        match.getOpponentUsername(),
+                        String.valueOf(match.getTurns())
+                };
+                matchHistoryList.add(matchRow);
             }
-            System.out.println("\n");
+
         } catch (Exception e) {
             System.err.println("Error displaying match history: " + e.getMessage());
+            matchHistoryList.add(new String[] { "error retrieving match history" });
         }
+
+        return matchHistoryList;
+    }
+
+    public static String matchHistoryToString(List<String[]> matchHistory) {
+        StringBuilder sb = new StringBuilder();
+        for (String[] match : matchHistory) {
+            sb.append(String.join(",", match));  // joins array with commas
+            sb.append("\n");                     // new line for each match
+        }
+        return sb.toString();
     }
 
     public static void main(String[] args) throws IOException {
-        // 1. Create example match history for Alice
 
-
-        // 5. Test Match_History retrieval and display
         Match_History history1 = new Match_History("player1");
         Match_History history2 = new Match_History("player2");
         Match_History history3 = new Match_History("player3");
         Match_History history4 = new Match_History("player4");
         Match_History history5 = new Match_History("player5");
-        history1.viewMatchHistory();
-        history2.viewMatchHistory();
-        history3.viewMatchHistory();
-        history4.viewMatchHistory();
-        history5.viewMatchHistory();
+        System.out.println(matchHistoryToString(history1.viewMatchHistory()));
+        System.out.println(matchHistoryToString(history2.viewMatchHistory()));
+        System.out.println(matchHistoryToString(history3.viewMatchHistory()));
+        System.out.println(matchHistoryToString(history4.viewMatchHistory()));
+        System.out.println(matchHistoryToString(history5.viewMatchHistory()));
     }
 
 }
