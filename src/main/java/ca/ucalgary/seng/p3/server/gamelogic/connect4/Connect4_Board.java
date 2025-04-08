@@ -104,7 +104,7 @@ public class Connect4_Board {
     public boolean checkWin(String sym){
         int index_row = 0;
         int index_column = 0;
-        int match = 1;
+        int match = 0;
         String prevSymbol = getSymbol(Board[index_row][index_column]);
 
         // Checking for horizontal win.
@@ -267,7 +267,7 @@ public class Connect4_Board {
 
 
 
-            while(index_column < COLUMNS && index_row >= 0){
+            while(index_column < COLUMNS-3 && index_row >= 0){
                 String symbol = getSymbol(Board[index_row][index_column]);
 
                 if(prevSymbol.equals(symbol) && symbol.equals(sym)){
@@ -352,6 +352,7 @@ public class Connect4_Board {
 
         return false;
     }
+
 
 
     /*  isColumnFull() Checks if any of the columns in the board are full.*/
