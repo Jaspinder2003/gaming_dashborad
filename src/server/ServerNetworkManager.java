@@ -34,11 +34,8 @@ public class ServerNetworkManager {
     }
 
     private void handleClient(Socket clientSocket, Consumer<JSONObject> messageHandler) {
-        try (BufferedReader in = new BufferedReader(
-                new InputStreamReader(clientSocket.getInputStream()));
-             PrintWriter out = new PrintWriter(
-                     clientSocket.getOutputStream(), true)) {
-
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+             PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)) {
             String inputLine;
             while ((inputLine = in.readLine()) != null) {
                 JSONObject message = new JSONObject(inputLine);
@@ -53,7 +50,7 @@ public class ServerNetworkManager {
             try {
                 clientSocket.close();
             } catch (IOException e) {
-                System.err.println("Error closing client socket: " + e.getMessage());
+                System.err.println("Error closing socket: " + e.getMessage());
             }
         }
     }
@@ -61,13 +58,11 @@ public class ServerNetworkManager {
     public void stop() {
         isRunning = false;
         try {
-            if (serverSocket != null) {
+            if (serverSocket != null)
                 serverSocket.close();
-            }
-            if (clientHandlerPool != null) {
+            if (clientHandlerPool != null)
                 clientHandlerPool.shutdown();
-            }
-            System.out.println("Server stopped");
+            System.out.println("Server stopped.");
         } catch (IOException e) {
             System.err.println("Error stopping server: " + e.getMessage());
         }
