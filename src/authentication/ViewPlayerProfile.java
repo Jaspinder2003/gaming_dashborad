@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
 
 public class ViewPlayerProfile {
 
@@ -23,9 +24,15 @@ public class ViewPlayerProfile {
         stats.put("tictactoeStats", getGameStats(playerStats.getGameStats("tictactoe")));
 
         // Add match history to stats
-        stats.put("matchHistory", Match_History.getMatchHistory(username));
+        stats.put("matchHistory", getMatchHistoryData(username));
 
         return stats;
+
+    }
+
+    public static List<String[]> getMatchHistoryData(String username) {
+        Match_History matchHistory = new Match_History(username);
+        return  matchHistory.viewMatchHistory();
     }
 
     public static Map<String, Map<String, Integer>> getLeaderboardPositions(String username) throws IOException {
@@ -60,6 +67,10 @@ public class ViewPlayerProfile {
 
         return position;
     }
+    public static String getFormattedMatchHistory(String username) {
+        List<String[]> rawHistory = getMatchHistoryData(username);
+        return Match_History.matchHistoryToString(rawHistory);
+    }
 
     public static void main(String[] args) {
         try {
@@ -88,20 +99,7 @@ public class ViewPlayerProfile {
 
             // Match history
             System.out.println("\nMatch History:");
-            List<MatchData> matchHistory = (List<MatchData>) playerStats.get("matchHistory");
-            if (matchHistory.isEmpty()) {
-                System.out.println("No match history available.");
-            } else {
-                System.out.println("Opponent       Game Type       Result       Turns");
-                System.out.println("----------------------------------------------");
-                for (MatchData match : matchHistory) {
-                    System.out.printf("%-15s %-15s %-12s %d\n",
-                            match.getOpponentUsername(),
-                            match.getGameType(),
-                            match.getOutcome(),
-                            match.getTurns());
-                }
-            }
+            System.out.println(getFormattedMatchHistory(testPlayer));
 
             // Leaderboard positions
             System.out.println("\nLeaderboard Positions:");
