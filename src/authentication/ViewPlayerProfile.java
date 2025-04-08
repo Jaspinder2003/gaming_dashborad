@@ -23,7 +23,7 @@ public class ViewPlayerProfile {
         stats.put("tictactoeStats", getGameStats(playerStats.getGameStats("tictactoe")));
 
         // Add match history to stats
-        stats.put("matchHistory", MatchHistory.getMatchHistory(username));
+        stats.put("matchHistory", Match_History.getMatchHistory(username));
 
         return stats;
     }
