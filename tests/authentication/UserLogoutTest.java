@@ -32,7 +32,7 @@ public class UserLogoutTest {
         String simulatedInput = "no\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
 
-        UserLogout.logout();
+        authentication.UserLogout.logout();
 
         assertTrue(sessionFile.exists());
     }
@@ -42,7 +42,7 @@ public class UserLogoutTest {
         String simulatedInput = "yes\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
 
-        UserLogout.logout();
+        authentication.UserLogout.logout();
 
         assertTrue(sessionFile.exists());
     }
@@ -54,8 +54,8 @@ public class UserLogoutTest {
         }
         String simulatedInput = "yes\nwrongUser\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
-        UserLogout.logout();
-        List<String> users = UserLogout.getSessionUsers();
+        authentication.UserLogout.logout();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(1, users.size());
         assertEquals("correctUser", users.get(0));
     }
@@ -66,20 +66,20 @@ public class UserLogoutTest {
             writer.write("user1\n");
             writer.flush();
         }
-        assertEquals(1, UserLogout.getSessionUsers().size());
+        assertEquals(1, authentication.UserLogout.getSessionUsers().size());
         String simulatedInput = "yes\nuser1\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
         try {
-            UserLogout.logout();
+            authentication.UserLogout.logout();
         } catch (NoSuchElementException e) {
             System.out.println("Expected exception caught: " + e.getMessage());
         }
-        assertTrue(UserLogout.getSessionUsers().isEmpty());
+        assertTrue(authentication.UserLogout.getSessionUsers().isEmpty());
     }
 
     @Test
     public void testGetSessionUsers_EmptyFile() {
-        List<String> users = UserLogout.getSessionUsers();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertTrue(users.isEmpty());
     }
 
@@ -89,7 +89,7 @@ public class UserLogoutTest {
             writer.write("user1\nuser2\n");
         }
 
-        List<String> users = UserLogout.getSessionUsers();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(2, users.size());
         assertTrue(users.contains("user1"));
         assertTrue(users.contains("user2"));
@@ -101,9 +101,9 @@ public class UserLogoutTest {
             writer.write("user1\nuser2\n");
         }
 
-        UserLogout.clearSession("user1");
+        authentication.UserLogout.clearSession("user1");
 
-        List<String> users = UserLogout.getSessionUsers();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(1, users.size());
         assertEquals("user2", users.get(0));
     }
@@ -114,9 +114,9 @@ public class UserLogoutTest {
             writer.write("user1\n");
         }
 
-        UserLogout.clearSession("user2");
+        authentication.UserLogout.clearSession("user2");
 
-        List<String> users = UserLogout.getSessionUsers();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(1, users.size());
         assertEquals("user1", users.get(0));
     }
@@ -124,6 +124,6 @@ public class UserLogoutTest {
     @Test
     public void testRedirectToLogin() {
         System.setIn(new ByteArrayInputStream("exit\n".getBytes()));
-        UserLogout.redirectToLogin();
+        authentication.UserLogout.redirectToLogin();
     }
 }
