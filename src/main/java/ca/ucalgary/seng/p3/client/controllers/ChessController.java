@@ -7,15 +7,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
-
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 
 
@@ -121,11 +117,6 @@ public class ChessController {
                 tile.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
                 tile.setId("button_" + row + "_"+ col);
 
-                // Give each tile an action when pressed
-                final int column = col;
-                final int row1 = row;
-                tile.setOnAction(e -> handleTileSelection(column, row1));
-
                 // Flip the colour of the background to make a chess pattern
                 if(row % 2 == 0) {
                     if (colourFlipper.equals(false)) {
@@ -146,31 +137,65 @@ public class ChessController {
                 }
 
                 // Set up each side with their respective images
-                ImageView chessPiece = new ImageView("Game Assets/Clear tile.png");
-                if(row == 0 && (col == 0 || col == 7)){
-                    chessPiece = new ImageView("Game Assets/Chess Castle.png");
-                }
-                if(row == 0 && (col == 1 || col == 6)){
-                    chessPiece = new ImageView("Game Assets/Chess Bishop.png");
-                }
-                if(row == 0 && (col == 2 || col == 5)){
-                    chessPiece = new ImageView("Game Assets/Chess Horse.png");
-                }
-                if(row == 0 && col == 3){
-                    chessPiece = new ImageView("Game Assets/Chess Queen.png");
-                }
-                if(row == 0 && col == 4){
-                    chessPiece = new ImageView("Game Assets/Chess king.png");
-                }
-                if(row == 1){
-                    chessPiece = new ImageView("Game Assets/Chess Pawn.png");
-                }
+                ImageView chessPiece = getImageViewStart(row, col);
                 tile.setGraphic(chessPiece);
+
+                // Give each tile an action when pressed
+                final int column = col;
+                final int row1 = row;
+                tile.setOnAction(e -> handleTileSelection(column, row1));
 
                 board.add(tile, col, row);
 
             }
         }
+    }
+
+    // Set up each side with their respective images
+    private static ImageView getImageViewStart(int row, int col) {
+        // set every tile as a clear image
+        ImageView chessPiece = new ImageView("Game Assets/Clear tile.png");
+
+        //player 2's board
+        if(row == 0 && (col == 0 || col == 7)){
+            chessPiece = new ImageView("Game Assets/Chess Castle.png");
+        }
+        if(row == 0 && (col == 1 || col == 6)){
+            chessPiece = new ImageView("Game Assets/Chess Bishop.png");
+        }
+        if(row == 0 && (col == 2 || col == 5)){
+            chessPiece = new ImageView("Game Assets/Chess Horse.png");
+        }
+        if(row == 0 && col == 3){
+            chessPiece = new ImageView("Game Assets/Chess Queen.png");
+        }
+        if(row == 0 && col == 4){
+            chessPiece = new ImageView("Game Assets/Chess king.png");
+        }
+        if(row == 1){
+            chessPiece = new ImageView("Game Assets/Chess Pawn.png");
+        }
+
+        //player 1's board
+        if(row == 7 && (col == 0 || col == 7)){
+            chessPiece = new ImageView("Game Assets/Chess Castle.png");
+        }
+        if(row == 7 && (col == 1 || col == 6)){
+            chessPiece = new ImageView("Game Assets/Chess Bishop.png");
+        }
+        if(row == 7 && (col == 2 || col == 5)){
+            chessPiece = new ImageView("Game Assets/Chess Horse.png");
+        }
+        if(row == 7 && col == 3){
+            chessPiece = new ImageView("Game Assets/Chess Queen.png");
+        }
+        if(row == 7 && col == 4){
+            chessPiece = new ImageView("Game Assets/Chess king.png");
+        }
+        if(row == 6){
+            chessPiece = new ImageView("Game Assets/Chess Pawn.png");
+        }
+        return chessPiece;
     }
 
     private void piecesCaptured() {
@@ -181,7 +206,7 @@ public class ChessController {
     @FXML
     private void handleTileSelection(int col, int row) {
         if (!turnIndicator) return;
-        System.out.println( " is selected");
+
 
     }
 
