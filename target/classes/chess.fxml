@@ -63,7 +63,7 @@
       </AnchorPane>
       <AnchorPane layoutX="547.2" layoutY="74.4" prefHeight="195.0" prefWidth="334.0" AnchorPane.bottomAnchor="331.0" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="19.0" AnchorPane.topAnchor="74.0">
          <children>
-            <TextArea fx:id="chat_Area" layoutX="14.0" prefHeight="374.0" prefWidth="334.0" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+            <TextArea fx:id="chat_Area" layoutX="14.0" prefHeight="374.0" prefWidth="334.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
          </children>
       </AnchorPane>
       <AnchorPane layoutX="547.0" layoutY="282.0" prefHeight="37.0" prefWidth="345.0" AnchorPane.bottomAnchor="281.2" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="8.200000000000045" AnchorPane.topAnchor="282.0">
