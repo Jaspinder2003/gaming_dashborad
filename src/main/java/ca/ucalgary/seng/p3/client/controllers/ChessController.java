@@ -26,7 +26,7 @@ public class ChessController {
     private Label bishopsTaken1;
 
     @FXML
-    public GridPane board = new GridPane();
+    public GridPane board;
 
     @FXML
     private Label castlesTaken;
@@ -87,14 +87,18 @@ public class ChessController {
     // field to store the currently selected tile
     private Button selectedTile = null;
 
+    String[] player1 = {"pawn", "castle", "bishop","knight","queen","king"};
+    String[] player2 = {"pawn2", "castle2", "bishop2","knight2","queen2","king2"};
+
+
     @FXML
     public void initialize() {
+        startingBoard();
         board.setGridLinesVisible(true);
         if (chat_Area != null) {
             chat_Area.setEditable(false);
         }
 
-        startingBoard();
 //        player2Name.setText("PLAYER 2");
         timer.setText("10:00");
     }
@@ -120,7 +124,6 @@ public class ChessController {
                 // Set all buttons with the same functions and put the starting pieces in their place
                 Button tile = new Button();
                 tile.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
-                tile.setId("button_" + row + "_"+ col);
 
                 // Flip the colour of the background to make a chess pattern
                 if(row % 2 == 0) {
@@ -152,7 +155,7 @@ public class ChessController {
                 } else if (row == 0 && (col == 1 || col == 6)) {
                     tile.setUserData("bishop2");
                 } else if (row == 0 && (col == 2 || col == 5)) {
-                    tile.setUserData("horse2");
+                    tile.setUserData("knight2");
                 } else if (row == 0 && col == 3) {
                     tile.setUserData("queen2");
                 } else if (row == 0 && col == 4) {
@@ -166,7 +169,7 @@ public class ChessController {
                 } else if (row == 7 && (col == 1 || col == 6)) {
                     tile.setUserData("bishop");
                 } else if (row == 7 && (col == 2 || col == 5)) {
-                    tile.setUserData("horse");
+                    tile.setUserData("knight");
                 } else if (row == 7 && col == 3) {
                     tile.setUserData("queen");
                 } else if (row == 7 && col == 4) {
@@ -183,7 +186,7 @@ public class ChessController {
                 final int row1 = row;
                 tile.setOnAction(e -> handleTileSelection(column, row1));
 
-                board.add(tile, col, row);
+                board.add(tile,col,row);
 
             }
         }
@@ -258,6 +261,8 @@ public class ChessController {
         // if (!turnIndicator) return;
 
         Button clickedTile = (Button)getTile(board, col, row);
+        Object userName = clickedTile.getUserData();
+
 
         // case 1: no piece is selected yet
         if (selectedTile == null) {
