@@ -11,35 +11,33 @@
         <java.version>23</java.version>
         <maven.compiler.source>23</maven.compiler.source>
         <maven.compiler.target>23</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <dependencies>
-        <!-- JSON library -->
+        <!-- JSON library (ensure it's modular) -->
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
             <version>20250107</version>
         </dependency>
 
-        <!-- JavaFX Dependencies -->
+        <!-- JavaFX Dependencies (modular) -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-base</artifactId>
             <version>23.0.1</version>
         </dependency>
-
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>23.0.1</version>
         </dependency>
-
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>23.0.1</version>
         </dependency>
-
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
@@ -49,7 +47,21 @@
 
     <build>
         <plugins>
-            <!-- JavaFX Maven Plugin (Allows running JavaFX applications with Maven) -->
+            <!-- Maven Compiler Plugin (supports Java modules) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <compilerArgs>
+                        <arg>--enable-preview</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+
+            <!-- JavaFX Maven Plugin -->
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
@@ -62,7 +74,8 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <mainClass>ca.ucalgary.seng.p3.client.Main</mainClass>
+                    <mainClass>ca.ucalgary.seng.p3.client.GameClient</mainClass>
+                    <launcher>app</launcher>
                 </configuration>
             </plugin>
         </plugins>
