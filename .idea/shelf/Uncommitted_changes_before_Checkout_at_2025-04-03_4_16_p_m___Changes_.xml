@@ -1,0 +1,22 @@
+<changelist name="Uncommitted_changes_before_Checkout_at_2025-04-03_4_16_p_m__[Changes]" date="1743718592825" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025-04-03_4_16_p_m__[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Checkout at 2025-04-03 4:16 p.m. [Changes]" />
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/module-info.class" />
+    <option name="AFTER_PATH" value="target/classes/module-info.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025-04-03_4_16_p_m__[Changes]/module-info.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/ca/ucalgary/seng/p3/ChessController.class" />
+    <option name="AFTER_PATH" value="target/classes/ca/ucalgary/seng/p3/ChessController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025-04-03_4_16_p_m__[Changes]/ChessController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/ca/ucalgary/seng/p3/client/controllers/ChessController.class" />
+    <option name="AFTER_PATH" value="target/classes/ca/ucalgary/seng/p3/client/controllers/ChessController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025-04-03_4_16_p_m__[Changes]/ChessController1.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/ca/ucalgary/seng/p3/GameCard.class" />
+  </binary>
+</changelist>

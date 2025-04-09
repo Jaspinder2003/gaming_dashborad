@@ -1,0 +1,1162 @@
+Index: src/main/java/ca/ucalgary/seng/p3/client/controllers/ChessController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package ca.ucalgary.seng.p3.client.controllers;\r\n\r\nimport ca.ucalgary.seng.p3.client.controllers.PageNavigator;\r\nimport javafx.fxml.FXML;\r\n\r\nimport javafx.scene.control.Button;\r\nimport javafx.scene.control.Label;\r\nimport javafx.scene.control.TextField;\r\nimport javafx.scene.image.ImageView;\r\nimport javafx.scene.input.KeyEvent;\r\nimport javafx.scene.layout.AnchorPane;\r\nimport javafx.scene.layout.GridPane;\r\n\r\nimport java.awt.event.ActionEvent;\r\n\r\npublic class ChessController {\r\n\r\n    @FXML\r\n    private TextField chat_Type_Field;\r\n\r\n    @FXML\r\n    private GridPane chess_Board;\r\n\r\n    @FXML\r\n    private Button exitButton;\r\n\r\n    @FXML\r\n    private Label opponent_Name;\r\n\r\n    @FXML\r\n    private ImageView opponent_Profile_pic;\r\n\r\n    @FXML\r\n    private Button position_0_0;\r\n\r\n    @FXML\r\n    private AnchorPane root;\r\n\r\n    @FXML\r\n    private Label timer;\r\n\r\n    @FXML\r\n    private Label turnLabel;\r\n\r\n    @FXML\r\n    void handleClick(javafx.event.ActionEvent actionEvent) {\r\n\r\n    }\r\n\r\n    @FXML\r\n    void handleExit(ActionEvent event) {\r\n\r\n    }\r\n\r\n    @FXML\r\n    void input_Into_Chat(KeyEvent event) {\r\n\r\n    }\r\n\r\n    public void handleExit() {\r\n        PageNavigator.navigateTo(\"startgame_chess\");\r\n    }\r\n    }
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/ca/ucalgary/seng/p3/client/controllers/ChessController.java b/src/main/java/ca/ucalgary/seng/p3/client/controllers/ChessController.java
+--- a/src/main/java/ca/ucalgary/seng/p3/client/controllers/ChessController.java	(revision bf4896a968c044f1e34cd120c215792909321cf1)
++++ b/src/main/java/ca/ucalgary/seng/p3/client/controllers/ChessController.java	(date 1744017113880)
+@@ -1,6 +1,5 @@
+ package ca.ucalgary.seng.p3.client.controllers;
+ 
+-import ca.ucalgary.seng.p3.client.controllers.PageNavigator;
+ import javafx.fxml.FXML;
+ 
+ import javafx.scene.control.Button;
+@@ -8,19 +7,15 @@
+ import javafx.scene.control.TextField;
+ import javafx.scene.image.ImageView;
+ import javafx.scene.input.KeyEvent;
+-import javafx.scene.layout.AnchorPane;
+ import javafx.scene.layout.GridPane;
++import javafx.scene.shape.Circle;
+ 
+ import java.awt.event.ActionEvent;
+ 
+ public class ChessController {
+-
+     @FXML
+     private TextField chat_Type_Field;
+ 
+-    @FXML
+-    private GridPane chess_Board;
+-
+     @FXML
+     private Button exitButton;
+ 
+@@ -30,26 +25,32 @@
+     @FXML
+     private ImageView opponent_Profile_pic;
+ 
+-    @FXML
+-    private Button position_0_0;
+-
+-    @FXML
+-    private AnchorPane root;
+-
+-    @FXML
+-    private Label timer;
+-
+     @FXML
+     private Label turnLabel;
+ 
+     @FXML
+-    void handleClick(javafx.event.ActionEvent actionEvent) {
+-
+-    }
++    GridPane board = new GridPane();
+ 
+     @FXML
+-    void handleExit(ActionEvent event) {
++    public void initialize() {
++        if (chatArea != null) {
++            chatArea.setEditable(false);
++        }
++        player1Name.setText("PLAYER 1");
++        statingBoard()
++//        player2Name.setText("PLAYER 2");
++        setupGameBoard();
++        updateTurnIndicator();
++    }
+ 
++    private void statingBoard(){
++        for (int row = 0; row < 8; row++) {
++            for (int col = 0; col < 8; col++) {
++                if ((row == 0) & (col ==  0) || ((row == 0) & (col ==  7))) {
++
++                }
++            }
++        }
+     }
+ 
+     @FXML
+@@ -57,7 +58,9 @@
+ 
+     }
+ 
+-    public void handleExit() {
+-        PageNavigator.navigateTo("startgame_chess");
++    @FXML
++    void handleExit() {
++        PageNavigator.navigateTo("startgame_chess" );
+     }
+-    }
+\ No newline at end of file
++
++}
+Index: src/main/java/ca/ucalgary/seng/p3/client/controllers/GoController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package ca.ucalgary.seng.p3.client.controllers;\r\n\r\nimport javafx.event.ActionEvent;\r\nimport javafx.fxml.FXML;\r\nimport javafx.scene.control.Button;\r\nimport javafx.scene.layout.GridPane;\r\n\r\npublic class GoController {\r\n\r\n    @FXML\r\n    GridPane board = new GridPane();\r\n    @FXML\r\n    public void initialize() {\r\n        board.setGridLinesVisible(true);\r\n        for(int i = 0; i < board.getRowCount(); i++){\r\n            for(int j = 0; j < board.getColumnCount(); j++){\r\n                Button b = new Button();\r\n                b.setMaxWidth(Double.MAX_VALUE);\r\n                b.setMaxHeight(Double.MAX_VALUE);\r\n                b.setStyle(\"-fx-background-color:rgba(0,0,0,0); \");\r\n                int finalI = i;\r\n                int finalJ = j;\r\n                b.setOnAction((ActionEvent e) -> {\r\n                    System.out.println(finalI +\",\"+ finalJ);    //prints coordinates of the square selected\r\n                });\r\n                board.add(b, i,j);\r\n            }\r\n        }\r\n    }\r\n\r\n    public void handleCellClick(ActionEvent actionEvent) {\r\n    }\r\n\r\n    public void handleExit(ActionEvent actionEvent) {\r\n        PageNavigator.navigateTo(\"startgame_go\");\r\n    }\r\n\r\n    public void handleSend(ActionEvent actionEvent) {\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/ca/ucalgary/seng/p3/client/controllers/GoController.java b/src/main/java/ca/ucalgary/seng/p3/client/controllers/GoController.java
+--- a/src/main/java/ca/ucalgary/seng/p3/client/controllers/GoController.java	(revision bf4896a968c044f1e34cd120c215792909321cf1)
++++ b/src/main/java/ca/ucalgary/seng/p3/client/controllers/GoController.java	(date 1744017113886)
+@@ -9,6 +9,7 @@
+ 
+     @FXML
+     GridPane board = new GridPane();
++
+     @FXML
+     public void initialize() {
+         board.setGridLinesVisible(true);
+Index: src/main/resources/Chat_popup.fxml
+===================================================================
+diff --git a/src/main/resources/Chat_popup.fxml b/src/main/resources/Chat_popup.fxml
+deleted file mode 100644
+--- a/src/main/resources/Chat_popup.fxml	(revision bf4896a968c044f1e34cd120c215792909321cf1)
++++ /dev/null	(revision bf4896a968c044f1e34cd120c215792909321cf1)
+@@ -1,21 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-
+-<?import javafx.scene.control.Button?>
+-<?import javafx.scene.control.Label?>
+-<?import javafx.scene.control.TextArea?>
+-<?import javafx.scene.control.TextField?>
+-<?import javafx.scene.layout.AnchorPane?>
+-<?import javafx.scene.layout.Pane?>
+-
+-<Pane prefHeight="339.0" prefWidth="351.0" style="-fx-background-color: #e0e0e0; -fx-border-width: 1; -fx-effect: dropshadow; -fx-border-color: #999; -fx-padding: 20; -fx-background-radius: 15; -fx-border-radius: 15;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+-   <children>
+-      <AnchorPane prefHeight="339.0" prefWidth="351.0">
+-         <children>
+-            <TextField layoutX="37.0" layoutY="299.0" prefHeight="25.0" prefWidth="229.0" promptText="Type here" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="37.0" AnchorPane.rightAnchor="85.0" AnchorPane.topAnchor="299.0" />
+-            <Button layoutX="267.0" layoutY="299.0" mnemonicParsing="false" text="SEND" />
+-            <TextArea layoutX="20.0" layoutY="31.0" prefHeight="261.0" prefWidth="311.0" promptText="Chat starts here" AnchorPane.bottomAnchor="46.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="31.0" />
+-            <Label fx:id="other_Player_Name" layoutX="20.0" layoutY="14.0" prefHeight="18.0" prefWidth="229.0" text="Player Chat Name" textAlignment="CENTER" AnchorPane.bottomAnchor="306.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="14.0" />
+-         </children>
+-      </AnchorPane>
+-   </children>
+-</Pane>
+Index: target/classes/Chess.fxml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n\r\n<?import javafx.scene.control.Button?>\r\n<?import javafx.scene.control.Label?>\r\n<?import javafx.scene.control.TextArea?>\r\n<?import javafx.scene.control.TextField?>\r\n<?import javafx.scene.image.Image?>\r\n<?import javafx.scene.image.ImageView?>\r\n<?import javafx.scene.layout.AnchorPane?>\r\n<?import javafx.scene.layout.BorderPane?>\r\n<?import javafx.scene.layout.ColumnConstraints?>\r\n<?import javafx.scene.layout.GridPane?>\r\n<?import javafx.scene.layout.RowConstraints?>\r\n<?import javafx.scene.text.Font?>\r\n\r\n<AnchorPane maxHeight=\"-Infinity\" maxWidth=\"-Infinity\" minHeight=\"-Infinity\" minWidth=\"-Infinity\" prefHeight=\"600.0\" prefWidth=\"900.0\" xmlns=\"http://javafx.com/javafx/22\" xmlns:fx=\"http://javafx.com/fxml/1\">\r\n   <children>\r\n      <AnchorPane layoutX=\"14.0\" layoutY=\"14.0\" prefHeight=\"491.0\" prefWidth=\"510.0\" AnchorPane.bottomAnchor=\"95.0\" AnchorPane.leftAnchor=\"14.0\" AnchorPane.rightAnchor=\"376.0\" AnchorPane.topAnchor=\"14.0\">\r\n         <children>\r\n            <GridPane gridLinesVisible=\"true\" prefHeight=\"513.0\" prefWidth=\"545.0\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\">\r\n               <columnConstraints>\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n               </columnConstraints>\r\n               <rowConstraints>\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n               </rowConstraints>\r\n               <children>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"70.0\" prefWidth=\"88.0\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView fitWidth=\"60.0\" pickOnBounds=\"true\">\r\n                           <image>\r\n                              <Image url=\"@../../src/main/Game%20Photos/Chess%20Pawn.png\" />\r\n                           </image>\r\n                        </ImageView>\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\">\r\n                           <image>\r\n                              <Image url=\"@../../src/main/Game%20Photos/Chess%20Pawn.png\" />\r\n                           </image>\r\n                        </ImageView>\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"99.0\" prefWidth=\"104.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"82.0\" prefWidth=\"88.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: black;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" prefHeight=\"116.0\" prefWidth=\"130.0\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n               </children>\r\n            </GridPane>\r\n         </children>\r\n      </AnchorPane>\r\n      <AnchorPane layoutX=\"546.0\" layoutY=\"14.0\" prefHeight=\"62.0\" prefWidth=\"260.0\" AnchorPane.bottomAnchor=\"524.4\" AnchorPane.leftAnchor=\"546.0\" AnchorPane.rightAnchor=\"94.0\" AnchorPane.topAnchor=\"14.0\">\r\n         <children>\r\n            <AnchorPane prefHeight=\"38.0\" prefWidth=\"78.0\" AnchorPane.bottomAnchor=\"-0.0\" AnchorPane.topAnchor=\"0.0\">\r\n               <children>\r\n                  <ImageView fx:id=\"opponent_Profile_pic\" fitHeight=\"62.0\" fitWidth=\"78.0\" pickOnBounds=\"true\" AnchorPane.bottomAnchor=\"-1.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\" />\r\n               </children>\r\n            </AnchorPane>\r\n            <AnchorPane layoutX=\"93.0\" layoutY=\"14.0\" prefHeight=\"38.0\" prefWidth=\"216.0\">\r\n               <children>\r\n                  <Label fx:id=\"opponent_Name\" prefHeight=\"40.0\" prefWidth=\"216.0\" text=\"Opponent User Name\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\">\r\n                     <font>\r\n                        <Font size=\"14.0\" />\r\n                     </font>\r\n                  </Label>\r\n               </children>\r\n            </AnchorPane>\r\n         </children>\r\n      </AnchorPane>\r\n      <AnchorPane layoutX=\"547.2\" layoutY=\"88.0\" prefHeight=\"382.0\" prefWidth=\"334.0\" AnchorPane.bottomAnchor=\"130.0\" AnchorPane.leftAnchor=\"547.0\" AnchorPane.rightAnchor=\"19.0\" AnchorPane.topAnchor=\"88.0\">\r\n         <children>\r\n            <TextArea layoutX=\"14.0\" prefHeight=\"374.0\" prefWidth=\"334.0\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\" />\r\n         </children>\r\n      </AnchorPane>\r\n      <AnchorPane layoutX=\"547.0\" layoutY=\"476.0\" prefHeight=\"37.0\" prefWidth=\"345.0\" AnchorPane.bottomAnchor=\"87.0\" AnchorPane.leftAnchor=\"547.0\" AnchorPane.rightAnchor=\"8.0\" AnchorPane.topAnchor=\"476.0\">\r\n         <children>\r\n            <TextField fx:id=\"chat_Type_Field\" onKeyPressed=\"#input_Into_Chat\" prefHeight=\"38.0\" prefWidth=\"266.0\" promptText=\"Type here\" AnchorPane.bottomAnchor=\"-1.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"68.0\" AnchorPane.topAnchor=\"0.0\" />\r\n            <Button layoutX=\"284.0\" layoutY=\"5.0\" mnemonicParsing=\"false\" prefHeight=\"27.0\" prefWidth=\"57.0\" text=\"Send\" AnchorPane.bottomAnchor=\"5.0\" AnchorPane.leftAnchor=\"284.0\" AnchorPane.rightAnchor=\"4.0\" AnchorPane.topAnchor=\"5.0\" />\r\n         </children>\r\n      </AnchorPane>\r\n      <BorderPane layoutY=\"513.0\" prefHeight=\"79.0\" prefWidth=\"900.0\" style=\"-fx-background-color: #dddddd; -fx-padding: 20;\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"517.6\">\r\n         <left>\r\n            <Button fx:id=\"exitButton\" onAction=\"#handleExit\" style=\"-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1;                                 -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20;                                 -fx-font-size: 14;\" text=\"EXIT\" />\r\n         </left>\r\n         <center>\r\n            <Label fx:id=\"turnLabel\" style=\"-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20; -fx-font-size: 14;\" text=\"YOUR TURN\">\r\n               <font>\r\n                  <Font name=\"System Bold\" size=\"12.0\" />\r\n               </font>\r\n            </Label>\r\n         </center>\r\n      </BorderPane>\r\n   </children>\r\n</AnchorPane>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/target/classes/Chess.fxml b/target/classes/Chess.fxml
+--- a/target/classes/Chess.fxml	(revision bf4896a968c044f1e34cd120c215792909321cf1)
++++ b/target/classes/Chess.fxml	(date 1744016607371)
+@@ -4,7 +4,6 @@
+ <?import javafx.scene.control.Label?>
+ <?import javafx.scene.control.TextArea?>
+ <?import javafx.scene.control.TextField?>
+-<?import javafx.scene.image.Image?>
+ <?import javafx.scene.image.ImageView?>
+ <?import javafx.scene.layout.AnchorPane?>
+ <?import javafx.scene.layout.BorderPane?>
+@@ -13,11 +12,11 @@
+ <?import javafx.scene.layout.RowConstraints?>
+ <?import javafx.scene.text.Font?>
+ 
+-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
++<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng.p3.ChessController">
+    <children>
+       <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="491.0" prefWidth="510.0" AnchorPane.bottomAnchor="95.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="376.0" AnchorPane.topAnchor="14.0">
+          <children>
+-            <GridPane gridLinesVisible="true" prefHeight="513.0" prefWidth="545.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++            <GridPane fx:id="chess_Board" gridLinesVisible="true" prefHeight="513.0" prefWidth="545.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                <columnConstraints>
+                   <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" prefWidth="20.0" />
+                   <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" prefWidth="20.0" />
+@@ -39,267 +38,259 @@
+                   <RowConstraints maxHeight="1.7976931348623157E308" minHeight="20.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <children>
+-                  <Button mnemonicParsing="false" prefHeight="70.0" prefWidth="88.0">
++                  <Button fx:id="position_0_0" mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="70.0" prefWidth="88.0" style="-fx-background-color: #f5f5dc;">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4" GridPane.rowIndex="6">
+                      <graphic>
+-                        <ImageView fitWidth="60.0" pickOnBounds="true">
+-                           <image>
+-                              <Image url="@../../src/main/Game%20Photos/Chess%20Pawn.png" />
+-                           </image>
+-                        </ImageView>
++                        <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="6">
+                      <graphic>
+-                        <ImageView pickOnBounds="true">
+-                           <image>
+-                              <Image url="@../../src/main/Game%20Photos/Chess%20Pawn.png" />
+-                           </image>
+-                        </ImageView>
++                        <ImageView pickOnBounds="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="99.0" prefWidth="104.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="99.0" prefWidth="104.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="82.0" prefWidth="88.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="82.0" prefWidth="88.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="7" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="7" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="7" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" prefHeight="116.0" prefWidth="130.0" GridPane.columnIndex="7" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="116.0" prefWidth="130.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+@@ -327,7 +318,7 @@
+       </AnchorPane>
+       <AnchorPane layoutX="547.2" layoutY="88.0" prefHeight="382.0" prefWidth="334.0" AnchorPane.bottomAnchor="130.0" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="19.0" AnchorPane.topAnchor="88.0">
+          <children>
+-            <TextArea layoutX="14.0" prefHeight="374.0" prefWidth="334.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++            <TextArea layoutX="14.0" prefHeight="374.0" prefWidth="334.0" promptText="Chat starts here" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+          </children>
+       </AnchorPane>
+       <AnchorPane layoutX="547.0" layoutY="476.0" prefHeight="37.0" prefWidth="345.0" AnchorPane.bottomAnchor="87.0" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="476.0">
+@@ -347,6 +338,9 @@
+                </font>
+             </Label>
+          </center>
++         <right>
++            <Label fx:id="timer" prefWidth="98.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20;" text="10:00" textAlignment="CENTER" BorderPane.alignment="CENTER" />
++         </right>
+       </BorderPane>
+    </children>
+ </AnchorPane>
+Index: src/main/resources/Chess.fxml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n\r\n<?import javafx.scene.control.Button?>\r\n<?import javafx.scene.control.Label?>\r\n<?import javafx.scene.control.TextArea?>\r\n<?import javafx.scene.control.TextField?>\r\n<?import javafx.scene.image.ImageView?>\r\n<?import javafx.scene.layout.AnchorPane?>\r\n<?import javafx.scene.layout.BorderPane?>\r\n<?import javafx.scene.layout.ColumnConstraints?>\r\n<?import javafx.scene.layout.GridPane?>\r\n<?import javafx.scene.layout.RowConstraints?>\r\n<?import javafx.scene.text.Font?>\r\n\r\n<AnchorPane fx:id=\"root\" maxHeight=\"-Infinity\" maxWidth=\"-Infinity\" minHeight=\"-Infinity\" minWidth=\"-Infinity\" prefHeight=\"600.0\" prefWidth=\"900.0\" xmlns=\"http://javafx.com/javafx/22\" xmlns:fx=\"http://javafx.com/fxml/1\" fx:controller=\"ca.ucalgary.seng.p3.client.controllers.ChessController\">\r\n   <children>\r\n      <AnchorPane layoutX=\"14.0\" layoutY=\"14.0\" prefHeight=\"491.0\" prefWidth=\"510.0\" AnchorPane.bottomAnchor=\"95.0\" AnchorPane.leftAnchor=\"14.0\" AnchorPane.rightAnchor=\"376.0\" AnchorPane.topAnchor=\"14.0\">\r\n         <children>\r\n            <GridPane fx:id=\"chess_Board\" gridLinesVisible=\"true\" prefHeight=\"513.0\" prefWidth=\"545.0\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\">\r\n               <columnConstraints>\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n                  <ColumnConstraints hgrow=\"SOMETIMES\" minWidth=\"20.0\" prefWidth=\"20.0\" />\r\n               </columnConstraints>\r\n               <rowConstraints>\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n                  <RowConstraints maxHeight=\"1.7976931348623157E308\" minHeight=\"20.0\" prefHeight=\"20.0\" vgrow=\"SOMETIMES\" />\r\n               </rowConstraints>\r\n               <children>\r\n                  <Button fx:id=\"position_0_0\" mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"70.0\" prefWidth=\"88.0\" style=\"-fx-background-color: #f5f5dc;\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"1\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"2\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"3\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"4\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"5\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"99.0\" prefWidth=\"104.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"6\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"82.0\" prefWidth=\"88.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"1\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"2\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"3\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"4\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"5\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"100.0\" prefWidth=\"100.0\" style=\"-fx-background-color: #191970;\" textFill=\"WHITE\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"6\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" />\r\n                     </graphic></Button>\r\n                  <Button mnemonicParsing=\"false\" onMousePressed=\"#handleClick\" prefHeight=\"116.0\" prefWidth=\"130.0\" style=\"-fx-background-color: #f5f5dc;\" GridPane.columnIndex=\"7\" GridPane.rowIndex=\"7\">\r\n                     <graphic>\r\n                        <ImageView pickOnBounds=\"true\" preserveRatio=\"true\" />\r\n                     </graphic></Button>\r\n               </children>\r\n            </GridPane>\r\n         </children>\r\n      </AnchorPane>\r\n      <AnchorPane layoutX=\"546.0\" layoutY=\"14.0\" prefHeight=\"62.0\" prefWidth=\"260.0\" AnchorPane.bottomAnchor=\"524.4\" AnchorPane.leftAnchor=\"546.0\" AnchorPane.rightAnchor=\"94.0\" AnchorPane.topAnchor=\"14.0\">\r\n         <children>\r\n            <AnchorPane prefHeight=\"38.0\" prefWidth=\"78.0\" AnchorPane.bottomAnchor=\"-0.0\" AnchorPane.topAnchor=\"0.0\">\r\n               <children>\r\n                  <ImageView fx:id=\"opponent_Profile_pic\" fitHeight=\"62.0\" fitWidth=\"78.0\" pickOnBounds=\"true\" AnchorPane.bottomAnchor=\"-1.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\" />\r\n               </children>\r\n            </AnchorPane>\r\n            <AnchorPane layoutX=\"93.0\" layoutY=\"14.0\" prefHeight=\"38.0\" prefWidth=\"216.0\">\r\n               <children>\r\n                  <Label fx:id=\"opponent_Name\" prefHeight=\"40.0\" prefWidth=\"216.0\" text=\"Opponent User Name\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\">\r\n                     <font>\r\n                        <Font size=\"14.0\" />\r\n                     </font>\r\n                  </Label>\r\n               </children>\r\n            </AnchorPane>\r\n         </children>\r\n      </AnchorPane>\r\n      <AnchorPane layoutX=\"547.2\" layoutY=\"88.0\" prefHeight=\"382.0\" prefWidth=\"334.0\" AnchorPane.bottomAnchor=\"130.0\" AnchorPane.leftAnchor=\"547.0\" AnchorPane.rightAnchor=\"19.0\" AnchorPane.topAnchor=\"88.0\">\r\n         <children>\r\n            <TextArea layoutX=\"14.0\" prefHeight=\"374.0\" prefWidth=\"334.0\" promptText=\"Chat starts here\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\" />\r\n         </children>\r\n      </AnchorPane>\r\n      <AnchorPane layoutX=\"547.0\" layoutY=\"476.0\" prefHeight=\"37.0\" prefWidth=\"345.0\" AnchorPane.bottomAnchor=\"87.0\" AnchorPane.leftAnchor=\"547.0\" AnchorPane.rightAnchor=\"8.0\" AnchorPane.topAnchor=\"476.0\">\r\n         <children>\r\n            <TextField fx:id=\"chat_Type_Field\" onKeyPressed=\"#input_Into_Chat\" prefHeight=\"38.0\" prefWidth=\"266.0\" promptText=\"Type here\" AnchorPane.bottomAnchor=\"-1.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"68.0\" AnchorPane.topAnchor=\"0.0\" />\r\n            <Button layoutX=\"284.0\" layoutY=\"5.0\" mnemonicParsing=\"false\" prefHeight=\"27.0\" prefWidth=\"57.0\" text=\"Send\" AnchorPane.bottomAnchor=\"5.0\" AnchorPane.leftAnchor=\"284.0\" AnchorPane.rightAnchor=\"4.0\" AnchorPane.topAnchor=\"5.0\" />\r\n         </children>\r\n      </AnchorPane>\r\n      <BorderPane layoutY=\"513.0\" prefHeight=\"79.0\" prefWidth=\"900.0\" style=\"-fx-background-color: #dddddd; -fx-padding: 20;\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"517.6\">\r\n         <left>\r\n            <Button fx:id=\"exitButton\" onAction=\"#handleExit\" style=\"-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1;                                 -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20;                                 -fx-font-size: 14;\" text=\"EXIT\" />\r\n         </left>\r\n         <center>\r\n            <Label fx:id=\"turnLabel\" style=\"-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20; -fx-font-size: 14;\" text=\"YOUR TURN\">\r\n               <font>\r\n                  <Font name=\"System Bold\" size=\"12.0\" />\r\n               </font>\r\n            </Label>\r\n         </center>\r\n         <right>\r\n            <Label fx:id=\"timer\" prefWidth=\"98.0\" style=\"-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20;\" text=\"10:00\" textAlignment=\"CENTER\" BorderPane.alignment=\"CENTER\" />\r\n         </right>\r\n      </BorderPane>\r\n   </children>\r\n</AnchorPane>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/Chess.fxml b/src/main/resources/Chess.fxml
+--- a/src/main/resources/Chess.fxml	(revision bf4896a968c044f1e34cd120c215792909321cf1)
++++ b/src/main/resources/Chess.fxml	(date 1744017269624)
+@@ -2,8 +2,11 @@
+ 
+ <?import javafx.scene.control.Button?>
+ <?import javafx.scene.control.Label?>
++<?import javafx.scene.control.Tab?>
++<?import javafx.scene.control.TabPane?>
+ <?import javafx.scene.control.TextArea?>
+ <?import javafx.scene.control.TextField?>
++<?import javafx.scene.image.Image?>
+ <?import javafx.scene.image.ImageView?>
+ <?import javafx.scene.layout.AnchorPane?>
+ <?import javafx.scene.layout.BorderPane?>
+@@ -12,11 +15,11 @@
+ <?import javafx.scene.layout.RowConstraints?>
+ <?import javafx.scene.text.Font?>
+ 
+-<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng.p3.client.controllers.ChessController">
++<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng.p3.client.controllers.ChessController">
+    <children>
+       <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="491.0" prefWidth="510.0" AnchorPane.bottomAnchor="95.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="376.0" AnchorPane.topAnchor="14.0">
+          <children>
+-            <GridPane fx:id="chess_Board" gridLinesVisible="true" prefHeight="513.0" prefWidth="545.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++            <GridPane fx:id="board" gridLinesVisible="true" prefHeight="513.0" prefWidth="545.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                <columnConstraints>
+                   <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" prefWidth="20.0" />
+                   <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" prefWidth="20.0" />
+@@ -38,259 +41,259 @@
+                   <RowConstraints maxHeight="1.7976931348623157E308" minHeight="20.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <children>
+-                  <Button fx:id="position_0_0" mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="70.0" prefWidth="88.0" style="-fx-background-color: #f5f5dc;">
++                  <Button mnemonicParsing="false" prefHeight="70.0" prefWidth="64.0">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="1" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="2" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="3" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="4" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="4" GridPane.rowIndex="6">
+                      <graphic>
+-                        <ImageView pickOnBounds="true" preserveRatio="true" />
++                        <ImageView pickOnBounds="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="5" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="5" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="5" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="6" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="6" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="99.0" prefWidth="104.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="99.0" prefWidth="104.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="6" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="82.0" prefWidth="88.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="82.0" prefWidth="88.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="1">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="7" GridPane.rowIndex="1">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="2">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="2">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="3">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="7" GridPane.rowIndex="3">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="4">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="4">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="5">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" GridPane.columnIndex="7" GridPane.rowIndex="5">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #191970;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="6">
++                  <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: black;" textFill="WHITE" GridPane.columnIndex="7" GridPane.rowIndex="6">
+                      <graphic>
+                         <ImageView pickOnBounds="true" />
+                      </graphic></Button>
+-                  <Button mnemonicParsing="false" onMousePressed="#handleClick" prefHeight="116.0" prefWidth="130.0" style="-fx-background-color: #f5f5dc;" GridPane.columnIndex="7" GridPane.rowIndex="7">
++                  <Button mnemonicParsing="false" prefHeight="62.0" prefWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="7">
+                      <graphic>
+                         <ImageView pickOnBounds="true" preserveRatio="true" />
+                      </graphic></Button>
+@@ -307,7 +310,7 @@
+             </AnchorPane>
+             <AnchorPane layoutX="93.0" layoutY="14.0" prefHeight="38.0" prefWidth="216.0">
+                <children>
+-                  <Label fx:id="opponent_Name" prefHeight="40.0" prefWidth="216.0" text="Opponent User Name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                  <Label fx:id="opponent_Name" layoutY="-5.0" prefHeight="38.4" prefWidth="216.0" text="Opponent User Name" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                      <font>
+                         <Font size="14.0" />
+                      </font>
+@@ -316,30 +319,254 @@
+             </AnchorPane>
+          </children>
+       </AnchorPane>
+-      <AnchorPane layoutX="547.2" layoutY="88.0" prefHeight="382.0" prefWidth="334.0" AnchorPane.bottomAnchor="130.0" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="19.0" AnchorPane.topAnchor="88.0">
++      <AnchorPane layoutX="547.2" layoutY="74.4" prefHeight="195.0" prefWidth="334.0" AnchorPane.bottomAnchor="331.0" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="19.0" AnchorPane.topAnchor="74.0">
+          <children>
+-            <TextArea layoutX="14.0" prefHeight="374.0" prefWidth="334.0" promptText="Chat starts here" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++            <TextArea fx:id="chat_Area" layoutX="14.0" prefHeight="374.0" prefWidth="334.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+          </children>
+       </AnchorPane>
+-      <AnchorPane layoutX="547.0" layoutY="476.0" prefHeight="37.0" prefWidth="345.0" AnchorPane.bottomAnchor="87.0" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="476.0">
++      <AnchorPane layoutX="547.0" layoutY="282.0" prefHeight="37.0" prefWidth="345.0" AnchorPane.bottomAnchor="281.2" AnchorPane.leftAnchor="547.0" AnchorPane.rightAnchor="8.200000000000045" AnchorPane.topAnchor="282.0">
+          <children>
+             <TextField fx:id="chat_Type_Field" onKeyPressed="#input_Into_Chat" prefHeight="38.0" prefWidth="266.0" promptText="Type here" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="68.0" AnchorPane.topAnchor="0.0" />
+-            <Button layoutX="284.0" layoutY="5.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="57.0" text="Send" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="284.0" AnchorPane.rightAnchor="4.0" AnchorPane.topAnchor="5.0" />
++            <Button fx:id="send_Button" layoutX="284.0" layoutY="5.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="57.0" text="Send" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="284.0" AnchorPane.rightAnchor="4.0" AnchorPane.topAnchor="5.0" />
+          </children>
+       </AnchorPane>
+-      <BorderPane layoutY="513.0" prefHeight="79.0" prefWidth="900.0" style="-fx-background-color: #dddddd; -fx-padding: 20;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="517.6">
++      <AnchorPane layoutX="547.0" layoutY="331.0" prefHeight="181.0" prefWidth="334.0">
++         <children>
++            <TabPane layoutX="61.0" layoutY="23.0" prefHeight="223.2" prefWidth="334.4" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++              <tabs>
++                <Tab text="Opponent Pieces Captured">
++                  <content>
++                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
++                           <children>
++                              <GridPane layoutX="37.0" layoutY="31.0" prefHeight="152.8" prefWidth="334.4" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                <columnConstraints>
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                </columnConstraints>
++                                <rowConstraints>
++                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
++                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
++                                </rowConstraints>
++                                 <children>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Pawn%202.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="77.0" prefWidth="46.0" GridPane.columnIndex="1">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Castle%202.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Bishop%202.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Horse%202.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Queen%202.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20king%202.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="66.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="pawnsTaken" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="castlesTaken" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="66.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="bishopsTaken" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="122.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="knightsTaken" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="178.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="queensTaken" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="234.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="kingTaken" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                 </children>
++                              </GridPane>
++                           </children>
++                        </AnchorPane>
++                  </content>
++                </Tab>
++                <Tab text="Your Pieces Captured">
++                  <content>
++                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
++                           <children>
++                              <GridPane prefHeight="152.8" prefWidth="334.4">
++                                 <columnConstraints>
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
++                                 </columnConstraints>
++                                 <rowConstraints>
++                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
++                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
++                                 </rowConstraints>
++                                 <children>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Pawn.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="77.0" prefWidth="46.0" GridPane.columnIndex="1">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Castle.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Bishop.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Horse.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20Queen.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5">
++                                       <children>
++                                          <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++                                             <image>
++                                                <Image url="@Game%20Assets/Chess%20king.png" />
++                                             </image>
++                                          </ImageView>
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="66.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="pawnsTaken1" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="castlesTaken1" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="66.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="bishopsTaken1" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="122.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="knightsTaken1" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="178.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="queensTaken1" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                    <AnchorPane layoutX="234.0" layoutY="86.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5" GridPane.rowIndex="1">
++                                       <children>
++                                          <Label fx:id="kingTaken1" layoutX="-7.0" layoutY="2.0" prefHeight="87.0" prefWidth="86.0" style="-fx-label-padding: 10;" text="0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
++                                       </children>
++                                    </AnchorPane>
++                                 </children>
++                              </GridPane>
++                           </children>
++                        </AnchorPane>
++                  </content>
++                </Tab>
++              </tabs>
++            </TabPane>
++         </children>
++      </AnchorPane>
++      <BorderPane layoutX="10.0" layoutY="523.0" prefHeight="79.0" prefWidth="900.0" style="-fx-background-color: #dddddd; -fx-padding: 20;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+          <left>
+-            <Button fx:id="exitButton" onAction="#handleExit" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1;                                 -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20;                                 -fx-font-size: 14;" text="EXIT" />
++            <Button fx:id="exitButton1" onAction="#handleExit" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1;                                 -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20;                                 -fx-font-size: 14;" text="EXIT" />
+          </left>
+          <center>
+-            <Label fx:id="turnLabel" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20; -fx-font-size: 14;" text="YOUR TURN">
++            <Label fx:id="turnLabel1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20; -fx-font-size: 14;" text="YOUR TURN">
+                <font>
+                   <Font name="System Bold" size="12.0" />
+                </font>
+             </Label>
+          </center>
+          <right>
+-            <Label fx:id="timer" prefWidth="98.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20;" text="10:00" textAlignment="CENTER" BorderPane.alignment="CENTER" />
++            <Label fx:id="timer" prefWidth="98.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20; -fx-font-size: 14;" text="10:00" textAlignment="CENTER" BorderPane.alignment="CENTER" />
+          </right>
+       </BorderPane>
+    </children>
