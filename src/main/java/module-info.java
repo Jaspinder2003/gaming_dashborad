@@ -4,6 +4,7 @@ module ca.ucalgary.seng.p3.client{
     requires javafx.fxml;
     requires javafx.graphics;
     requires java.desktop;
+    requires org.json;
 
     exports ca.ucalgary.seng.p3.client;
     opens ca.ucalgary.seng.p3.client to javafx.fxml;

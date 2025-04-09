@@ -1,6 +1,6 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
-import ca.ucalgary.seng.p3.server.gamelogic.tictactoe.GameRunnerGui;
+import ca.ucalgary.seng.p3.client.games.tictactoe.GameRunnerGui;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -21,7 +21,6 @@ import javafx.geometry.Pos;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 public class TicTacToeController {
 
