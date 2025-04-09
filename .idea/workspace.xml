@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4c541496-94b3-4c69-933a-cd960206f3dd" name="Changes" comment="changed the checkWin() method for diagonal wins">
+    <list default="true" id="4c541496-94b3-4c69-933a-cd960206f3dd" name="Changes" comment="Testing the checkWin() method for diagonal wins">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ca/ucalgary/seng/p3/server/gamelogic/connect4/Connect4_Board.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ca/ucalgary/seng/p3/server/gamelogic/connect4/Connect4_Board.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/Chess.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/Chess.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/ca/ucalgary/seng/p3/server/gamelogic/connect4/Connect4_Board.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/ca/ucalgary/seng/p3/server/gamelogic/connect4/Connect4_Board.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -184,7 +185,7 @@
       <workItem from="1744039822587" duration="133000" />
       <workItem from="1744039956541" duration="8000" />
       <workItem from="1744039976113" duration="8383000" />
-      <workItem from="1744151261017" duration="128000" />
+      <workItem from="1744151261017" duration="1459000" />
     </task>
     <task id="LOCAL-00001" summary="Added connect4.fxml and connect 4.css, started working on connect 4 game page">
       <option name="closed" value="true" />
@@ -538,7 +539,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744146012144</updated>
     </task>
-    <option name="localTasksCounter" value="45" />
+    <task id="LOCAL-00045" summary="Testing the checkWin() method for diagonal wins">
+      <option name="closed" value="true" />
+      <created>1744151803251</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1744151803251</updated>
+    </task>
+    <option name="localTasksCounter" value="46" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -568,7 +577,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="dashboard added with games" />
     <MESSAGE value="testing some files" />
     <MESSAGE value="Used PageNavigator class to add the functionality of using the back button in SettingsController.java" />
     <MESSAGE value="Added functionality to handle save and logout buttons using the page navigator class" />
@@ -593,7 +601,8 @@
     <MESSAGE value="Changed the isColumnFull() method to integrate the Draw condition for the Connect4 game" />
     <MESSAGE value="Made a few visual changes to the Connect 4 page" />
     <MESSAGE value="changed the checkWin() method for diagonal wins" />
-    <option name="LAST_COMMIT_MESSAGE" value="changed the checkWin() method for diagonal wins" />
+    <MESSAGE value="Testing the checkWin() method for diagonal wins" />
+    <option name="LAST_COMMIT_MESSAGE" value="Testing the checkWin() method for diagonal wins" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
