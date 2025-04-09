@@ -4,9 +4,16 @@ import org.json.JSONObject;
 
 import java.util.List;
 
+/**
+ * GameLogicBridge serves as a connector between the core game logic (Game, Board, InputGui)
+ * and external systems like GUI controllers or networking handlers.
+ *
+ * This class is designed to allow JSON-based communication with the game,
+ * enabling multiplayer functionality over a network.
+ */
 public class GameLogicBridge {
-    private final Game game;
-    private final InputGui input;
+    private final Game game;    // main game logic object
+    private final InputGui input;   // Receives moves set from JSON or GUI clicks
 
     public GameLogicBridge(String localMarker) {
         Board board = new Board(3);
@@ -24,6 +31,12 @@ public class GameLogicBridge {
         this.game = new Game(board, player1, player2);
     }
 
+    /**
+     * Applies a move received in JSON format.
+     * Called when a move is received from the network (Player 2 receiving Player 1's move).
+     *
+     * @param moveJson the move JSON (must contain "row" and "col")
+     */
     public void applyMoveFromJson(JSONObject moveJson) {
         int row = moveJson.getInt("row");
         int col = moveJson.getInt("col");
@@ -33,6 +46,12 @@ public class GameLogicBridge {
         game.takeTurn();              // triggers board update
     }
 
+    /**
+     * Packages the current state of the game into a JSON object.
+     * Useful for sending game state to another player over the network.
+     *
+     * @return a JSONObject containing board, current player, gameOver, and winner info
+     */
     public JSONObject getGameStateAsJson() {
         JSONObject json = new JSONObject();
         json.put("currentPlayer", game.getCurrentPlayer1().getMarker());
