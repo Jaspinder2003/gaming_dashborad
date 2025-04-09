@@ -26,7 +26,7 @@ public class ChessController {
     private Label bishopsTaken1;
 
     @FXML
-    public GridPane board;
+    public GridPane board = new GridPane();
 
     @FXML
     private Label castlesTaken;
