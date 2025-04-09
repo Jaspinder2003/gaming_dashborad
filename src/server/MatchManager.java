@@ -1,6 +1,9 @@
 package server;
 
+import org.json.JSONObject;
 import java.net.Socket;
+import java.io.PrintWriter;
+import java.io.IOException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 
@@ -22,12 +25,37 @@ public class MatchManager {
     }
 
     /**
-     * Once two players are matched, record the pair.
+     * Once two players are matched, record the pair and notify them.
      */
     public static void addMatch(String username1, String username2) {
         matchedPairs.put(username1, username2);
         matchedPairs.put(username2, username1);
         System.out.println("Match established: " + username1 + " ↔ " + username2);
+
+        // Prepare MATCH_FOUND messages with opponent info.
+        JSONObject matchMessage1 = new JSONObject();
+        matchMessage1.put("type", "MATCH_FOUND");
+        matchMessage1.put("opponent", username2);
+
+        JSONObject matchMessage2 = new JSONObject();
+        matchMessage2.put("type", "MATCH_FOUND");
+        matchMessage2.put("opponent", username1);
+
+        try {
+            Socket socket1 = getSocket(username1);
+            Socket socket2 = getSocket(username2);
+
+            if (socket1 != null && !socket1.isClosed()) {
+                PrintWriter out1 = new PrintWriter(socket1.getOutputStream(), true);
+                out1.println(matchMessage1.toString());
+            }
+            if (socket2 != null && !socket2.isClosed()) {
+                PrintWriter out2 = new PrintWriter(socket2.getOutputStream(), true);
+                out2.println(matchMessage2.toString());
+            }
+        } catch (IOException e) {
+            System.err.println("Error sending MATCH_FOUND message: " + e.getMessage());
+        }
     }
 
     /** Returns the opponent's username for the given username. */

@@ -6,7 +6,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Map;
 import java.util.HashMap;
-import Leaderboard_and_Matchmaking_Classes.MatchmakingLogic;
+import server.Leaderboard_and_Matchmaking_Classes.MatchmakingLogic;
 
 public class GameServer {
 
