@@ -148,17 +148,17 @@ public class ChessController {
                 // set the tile's piece type using UserData
                 // player 2's board (top)
                 if (row == 0 && (col == 0 || col == 7)) {
-                    tile.setUserData("castle");
+                    tile.setUserData("castle2");
                 } else if (row == 0 && (col == 1 || col == 6)) {
-                    tile.setUserData("bishop");
+                    tile.setUserData("bishop2");
                 } else if (row == 0 && (col == 2 || col == 5)) {
-                    tile.setUserData("horse");
+                    tile.setUserData("horse2");
                 } else if (row == 0 && col == 3) {
-                    tile.setUserData("queen");
+                    tile.setUserData("queen2");
                 } else if (row == 0 && col == 4) {
-                    tile.setUserData("king");
+                    tile.setUserData("king2");
                 } else if (row == 1) {
-                    tile.setUserData("pawn");
+                    tile.setUserData("pawn2");
                 }
                 // player 1's board (bottom)
                 else if (row == 7 && (col == 0 || col == 7)) {
@@ -196,22 +196,22 @@ public class ChessController {
 
         //player 2's board
         if(row == 0 && (col == 0 || col == 7)){
-            chessPiece = new ImageView("Game Assets/Chess Castle.png");
+            chessPiece = new ImageView("Game Assets/Chess Castle 2.png");
         }
         if(row == 0 && (col == 1 || col == 6)){
-            chessPiece = new ImageView("Game Assets/Chess Bishop.png");
+            chessPiece = new ImageView("Game Assets/Chess Bishop 2.png");
         }
         if(row == 0 && (col == 2 || col == 5)){
-            chessPiece = new ImageView("Game Assets/Chess Horse.png");
+            chessPiece = new ImageView("Game Assets/Chess Horse 2.png");
         }
         if(row == 0 && col == 3){
-            chessPiece = new ImageView("Game Assets/Chess Queen.png");
+            chessPiece = new ImageView("Game Assets/Chess Queen 2.png");
         }
         if(row == 0 && col == 4){
-            chessPiece = new ImageView("Game Assets/Chess king.png");
+            chessPiece = new ImageView("Game Assets/Chess king 2.png");
         }
         if(row == 1){
-            chessPiece = new ImageView("Game Assets/Chess Pawn.png");
+            chessPiece = new ImageView("Game Assets/Chess Pawn 2.png");
         }
 
         //player 1's board
