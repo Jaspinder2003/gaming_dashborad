@@ -4,7 +4,7 @@ public class Pawn extends Piece {
     private final int originRankIndex;
 
     public Pawn(Player player, int file) {
-        super(player,1);
+        super(player,'P',1);
         if (isWhite) originRankIndex = 1;
         else originRankIndex = 6;
         position = ChessGame.BOARD[originRankIndex][file-1];

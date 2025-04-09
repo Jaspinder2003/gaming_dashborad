@@ -3,7 +3,7 @@ package server.gamelogic.chess;
 public class Queen extends PinnerPiece {
 
     public Queen(Player player) {
-        super(player, 9);
+        super(player,'Q',9);
 
         int rankIndex;
         if (isWhite) rankIndex = 0;
@@ -14,7 +14,7 @@ public class Queen extends PinnerPiece {
     }
 
     public Queen(Player player, Square position) {
-        super(player, 9, position);
+        super(player,'Q',9, position);
     }
 
     @Override

@@ -7,7 +7,7 @@ public class Rook extends PinnerPiece {
     boolean captured;
 
     public Rook(Player player, boolean isOnKingsSide) {
-        super(player,5);
+        super(player,'R',5);
         hasMoved = false;
         captured = false;
 
@@ -39,7 +39,7 @@ public class Rook extends PinnerPiece {
     }
 
     public Rook(Player player, Square position) {
-        super(player,3, position);
+        super(player,'R',3, position);
         castleDest = null;
         kingCastleDest = null;
     }

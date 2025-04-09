@@ -8,7 +8,7 @@ public class King extends Piece {
     boolean hasMoved;
 
     public King(Player player) {
-        super(player, 0);
+        super(player,'K',0);
 
         player.king = this;
         hasMoved = false;

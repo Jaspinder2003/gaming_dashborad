@@ -6,13 +6,13 @@ public abstract class PinnerPiece extends Piece{
     HashMap<Square, String> squareToAttackLine;
     String kingAttackLine;
 
-    public PinnerPiece(Player player, int value) {
-        super(player, value);
+    public PinnerPiece(Player player, char type, int value) {
+        super(player, type, value);
         squareToAttackLine = new HashMap<>();
     }
 
-    public PinnerPiece(Player player, int value, Square position) {
-        super(player, value, position);
+    public PinnerPiece(Player player, char type, int value, Square position) {
+        super(player, type, value, position);
         squareToAttackLine = new HashMap<>();
     }
 

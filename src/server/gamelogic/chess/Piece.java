@@ -7,6 +7,7 @@ public abstract class Piece implements IPiece{
 //    ChessGame game;
     final Player player;
     final boolean isWhite;
+    final char type;
     final int value;
     Square position;
     List<Square> moveOptions;
@@ -15,17 +16,18 @@ public abstract class Piece implements IPiece{
                         // "LH" diagonal going from low rank and file to high rank and file
                         // "RF" diagonal going from high rank and low file to low rank and high file
 
-    public Piece(Player player, int value) {
+    public Piece(Player player, char type, int value) {
         this.player = player;
         player.pieces.add(this);
         isWhite = player.playsForWhite;
+        this.type = type;
         this.value = value;
         moveOptions = new ArrayList<>();
         attackedSquares = new ArrayList<>();
     }
 
-    public Piece(Player player, int value, Square position) {
-        this(player, value);
+    public Piece(Player player, char type, int value, Square position) {
+        this(player, type, value);
         this.position = position;
         player.game.boardLayout.put(position, this);
     }

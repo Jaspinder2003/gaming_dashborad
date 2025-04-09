@@ -1,8 +1,9 @@
 package server.gamelogic.chess;
 
 import commonfiles.commands.chess.ChessCommand;
-import commonfiles.commands.chess.GUI_to_GameLogic.Click;
-import commonfiles.commands.chess.GUI_to_GameLogic.PromotionSelection;
+import commonfiles.commands.chess.GameLogic_to_GUI.*;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -23,6 +24,7 @@ public class Player {
     Square clickedSquare;
     Piece clickedPiece;
     boolean hasMoved;
+    int numTurns;
 
     public Player(ChessGame game, boolean playsForWhite) {
         this.game = game;
@@ -33,38 +35,106 @@ public class Player {
         materialAdvantage = 0;
     }
 
-    public void processInput(ChessCommand input) {
-        if (game.activePlayer == this) {
-            if (input instanceof Click c) {
-                if (!promotingPawn) enactClick((c.squareName));
-                // else deal with invalid input
-            } else if (input instanceof PromotionSelection ps) {
-                if (promotingPawn) promotePawn(ps.pieceType);
-                // else deal with invalid input
+    // May be renamed to emulateTurn()
+    public boolean updateGame(JSONObject update) throws IllegalArgumentException {
+        try {
+            Square moveSource = ChessGame.NAME_TO_SQUARE.get(update.getString("moveSource"));
+            if (moveSource == null) throw new IllegalArgumentException("moveSource string isn't a square name");
+
+            selection = game.boardLayout.get(moveSource);
+            if (selection == null) throw new IllegalArgumentException("Square found through moveSource is empty");
+            if (!pieces.contains(selection)) throw new IllegalArgumentException("Square found through moveSource holds an opponent piece");
+
+            try {
+                clickedSquare = ChessGame.NAME_TO_SQUARE.get(update.getString("moveDest"));
+                if (clickedSquare == null) throw new IllegalArgumentException("moveDest string isn't a square name");
+                else if (!selection.moveOptions.contains(clickedSquare)) throw new IllegalArgumentException("square found through moveDest is not a move option");
+                clickedPiece = game.boardLayout.get(clickedSquare);
+
+                promotingPawn = (selection instanceof Pawn && ((playsForWhite && clickedSquare.rankIndex == 7)
+                        || (!playsForWhite && clickedSquare.rankIndex == 0)));
+
+                String newPieceTypeString = update.optString("newPieceType");
+                if (newPieceTypeString.isEmpty()) {
+                    if (promotingPawn) throw new IllegalArgumentException("newPieceType for pawn promotion is missing");
+                    Move guiUpdateInfo = move();
+                } else {
+                    if (!promotingPawn) throw new IllegalArgumentException("No pawn promotion can occur");
+                    if (newPieceTypeString.equals("null")) throw new IllegalArgumentException("newPieceType must be a string");
+                    try {
+                        Move guiUpdateInfo = promotePawn(newPieceTypeString.charAt(0));
+                    } catch (InvalidPromotionTypeException e) {
+                        throw new IllegalArgumentException("newPieceType is not a valid promotion type");
+                    }
+                }
+                // game.gui.updateGUI(guiUpdateInfo);
+                return game.activePlayer == null;
+            } catch (JSONException e) {
+                throw new IllegalArgumentException("moveDest must exist and have a string value");
             }
-            // else deal with invalid input
+        } catch (JSONException e) {
+            throw new IllegalArgumentException("moveSource must exist and have a string value");
         }
     }
 
-    private void enactClick(String squareName) {
+    public Move promotePawn(char pieceType) throws InvalidPromotionTypeException, ReflectiveInstantiationException {
+        Class<? extends Piece> type = ChessGame.SYMBOL_TO_PIECE.get(pieceType);
+        if ((type == Queen.class) || (type == Rook.class) || (type == Knight.class) || (type == Bishop.class)) {
+            try {
+                Piece newPiece = type.getDeclaredConstructor(Player.class, Square.class).newInstance(this, selection.position);
+                pieces.remove(selection);
+                pieces.add(newPiece);
+                selection = newPiece;
+
+                Move guiUpdateInfo = move();
+                promotingPawn = false;
+                return guiUpdateInfo;
+            } catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
+                throw new ReflectiveInstantiationException();
+            }
+        }
+        // else handle invalid pieceType
+        throw new InvalidPromotionTypeException();
+    }
+
+    protected ChessCommand enactClick(String squareName) throws InvalidSquareNameException {
         clickedSquare = ChessGame.NAME_TO_SQUARE.get(squareName);
+        if (clickedSquare == null) throw new InvalidSquareNameException();
         clickedPiece = game.boardLayout.get(clickedSquare);
+        ChessCommand response;
 
         if (selection != null && selection.moveOptions.contains(clickedSquare)) {
-            if (selection instanceof Pawn && clickedSquare.rankIndex == 7) promotingPawn = true;
-            // Return instruction prompting for piece type selection for pawn promotion
-            else move();
+            if (selection instanceof Pawn && ((playsForWhite && clickedSquare.rankIndex == 7)
+                    || (!playsForWhite && clickedSquare.rankIndex == 0))) {
+                promotingPawn = true;
+                response = new GetPromotionType();  // Instruction prompting for piece type selection for pawn promotion
+            }
+            else response = move();
         }
-        else if (clickedPiece != null && clickedPiece.player == this) select();
-        else deselect();
+        else if (clickedPiece != null && clickedPiece.player == this) {
+            response = select();
+        }
+        else response = deselect();
+
+        return response;
     }
 
-    private void move() {
-        Square destination = clickedSquare;
-        Piece capturedPiece = clickedPiece;
+    protected Move move() {
         Piece movedPiece = selection;
         selection = null;
+        Square destination = clickedSquare;
+        Piece capturedPiece = clickedPiece;
         king.attacker = null;
+        numTurns++;
+
+        Move guiUpdateInfo = new Move(playsForWhite);
+        guiUpdateInfo.squareToEmpty = selection.position.name;
+        guiUpdateInfo.squareToFill = destination.name;
+        guiUpdateInfo.pieceType = selection.type;
+
+        JSONObject emulateTurnInfo = new JSONObject();
+        emulateTurnInfo.put("moveSource", selection.position.name);
+        emulateTurnInfo.put("moveDest", destination.name);
 
         if (capturedPiece != null) {
             capturedPieces.add(capturedPiece);
@@ -72,6 +142,14 @@ public class Player {
             opponent.materialAdvantage -= capturedPiece.value;
             if (capturedPiece == kingSideRook) kingSideRook.captured = true;
             else if (capturedPiece == queenSideRook) queenSideRook.captured = true;
+
+            guiUpdateInfo.materialAdvantageIncrease = capturedPiece.value;
+            guiUpdateInfo.captureInfo = new CaptureInfo(capturedPiece.type);
+        }
+
+        if (promotingPawn) {
+            guiUpdateInfo.materialAdvantageIncrease += selection.value - 1;
+            emulateTurnInfo.put("newPieceType", selection.type + "");
         }
 
         game.boardLayout.remove(movedPiece.position);
@@ -79,18 +157,8 @@ public class Player {
         movedPiece.position = destination;
 
         if (movedPiece == king && !king.hasMoved) {
-            if (destination == kingSideRook.kingCastleDest) {
-                game.boardLayout.remove(kingSideRook.position);
-                game.boardLayout.put(kingSideRook.castleDest, kingSideRook);
-                kingSideRook.position = kingSideRook.castleDest;
-                kingSideRook.hasMoved = true;
-            }
-            if (destination == queenSideRook.kingCastleDest) {
-                game.boardLayout.remove(queenSideRook.position);
-                game.boardLayout.put(queenSideRook.castleDest, queenSideRook);
-                queenSideRook.position = queenSideRook.castleDest;
-                queenSideRook.hasMoved = true;
-            }
+            if (destination == kingSideRook.kingCastleDest) castle(kingSideRook, guiUpdateInfo);
+            if (destination == queenSideRook.kingCastleDest) castle(queenSideRook, guiUpdateInfo);
             king.hasMoved = true;
         }
 
@@ -106,8 +174,13 @@ public class Player {
             else {
                 if (opponent.king.attacker != null) {
                     // Checkmate
+                    if (playsForWhite) game.winner = 1;
+                    else game.winner = 2;
+                    guiUpdateInfo.gameOverInfo = new GameOverInfo(true);
                 } else {
                     // Draw
+                    // Keep game.winner at initial value of 0
+                    guiUpdateInfo.gameOverInfo = new GameOverInfo(false);
                 }
                 game.activePlayer = null;
             }
@@ -116,36 +189,36 @@ public class Player {
             if (opponent.hasMoved) opponent.updateMoveOptions();
             game.activePlayer = opponent;
         }
+
+        // game.gui.updateGUI(emulateTurnInfo)
+        return guiUpdateInfo;
     }
 
-    private void select() {
+    private void castle(Rook rook, Move guiUpdateInfo) {
+        guiUpdateInfo.castleInfo = new CastleInfo();
+        guiUpdateInfo.castleInfo.rookSource = rook.position.name;
+        guiUpdateInfo.castleInfo.rookDest = rook.castleDest.name;
+
+        game.boardLayout.remove(rook.position);
+        game.boardLayout.put(rook.castleDest, rook);
+        rook.position = rook.castleDest;
+        rook.hasMoved = true;
+    }
+
+    private Select select() {
+        Select selectInfo = new Select();
+        selectInfo.squareToDeselect = selection.position.name;
         this.selection = clickedPiece;
-        // Create select instruction
-        // Return select instruction for sending through socket that represents player's connection
+        for (Square moveOption : selection.moveOptions)
+            selectInfo.moveOptions.add(moveOption.name);
+        return selectInfo;
     }
 
-    private void deselect() {
+    private Deselect deselect() {
+        Deselect deselectInfo = new Deselect();
+        deselectInfo.squareToDeselect = selection.position.name;
         selection = null;
-        // Create deselect instruction
-        // Return deselect instruction for sending through socket that represents player's connection
-    }
-
-    private void promotePawn(char pieceType) {
-        Class<? extends Piece> type = ChessGame.SYMBOL_TO_PIECE.get(pieceType);
-        if ((type == Queen.class) || (type == Rook.class) || (type == Knight.class) || (type == Bishop.class)) {
-            try {
-                Piece newPiece = type.getDeclaredConstructor(Player.class, Square.class).newInstance(this, selection.position);
-                pieces.remove(selection);
-                pieces.add(newPiece);
-                selection = newPiece;
-
-                move();
-                promotingPawn = false;
-            } catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
-                e.printStackTrace();
-            }
-        }
-        // else handle invalid pieceType
+        return deselectInfo;
     }
 
     protected void updateAttackedSquares(Piece movedPiece) {

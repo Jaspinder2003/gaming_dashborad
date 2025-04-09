@@ -3,11 +3,13 @@ package server.gamelogic.chess;
 import java.util.HashMap;
 
 public class ChessGame {
+    // public final ChessController gui;
     public static final Square[][] BOARD = new Square[8][8];
     public static final HashMap<String, Square> NAME_TO_SQUARE = new HashMap<>();
     public static final HashMap<Character, Class<? extends Piece>> SYMBOL_TO_PIECE = new HashMap<>();
     public final PlayerPair players;
     public Player activePlayer;
+    public int winner;
     public HashMap<Square, Piece> boardLayout;
 
     static {
@@ -27,11 +29,17 @@ public class ChessGame {
         SYMBOL_TO_PIECE.put('P', Pawn.class);
     }
 
-    public ChessGame() {
+    public ChessGame() {    // Will be ChessGame(ChessController gui) {...this.gui = gui;...}
         boardLayout = new HashMap<>();
         players = new PlayerPair(this);
         activePlayer = players.whitePlayer;
     }
+
+    public int getWinner() { return winner; }
+
+    public int getPlayerOneTurns() { return players.whitePlayer.numTurns; }
+
+    public int getPlayerTwoTurns() { return players.blackPlayer.numTurns; }
 
     private static String findSquareName(int i, int j) {
         char[] fileList = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'};

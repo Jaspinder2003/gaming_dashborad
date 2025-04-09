@@ -3,7 +3,7 @@ package server.gamelogic.chess;
 public class Knight extends Piece {
 
     public Knight(Player player, boolean isOnKingsSide) {
-        super(player,3);
+        super(player,'N',3);
 
         int rankIndex;
         int fileIndex;
@@ -21,7 +21,7 @@ public class Knight extends Piece {
     }
 
     public Knight(Player player, Square position) {
-        super(player,3, position);
+        super(player,'N',3, position);
     }
 
     protected void initializeMoveOptions() {
