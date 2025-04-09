@@ -98,7 +98,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Pawn%202.png" />
+                                                <Image url="Game Assets/Chess Pawn 2.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -107,7 +107,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Castle%202.png" />
+                                                <Image url="Game Assets/Chess Castle 2.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -116,7 +116,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Bishop%202.png" />
+                                                <Image url="Game Assets/Chess Bishop 2.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -125,7 +125,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Horse%202.png" />
+                                                <Image url="Game Assets/Chess Horse 2.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -134,7 +134,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Queen%202.png" />
+                                                <Image url="Game Assets/Chess Queen 2.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -143,7 +143,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20king%202.png" />
+                                                <Image url="Game Assets/Chess king 2.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -206,7 +206,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Pawn.png" />
+                                                <Image url="Game Assets/Chess Pawn.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -215,7 +215,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Castle.png" />
+                                                <Image url="Game Assets/Chess Castle.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -224,7 +224,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Bishop.png" />
+                                                <Image url="Game Assets/Chess Bishop.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -233,7 +233,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Horse.png" />
+                                                <Image url="Game Assets/Chess Horse.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -242,7 +242,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20Queen.png" />
+                                                <Image url="Game Assets/Chess Queen.png" />
                                              </image>
                                           </ImageView>
                                        </children>
@@ -251,7 +251,7 @@
                                        <children>
                                           <ImageView fitHeight="82.0" fitWidth="60.0" layoutX="-65.0" layoutY="-37.0" pickOnBounds="true" style="-fx-fit-height: 0; -fx-fit-width: 0;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                              <image>
-                                                <Image url="@Game%20Assets/Chess%20king.png" />
+                                                <Image url="Game Assets/Chess king.png" />
                                              </image>
                                           </ImageView>
                                        </children>
