@@ -13,6 +13,8 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import java.util.Objects;
+import javafx.scene.Node;
+import javafx.scene.image.Image;
 
 
 public class ChessController {
@@ -82,6 +84,9 @@ public class ChessController {
 
     boolean turnIndicator = true;
 
+    // field to store the currently selected tile
+    private Button selectedTile = null;
+
     @FXML
     public void initialize() {
         board.setGridLinesVisible(true);
@@ -139,6 +144,39 @@ public class ChessController {
                 // Set up each side with their respective images
                 ImageView chessPiece = getImageViewStart(row, col);
                 tile.setGraphic(chessPiece);
+
+                // set the tile's piece type using UserData
+                // player 2's board (top)
+                if (row == 0 && (col == 0 || col == 7)) {
+                    tile.setUserData("castle");
+                } else if (row == 0 && (col == 1 || col == 6)) {
+                    tile.setUserData("bishop");
+                } else if (row == 0 && (col == 2 || col == 5)) {
+                    tile.setUserData("horse");
+                } else if (row == 0 && col == 3) {
+                    tile.setUserData("queen");
+                } else if (row == 0 && col == 4) {
+                    tile.setUserData("king");
+                } else if (row == 1) {
+                    tile.setUserData("pawn");
+                }
+                // player 1's board (bottom)
+                else if (row == 7 && (col == 0 || col == 7)) {
+                    tile.setUserData("castle");
+                } else if (row == 7 && (col == 1 || col == 6)) {
+                    tile.setUserData("bishop");
+                } else if (row == 7 && (col == 2 || col == 5)) {
+                    tile.setUserData("horse");
+                } else if (row == 7 && col == 3) {
+                    tile.setUserData("queen");
+                } else if (row == 7 && col == 4) {
+                    tile.setUserData("king");
+                } else if (row == 6) {
+                    tile.setUserData("pawn");
+                } else {
+                    // all other tiles are empty
+                    tile.setUserData("clear");
+                }
 
                 // Give each tile an action when pressed
                 final int column = col;
@@ -203,17 +241,76 @@ public class ChessController {
 
     }
 
-    @FXML
-    private void handleTileSelection(int col, int row) {
-        if (!turnIndicator) return;
-
-
+    // Determines whether the button's graphic is the default clear tile image
+    private boolean isClearTile(Button tile) {
+        Object data = tile.getUserData();
+        return data != null && data.equals("clear");
     }
 
+
+    @FXML
+    private void handleTileSelection(int col, int row) {
+        // if no piece is selected and the clicked tile has a piece already mark it as selected,
+        // if a piece is already selected move the selected piece's graphic to the clicked destination tile
+        // set source tile back to a clear tile, remove any highlighting, update the turn indicator
+
+        // turnIndicator commented out for testing purposes so you can move all the pieces around the screen to ensure they work
+        // if (!turnIndicator) return;
+
+        Button clickedTile = (Button)getTile(board, col, row);
+
+        // case 1: no piece is selected yet
+        if (selectedTile == null) {
+            // only allow selection if this tile isn't an empty tile
+            if (!isClearTile(clickedTile)) {
+                selectedTile = clickedTile;
+                // optionally (can remove) a visual indicator to show selection
+                selectedTile.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+            }
+        }
+        // case 2: a piece is already selected
+        else {
+            // if the same tile is clicked, deselect it
+            if (clickedTile == selectedTile) {
+                selectedTile.setStyle(null);
+                selectedTile = null;
+                return;
+            }
+
+            // prevent moves onto a tile that already contains a piece
+            if (!isClearTile(clickedTile)) {
+                System.out.println("Cannot move onto a tile that already contains a piece.");
+                selectedTile.setStyle(null);
+                selectedTile = null;
+                return;
+            }
+
+            // instead of transferring the same ImageView, create a new one bc of problems that occurred with moving the same ImageView
+            ImageView selectedImageView = (ImageView) selectedTile.getGraphic();
+            ImageView newImageView = new ImageView(selectedImageView.getImage());
+            clickedTile.setGraphic(newImageView);
+            clickedTile.setUserData(selectedTile.getUserData());
+
+            // replace original tile's graphic with a clear tile
+            selectedTile.setGraphic(new ImageView("Game Assets/Clear tile.png"));
+            selectedTile.setUserData("clear");
+            // remove the selection highlight
+            selectedTile.setStyle(null);
+            selectedTile = null;
+            // update the board or turn indicator as needed
+            updateTurnIndicator();
+        }
+    }
+
+
     private javafx.scene.Node getTile(GridPane gridPane, int col, int row) {
-        for (javafx.scene.Node node : gridPane.getChildren()) {
-            if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
-                return node;
+        for (Node node : gridPane.getChildren()) {
+            Integer nodeCol = GridPane.getColumnIndex(node);
+            Integer nodeRow = GridPane.getRowIndex(node);
+            if (nodeCol != null && nodeRow != null) {
+                if (nodeCol == col && nodeRow == row) {
+                    return node;
+                }
             }
         }
         return null;
