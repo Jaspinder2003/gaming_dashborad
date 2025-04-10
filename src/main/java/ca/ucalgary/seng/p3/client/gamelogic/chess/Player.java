@@ -1,7 +1,6 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
-import ca.ucalgary.seng.p3.client.gui_update_commands.chess.*;
-
+import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
 import org.json.JSONObject;
 import org.json.JSONException;
 
@@ -97,11 +96,11 @@ public class Player {
         throw new InvalidPromotionTypeException();
     }
 
-    protected ChessGuiUpdateInfo enactClick(String squareName) throws InvalidSquareNameException {
+    protected GameToGuiCommand enactClick(String squareName) throws InvalidSquareNameException {
         clickedSquare = ChessGame.NAME_TO_SQUARE.get(squareName);
         if (clickedSquare == null) throw new InvalidSquareNameException();
         clickedPiece = game.boardLayout.get(clickedSquare);
-        ChessGuiUpdateInfo response;
+        GameToGuiCommand response;
 
         if (selection != null && selection.moveOptions.contains(clickedSquare)) {
             if (selection instanceof Pawn && ((playsForWhite && clickedSquare.rankIndex == 7)
