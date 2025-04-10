@@ -5,11 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import static org.junit.Assert.*;
 
-//    public PlayerStatData(int overallGamesPlayed, int overallGamesWon,
-//                          Map<String, GameStats> gameStats, List<MatchData> matchHistory) {
-//    public GameStats(int gamesPlayed, int gamesWon, int ELO, int rank)
-//    public MatchData(String playerUsername, String opponentUsername, String gameType,  String outcome, int turns)
-
 public class PlayerStatDataTest {
 
     /**
@@ -24,14 +19,21 @@ public class PlayerStatDataTest {
         matchListTest.addFirst(matchTest);
         Map<String, GameStats> gamesPlayed = new HashMap<String, GameStats>();
         gamesPlayed.add("chess", chessTest);
+
+        // Test constructor
+
         PlayerStatData playerStatTests = new PlayerStatData(10, 5, gamesPlayed, matchListTest);
 
         // Test the counters for games played and games won
 
         playerStatTests.addWin("chess");
         playerStatTests.addLoss("chess");
-        assertEquals(11, playerStatTests.getGameStats("chess").getGamesWon());
-        assertEquals(11, playerStatTests.getOverallGamesPlayed());
+        assertEquals(6, playerStatTests.getGameStats("chess").getGamesWon());
+        assertEquals(6, playerStatTests.getOverallGamesWon());
+        assertEquals(12, playerStatTests.getOverallGamesPlayed());
+        assertEquals(50.0, playerStatTests.getOverallWinRate());
+
+
 
         // Test the match history and adding to it
 
@@ -41,8 +43,25 @@ public class PlayerStatDataTest {
         matchTest2 = new MatchData("Player1", "Player2", "chess", "Player2 wins", 20);
         matchListTwo.addFirst(matchTest1);
         matchListTwo.addFirst(matchTest2);
-        assertEquals(playerStatTests.getMatchHistory(), matchListTwo);
+        assertEquals(matchListTwo, playerStatTests.getMatchHistory());
 
+        // Test the other game specific stat retrievals
+
+        GameStats chessData = new GameStats(100, 25, 381, 32);
+        GameStats tictactoeData = new GameStats(20, 2, 200, 99);
+        GameStats connect4Data = new GameStats(3, 2, 40, 180);
+        GameStats goData = new GameStats(309, 200, 150, 140);
+        Map<String, GameStats> allGamesPlayed = new hashMap<String, GameStats>();
+        allGamesPlayed.add("chess", chessData);
+        allGamesPlayed.add("tictactoe", tictactoeData);
+        allGamesPlayed.add("connect4", connect4Data);
+        allGamesPlayed.add("go", goData);
+        PlayerStatData playerStatTest = new PlayerStatData(432, 229, allGamesPlayed, matchListTest);
+
+        assertEquals(playerStatTest.getChessStats(), chessData);
+        assertEquals(playerStatTest.getGoStats(), goData);
+        assertEquals(playerStatTest.getConnect4Stats(), connect4Data);
+        assertEquals(playerStatTest.getTictactoeStats(), tictactoeData);
     }
 
 }

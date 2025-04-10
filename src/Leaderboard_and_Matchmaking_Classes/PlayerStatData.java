@@ -22,7 +22,7 @@ public class PlayerStatData {
                           Map<String, GameStats> gameStats, List<MatchData> matchHistory) {
         this.overallGamesPlayed = overallGamesPlayed;
         this.overallGamesWon = overallGamesWon;
-        this.overallWinRate = this.setMatchWinRate();
+        setMatchWinRate();
         this.gameStats = gameStats;
         this.matchHistory = matchHistory;
     }
@@ -70,7 +70,7 @@ public class PlayerStatData {
     public void addWin(String gameType) {
         this.overallGamesPlayed ++;
         this.overallGamesWon ++;
-        overallWinRate = setMatchWinRate();
+        setMatchWinRate();
         GameStats game = getGameStats(gameType);
         game.addWin();
     }
@@ -81,7 +81,7 @@ public class PlayerStatData {
      */
     public void addLoss(String gameType) {
         this.overallGamesPlayed ++;
-        overallWinRate = setMatchWinRate();
+        setMatchWinRate();
         GameStats game = getGameStats(gameType);
         game.addLoss();
     }
