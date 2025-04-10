@@ -1,11 +1,9 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
-import ca.ucalgary.seng.p3.client.gui_update_commands.chess.ChessCommand;
-import ca.ucalgary.seng.p3.client.gui_update_commands.chess.GetPromotionType;
-import ca.ucalgary.seng.p3.client.gui_update_commands.chess.Move;
+import ca.ucalgary.seng.p3.client.gui_update_commands.chess.*;
 
-import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.JSONException;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -59,12 +57,12 @@ public class Player {
                 String newPieceTypeString = update.optString("newPieceType");
                 if (newPieceTypeString.isEmpty()) {
                     if (promotingPawn) throw new IllegalArgumentException("newPieceType for pawn promotion is missing");
-                    Move guiUpdateInfo = move();
+                    ShowMove guiUpdateInfo = move();
                 } else {
                     if (!promotingPawn) throw new IllegalArgumentException("No pawn promotion can occur");
                     if (newPieceTypeString.equals("null")) throw new IllegalArgumentException("newPieceType must be a string");
                     try {
-                        Move guiUpdateInfo = promotePawn(newPieceTypeString.charAt(0));
+                        ShowMove guiUpdateInfo = promotePawn(newPieceTypeString.charAt(0));
                     } catch (InvalidPromotionTypeException e) {
                         throw new IllegalArgumentException("newPieceType is not a valid promotion type");
                     }
@@ -79,7 +77,7 @@ public class Player {
         }
     }
 
-    public Move promotePawn(char pieceType) throws InvalidPromotionTypeException, ReflectiveInstantiationException {
+    public ShowMove promotePawn(char pieceType) throws InvalidPromotionTypeException, ReflectiveInstantiationException {
         Class<? extends Piece> type = ChessGame.SYMBOL_TO_PIECE.get(pieceType);
         if ((type == Queen.class) || (type == Rook.class) || (type == Knight.class) || (type == Bishop.class)) {
             try {
@@ -88,7 +86,7 @@ public class Player {
                 pieces.add(newPiece);
                 selection = newPiece;
 
-                Move guiUpdateInfo = move();
+                ShowMove guiUpdateInfo = move();
                 promotingPawn = false;
                 return guiUpdateInfo;
             } catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
@@ -99,11 +97,11 @@ public class Player {
         throw new InvalidPromotionTypeException();
     }
 
-    protected ChessCommand enactClick(String squareName) throws InvalidSquareNameException {
+    protected ChessGuiUpdateInfo enactClick(String squareName) throws InvalidSquareNameException {
         clickedSquare = ChessGame.NAME_TO_SQUARE.get(squareName);
         if (clickedSquare == null) throw new InvalidSquareNameException();
         clickedPiece = game.boardLayout.get(clickedSquare);
-        ChessCommand response;
+        ChessGuiUpdateInfo response;
 
         if (selection != null && selection.moveOptions.contains(clickedSquare)) {
             if (selection instanceof Pawn && ((playsForWhite && clickedSquare.rankIndex == 7)
@@ -121,7 +119,7 @@ public class Player {
         return response;
     }
 
-    protected Move move() {
+    protected ShowMove move() {
         Piece movedPiece = selection;
         selection = null;
         Square destination = clickedSquare;
@@ -129,13 +127,13 @@ public class Player {
         king.attacker = null;
         numTurns++;
 
-        Move guiUpdateInfo = new Move(playsForWhite);
-        guiUpdateInfo.squareToEmpty = selection.position.name;
+        ShowMove guiUpdateInfo = new ShowMove(playsForWhite);
+        guiUpdateInfo.squareToEmpty = movedPiece.position.name;
         guiUpdateInfo.squareToFill = destination.name;
-        guiUpdateInfo.pieceType = selection.type;
+        guiUpdateInfo.pieceType = movedPiece.type;
 
         JSONObject emulateTurnInfo = new JSONObject();
-        emulateTurnInfo.put("moveSource", selection.position.name);
+        emulateTurnInfo.put("moveSource", movedPiece.position.name);
         emulateTurnInfo.put("moveDest", destination.name);
 
         if (capturedPiece != null) {
@@ -196,7 +194,7 @@ public class Player {
         return guiUpdateInfo;
     }
 
-    private void castle(Rook rook, Move guiUpdateInfo) {
+    private void castle(Rook rook, ShowMove guiUpdateInfo) {
         guiUpdateInfo.castleInfo = new CastleInfo();
         guiUpdateInfo.castleInfo.rookSource = rook.position.name;
         guiUpdateInfo.castleInfo.rookDest = rook.castleDest.name;
