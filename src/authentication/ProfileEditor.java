@@ -3,24 +3,45 @@ package authentication;
 import java.io.*;
 import java.util.*;
 
+/**
+ * The class allows users to edit profile
+ * Users are able to change username, password, email
+ * Also able to change multifactor authentication setting
+ * all data stored in a CSV file (imitates a database)
+ */
 public class ProfileEditor {
     private final String fileName;
     private Scanner scanner;
 
+    /**
+     * Constructor initializes with a filename accounts.csv
+     */
     public ProfileEditor() {
         this("accounts.csv"); // default filename
     }
 
+    /**
+     * Constructor with filename
+     * @param fileName
+     */
     ProfileEditor(String fileName) {
         this.fileName = fileName;
         this.scanner = new Scanner(System.in);
     }
 
+    /**
+     * Main method to start profile editor
+     * @param args
+     */
     public static void main(String[] args) {
         ProfileEditor editor = new ProfileEditor();
         editor.startProfileEditor();
     }
 
+    /**
+     * starts profile editor
+     * formatting for testing purposes
+     */
     public void startProfileEditor() {
         System.out.println("=== Profile Editor ===");
 
@@ -28,6 +49,7 @@ public class ProfileEditor {
             String username = null;
             String[] details = null;
 
+            //ask for username until valid input
             while (details == null) {
                 System.out.print("Enter your username (or 'exit' to quit): ");
                 username = scanner.nextLine();
@@ -42,12 +64,13 @@ public class ProfileEditor {
                     System.out.println("Username not found! Please try again.");
                 }
             }
-
+            // Displays profile information
             System.out.println("\nCurrent Profile:");
             System.out.println("Username: " + username);
             System.out.println("Password: " + getPassword());
             System.out.println("Email: " + getEmail(details[1]));
 
+            // main menu loop waits for user input
             while (true) {
                 System.out.println("\nEdit Options:");
                 System.out.println("1. Change Username");
@@ -61,13 +84,14 @@ public class ProfileEditor {
                 String choice = scanner.nextLine().trim();
                 Integer choiceInt = Integer.parseInt(choice);
 
+                //ecit
                 if (choice.equals("6") || (choiceInt > 5) || (choiceInt < 1)) {
                     System.out.println("Goodbye!");
                     return;
                 }
 
                 switch (choice) {
-                    case "1":
+                    case "1": //Change username
                         System.out.print("Enter new username: ");
                         String newUsername = scanner.nextLine();
                         if (updateUsername(username, newUsername)) {
@@ -78,7 +102,7 @@ public class ProfileEditor {
                         }
                         break;
 
-                    case "2":
+                    case "2": //change email
                         boolean emailUpdated = false;
                         while (!emailUpdated) {
                             System.out.print("Enter new email: ");
@@ -94,7 +118,7 @@ public class ProfileEditor {
                         }
                         break;
 
-                    case "3":
+                    case "3": //change password
                         boolean passwordUpdated = false;
                         while (!passwordUpdated) {
                             System.out.println("Password Requirements:");
@@ -114,7 +138,7 @@ public class ProfileEditor {
                         }
                         break;
 
-                    case "4":
+                    case "4": //delete account
                         System.out.println("\n=== ACCOUNT DELETION ===");
                         System.out.println("WARNING: This action is irreversible!");
                         System.out.print("Type 'CONFIRM' to proceed: ");
@@ -128,7 +152,7 @@ public class ProfileEditor {
                         System.out.println(("Please Enter Your Password: "));
                         String finalPassword = scanner.nextLine();
 
-
+                        //MFA verification before account deletion
                         authentication.MultifactorAuthentication mfa = new authentication.MultifactorAuthentication();
                         if (!mfa.startMFAProcess(scanner, username)) {
                             System.out.println("MFA verification failed.");
@@ -145,7 +169,7 @@ public class ProfileEditor {
                         }
                         break;
 
-                    case "5":
+                    case "5": //Allows user to change MFA status
                         String currentMfaStatus = details.length > 2 ? details[2] : "disabled";
 
                         System.out.println("\nCurrent MFA Status: " +
@@ -160,7 +184,7 @@ public class ProfileEditor {
                         String mfaChoice = scanner.nextLine();
 
                         switch (mfaChoice) {
-                            case "1":
+                            case "1": //Enable MFA
                                 if (currentMfaStatus.equalsIgnoreCase("enabled")) {
                                     System.out.println("MFA is already enabled!");
                                 } else {
@@ -185,7 +209,7 @@ public class ProfileEditor {
                                 }
                                 break;
 
-                            case "2":
+                            case "2": //Disable MFA
                                 if (!currentMfaStatus.equalsIgnoreCase("enabled")) {
                                     System.out.println("MFA is already disabled!");
                                 } else {
@@ -205,7 +229,7 @@ public class ProfileEditor {
                                 }
                                 break;
 
-                            case "3":
+                            case "3": //Cancel
                                 System.out.println("MFA settings unchanged.");
                                 break;
 
@@ -225,11 +249,19 @@ public class ProfileEditor {
         }
     }
 
-    // Masking methods
+    /**
+     * masked password for display purposes
+     * @return
+     */
     String getPassword() {
         return "********";
     }
 
+    /**
+     * returns masked email for privacy
+     * @param email
+     * @return
+     */
     String getEmail(String email) {
         if (email == null || email.isEmpty()) return "";
 
@@ -248,12 +280,24 @@ public class ProfileEditor {
         return "****";
     }
 
-    // Account operations
+    /**
+     * retrieves user account details
+     * @param username to lookup account
+     * @return array of account details
+     * @throws IOException if errors when reading file
+     */
     String[] getAccountDetails(String username) throws IOException {
         Map<String, String[]> accounts = loadAccounts();
         return accounts.get(username);
     }
 
+    /**
+     * Updates username
+     * @param currentUsername
+     * @param newUsername
+     * @return true if you can update, false otherwise
+     * @throws IOException
+     */
     boolean updateUsername(String currentUsername, String newUsername) throws IOException {
         Map<String, String[]> accounts = loadAccounts();
 
@@ -269,6 +313,13 @@ public class ProfileEditor {
         return true;
     }
 
+    /**
+     * Updates email address
+     * @param username
+     * @param newEmail
+     * @throws IOException for error reading/writing the file
+     * @throws IllegalArgumentException for invalid format
+     */
     void updateEmail(String username, String newEmail) throws IOException {
         if (!isValidEmail(newEmail)) {
             throw new IllegalArgumentException("Invalid email format");
@@ -282,6 +333,13 @@ public class ProfileEditor {
         writeAllAccounts(accounts);
     }
 
+    /**
+     * Update password
+     * @param username
+     * @param newPassword
+     * @throws IOException error reading/writing file
+     * @throws IllegalArgumentException if password doesn't meet requirements
+     */
     void updatePassword(String username, String newPassword) throws IOException {
         if (!isValidPassword(newPassword)) {
             throw new IllegalArgumentException("Password doesn't meet requirements");
@@ -295,7 +353,11 @@ public class ProfileEditor {
         writeAllAccounts(accounts);
     }
 
-    // File operations
+    /**
+     * Writes account information to file
+     * @param accounts
+     * @throws IOException if there is an error when writing
+     */
     void writeAllAccounts(Map<String, String[]> accounts) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName))) {
             for (Map.Entry<String, String[]> entry : accounts.entrySet()) {
@@ -317,6 +379,11 @@ public class ProfileEditor {
         }
     }
 
+    /**
+     * Loads all accounts from database
+     * @return
+     * @throws IOException if there is an error reading the file
+     */
     Map<String, String[]> loadAccounts() throws IOException {
         Map<String, String[]> accounts = new HashMap<>();
         File file = new File(fileName);
@@ -344,7 +411,11 @@ public class ProfileEditor {
         return accounts;
     }
 
-    // Validation methods
+    /**
+     * makes sure email is in the right format
+     * @param email
+     * @return
+     */
     boolean isValidEmail(String email) {
         if (email == null || email.isEmpty()) return false;
         String[] parts = email.split("@");
@@ -353,6 +424,11 @@ public class ProfileEditor {
                 !parts[1].isEmpty();
     }
 
+    /**
+     * makes sure password is in the right format
+     * @param password
+     * @return
+     */
     boolean isValidPassword(String password) {
         if (password == null || password.length() < 8) return false;
 
