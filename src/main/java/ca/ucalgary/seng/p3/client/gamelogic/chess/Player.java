@@ -1,6 +1,8 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
+import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
+import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import org.json.JSONObject;
 import org.json.JSONException;
 
@@ -8,8 +10,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player {
+public class Player implements GeneralPlayer {
     ChessGame game;
+    ClientNetworkManager network;
     boolean playsForWhite;
     Player opponent;
     King king;
@@ -34,7 +37,13 @@ public class Player {
         materialAdvantage = 0;
     }
 
+    @Override
+    public void setNetwork(ClientNetworkManager network) {
+        this.network = network;
+    }
+
     // May be renamed to emulateTurn()
+    @Override
     public boolean updateGame(JSONObject update) throws IllegalArgumentException {
         try {
             Square moveSource = ChessGame.NAME_TO_SQUARE.get(update.getString("moveSource"));

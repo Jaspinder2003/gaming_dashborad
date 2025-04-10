@@ -1,8 +1,10 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
+import ca.ucalgary.seng.p3.client.gamelogic.GameInterface;
+
 import java.util.HashMap;
 
-public class ChessGame {
+public class ChessGame implements GameInterface {
     // public final ChessController gui;
     public static final Square[][] BOARD = new Square[8][8];
     public static final HashMap<String, Square> NAME_TO_SQUARE = new HashMap<>();
@@ -33,6 +35,14 @@ public class ChessGame {
         boardLayout = new HashMap<>();
         players = new PlayerPair(this);
         activePlayer = players.whitePlayer;
+    }
+
+    public Player getPlayerOne() {
+        return players.whitePlayer;
+    }
+
+    public Player getPlayerTwo() {
+        return players.blackPlayer;
     }
 
     public int getWinner() { return winner; }

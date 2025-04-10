@@ -9,15 +9,9 @@ public interface GameInterface {
     GeneralPlayer getPlayerTwo();
 
     /**
-     * Updates the game state with the new move.
-     * Returns true if this move ends the game.
+     * Returns the final winner's number if there is one. Otherwise, returns 0.
      */
-    boolean updateGame(JSONObject move);
-
-    /**
-     * Returns the final winner's name.
-     */
-    String getWinner();
+    int getWinner();
 
     /**
      * Returns the number of turns played by Player One.
