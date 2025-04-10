@@ -13,6 +13,7 @@ import java.util.List;
 public class GameRunnerGui {
     private final Game game;
     private final InputGui input;
+    private final String localMarker;
 
     /**
      * Initializes a new 3x3 Tic Tac Toe game for the GUI, with the player’s assigned marker.
@@ -20,8 +21,8 @@ public class GameRunnerGui {
      * @param localMarker The marker ("x" or "o") assigned to this GUI client
      */
     public GameRunnerGui(String localMarker) {
-        Board board = new Board(3); // fixed 3x3 board
-
+        this.localMarker = localMarker;
+        Board board = new Board(3);
         this.input = new InputGui(); // GUI-driven input handler
 
         Player player1, player2;
@@ -48,6 +49,7 @@ public class GameRunnerGui {
         if (game.board.isMoveAllowed(space)) {
             input.setSelectedMove(space);
             game.takeTurn();
+            return true;
         }
         return false;
     }
