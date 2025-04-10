@@ -101,15 +101,15 @@ public class UserLogin {
      */
     public static Map<String, String> loadAccounts() {
         Map<String, String> accounts = new HashMap<>();
+        String filePath = "src/main/resources/database/accounts.csv";
+        File file = new File(filePath);
 
-        InputStream inputStream = AuthenticationService.class.getClassLoader().getResourceAsStream("database/accounts.csv");
-
-        if (inputStream == null) {
-            System.out.println("Error: accounts.csv file not found.");
+        if (!file.exists()) {
+            System.out.println("Warning: Account file does not exist at: " + filePath);
             return accounts;
         }
 
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(inputStream))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split(",");

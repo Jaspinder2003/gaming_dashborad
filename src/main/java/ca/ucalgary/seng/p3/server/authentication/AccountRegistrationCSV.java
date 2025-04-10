@@ -5,7 +5,7 @@ import java.util.*;
 
 public class AccountRegistrationCSV {
     // Name of the CSV file used as the account database
-    private static final String FILE_NAME = "C:\\Users\\Lianne Bulong\\Desktop\\Implemented\\seng300-w25-project-gui-auth-integration-networking\\src\\main\\resources\\database\\accounts.csv";
+    private static final String FILE_NAME = "src/main/resources/database/accounts.csv";
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

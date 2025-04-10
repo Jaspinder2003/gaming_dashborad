@@ -1,0 +1,34 @@
+# IntelliJ IDEA files
+.idea/
+*.iml
+*.iws
+out/
+.idea_modules/
+
+# Compiled Java class files
+*.class
+
+# Build directories
+target/
+build/
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Local configuration files
+src/main/resources/database/session.csv
+src/main/resources/database/accounts.csv
+
+# Logs
+*.log
+log/
+logs/
+
+# OS specific files
+.DS_Store
+Thumbs.db

@@ -40,29 +40,72 @@ public class ProfileController {
     @FXML
     private Button deleteAccountButton;
 
-    private static final String FILE_NAME = "accounts.csv";
-    private static final String CURRENT_SESSION = "session.csv";
+    private static final String FILE_NAME = "src/main/resources/database/accounts.csv";
+    private static final String CURRENT_SESSION = "src/main/resources/database/session.csv";
 
     /**
      * Loads data from account into the settings GUI by looking at the users session.csv
      */
 
     @FXML
-    private void initialize(){
-        String username;
-        File file = new File(CURRENT_SESSION);
+    private void initialize() {
+        // Create directories and session file if they don't exist
+        File sessionFile = new File(CURRENT_SESSION);
 
-        //Set name to current session login
-        try (BufferedReader name_Read = new BufferedReader(new FileReader(file))){
-//            username = name_Read.readLine();
+        // Create parent directories if needed
+        if (sessionFile.getParentFile() != null && !sessionFile.getParentFile().exists()) {
+            sessionFile.getParentFile().mkdirs();
+        }
+
+        // Try to create session file if it doesn't exist
+        if (!sessionFile.exists()) {
+            try {
+                sessionFile.createNewFile();
+                System.out.println("Created session file at: " + sessionFile.getAbsolutePath());
+            } catch (IOException e) {
+                System.err.println("Could not create session file: " + e.getMessage());
+            }
+        }
+
+        // Set name to current session login
+        try {
             CurrentUser currentUser = CurrentUser.getInstance(LogInController.getCurrentUsername());
-            String[] details = getAccountDetails(LogInController.getCurrentUsername());
-            usernameField.setText(LogInController.getCurrentUsername());
-            emailField.setText(details[1]);
-            currentPassField.setText(details[2]);
 
-        } catch (IOException e){
-            // If the profile doesn't exist
+            // Check if we have a username before trying to get account details
+            if (LogInController.getCurrentUsername() == null || LogInController.getCurrentUsername().isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Not Logged In");
+                alert.setHeaderText("You are not currently logged in");
+                alert.setContentText("Please log in to view your profile.");
+                alert.showAndWait().ifPresent(response -> {
+                    if (response == ButtonType.OK) {
+                        PageNavigator.navigateTo("logIn");
+                    }
+                });
+                return;
+            }
+
+            String[] details = getAccountDetails(LogInController.getCurrentUsername());
+
+            // Add null check for details array
+            if (details != null) {
+                usernameField.setText(LogInController.getCurrentUsername());
+                emailField.setText(details[1]);
+                currentPassField.setText(details[0]); // Password is at index 0
+            } else {
+                // Handle the case where user details can't be found
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Profile Error");
+                alert.setHeaderText("Could not find user profile information");
+                alert.setContentText("Your profile information could not be loaded. You may need to log in again.");
+                alert.showAndWait().ifPresent(response -> {
+                    if (response == ButtonType.OK) {
+                        PageNavigator.navigateTo("landing"); // Navigate to landing page
+                    }
+                });
+            }
+        } catch (Exception e) {
+            // If any error occurs (IOException or otherwise)
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error retrieving account information");
             alert.setHeaderText(e.getMessage());
@@ -71,7 +114,6 @@ public class ProfileController {
                     PageNavigator.navigateTo("landing"); // Navigate to landing page
                 }
             });
-
         }
     }
 
