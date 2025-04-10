@@ -7,33 +7,55 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 
+
+
 public class ViewPlayerProfile {
 
+    /**
+     * Gets player statistics including overall stats, game-specific stats and match history
+     * @param username
+     * @return
+     * @throws IOException
+     */
     public static Map<String, Object> getPlayerStats(String username) throws IOException {
+        //Gets player statistics from database
         PlayerStatData playerStats = DatabaseStub.getPlayerStatData(username);
         Map<String, Object> stats = new HashMap<>();
 
+        //adds all overall stars
         stats.put("username", username);
         stats.put("overallGamesPlayed", playerStats.getOverallGamesPlayed());
         stats.put("overallGamesWon", playerStats.getOverallGamesWon());
         stats.put("overallWinRate", playerStats.getOverallWinRate());
 
+        //adds game specific stats
         stats.put("chessStats", getGameStats(playerStats.getGameStats("chess")));
         stats.put("connect4Stats", getGameStats(playerStats.getGameStats("connect4")));
         stats.put("goStats", getGameStats(playerStats.getGameStats("go")));
         stats.put("tictactoeStats", getGameStats(playerStats.getGameStats("tictactoe")));
 
-        // Add match history to stats
+        //adds match history to stats
         stats.put("matchHistory", getMatchHistoryData(username));
 
         return stats;
     }
 
+    /**
+     * Gets match history for a player
+     * @param username
+     * @return
+     */
     public static List<String[]> getMatchHistoryData(String username) {
         Match_History matchHistory = new Match_History(username);
         return  matchHistory.viewMatchHistory();
     }
 
+    /**
+     * Gets leaderboard position for a player across all games
+     * @param username
+     * @return
+     * @throws IOException
+     */
     public static Map<String, Map<String, Integer>> getLeaderboardPositions(String username) throws IOException {
         Map<String, Map<String, Integer>> positions = new HashMap<>();
 
@@ -47,6 +69,11 @@ public class ViewPlayerProfile {
         return positions;
     }
 
+    /**
+     * Converts GameStats object to Map for better integration
+     * @param gameStats
+     * @return
+     */
     static Map<String, Integer> getGameStats(GameStats gameStats) {
         Map<String, Integer> stats = new HashMap<>();
         stats.put("gamesPlayed", gameStats.getGamesPlayed());
@@ -57,11 +84,20 @@ public class ViewPlayerProfile {
         return stats;
     }
 
+    /**
+     * Formats match history to string
+     * @param username
+     * @return
+     */
     public static String getFormattedMatchHistory(String username) {
         List<String[]> rawHistory = getMatchHistoryData(username);
         return Match_History.matchHistoryToString(rawHistory);
     }
 
+    /**
+     * Main method for functionality testing
+     * @param args
+     */
     public static void main(String[] args) {
         try {
             String testPlayer = "newPlayer";
@@ -112,6 +148,11 @@ public class ViewPlayerProfile {
         }
     }
 
+    /**
+     * Helper method to format printing
+     * @param gameName
+     * @param stats
+     */
     static void printGameStats(String gameName, Map<String, Integer> stats) {
         System.out.println("  " + gameName + ":");
         System.out.println("    Games Played: " + stats.get("gamesPlayed"));
