@@ -5,7 +5,7 @@ import java.util.*;
 
 public class AccountRegistrationCSV {
     // Name of the CSV file used as the account database
-    private static final String FILE_NAME = "accounts.csv";
+    private static final String FILE_NAME = "C:\\Users\\Lianne Bulong\\Desktop\\Implemented\\seng300-w25-project-gui-auth-integration-networking\\src\\main\\resources\\database\\accounts.csv";
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -84,6 +84,7 @@ public class AccountRegistrationCSV {
     public static Map<String, String[]> loadAccounts() throws IOException {
         Map<String, String[]> accounts = new HashMap<>();
         File file = new File(FILE_NAME);
+        System.out.println("Abolute file path" + file.getAbsolutePath());
 
         // If the file doesn't exist, create an empty one
         if (!file.exists()) {
@@ -122,11 +123,15 @@ public class AccountRegistrationCSV {
      * @param email The user's email address
      */
     public static void saveAccount(String username, String password, String email) throws IOException {
+
+
         // Open the file in append mode and write the account details
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME, true))) {
+
             String hashed_password= PasswordHasher.generateStorablePassword(password);
             bw.write(username + "," + hashed_password + "," + email);
             bw.newLine(); // Move to the next line for the next entry
+            System.out.print("SAVED ACCOUNT  ");
         }
     }
 

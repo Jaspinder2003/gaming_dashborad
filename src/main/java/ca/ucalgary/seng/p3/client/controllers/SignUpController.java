@@ -1,4 +1,7 @@
 package ca.ucalgary.seng.p3.client.controllers;
+import ca.ucalgary.seng.p3.network.ClientSocketService;
+import ca.ucalgary.seng.p3.network.Request;
+import ca.ucalgary.seng.p3.network.Response;
 import ca.ucalgary.seng.p3.server.authentication.AccountRegistrationCSV;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -180,27 +183,28 @@ public class SignUpController {
      * 3. after conformation of credentials account is saved
      * 4. user is directed to log In Screen, where they can log in with new credentials
      * **/
-    public void handleSignUpButton() throws IOException {
-        errorText = new StringBuilder();
-        credentialsValid = true;
+    @FXML
+    public void handleSignUpButton() {
+        setUsername();
+        setEmail();
+        setPassword();
+        setSecondPassword();
 
-        accounts = AccountRegistrationCSV.loadAccounts();
+        Request signUpRequest = new Request(
+                "signUp", username, password, confirmedPassword, email
+        );
 
-        emailConfirmation();   //changes credentialsValid to false if email is invalid or empty
-        usernameConfirmation();    //changes credentialsValid to false if username is invalid or empty
-        passwordConfirmation();      //changes credentialsValid to false if password is invalid
+        Response response = ClientSocketService.getInstance().sendRequest(signUpRequest);
 
-        //if credentials are valid, account is saved, and user is directed to log In
-        if (credentialsValid) {
-            AccountRegistrationCSV.saveAccount(username, password, email);
-            System.out.println("Sign Up Successful");
+        if (response.isSuccess()) {
+            System.out.println("Sign Up Successful: " + response.getMessage());
             PageNavigator.navigateTo("logIn");
         } else {
-            //if credentials are in valid, error message prints user instructions
-            errorMessage.setText(errorText.toString());
-            System.out.println("Sign Up Failed");
+            System.out.println("Sign Up Failed: " + response.getMessage());
+            errorMessage.setText(response.getMessage());
         }
     }
+
 
     /**Directs user to the 'LogIn' Page*
      * */

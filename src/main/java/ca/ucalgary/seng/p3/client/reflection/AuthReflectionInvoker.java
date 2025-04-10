@@ -1,7 +1,6 @@
 package ca.ucalgary.seng.p3.client.reflection;
 
 import java.lang.reflect.Method;
-import java.util.Arrays;
 
 /**
  * A "magic method finder" that uses reflection to call methods on the authentication service.
@@ -119,9 +118,9 @@ public class AuthReflectionInvoker {
      * This is a placeholder for your actual implementation.
      */
     private static Object createAuthService() {
-        // Replace this with your actual authentication service class
-        return new AuthenticationService();
+        return new ca.ucalgary.seng.p3.network.NetworkAuthenticationService();  // ✅ Real login implementation
     }
+
 
     /**
      * Dummy authentication service for this example.

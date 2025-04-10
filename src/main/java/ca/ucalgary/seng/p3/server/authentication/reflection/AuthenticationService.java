@@ -11,7 +11,8 @@ import java.util.Map;
  * This class is used by the reflection invoker to perform authentication operations.
  */
 public class AuthenticationService {
-    private static final String CSV_FILE_PATH = "accounts.csv";
+
+
 
     /**
      * Attempts to log in a user
@@ -23,6 +24,11 @@ public class AuthenticationService {
     public LoginResult login(String username, String password) {
         try {
             Map<String, String> accounts = UserLogin.loadAccounts();
+
+            System.out.println("Loaded Accounts: ");
+            for (Map.Entry<String, String> entry : accounts.entrySet()) {
+                System.out.println("Username: " + entry.getKey() + ", Password: " + entry.getValue());
+            }
 
             if (accounts.isEmpty()) {
                 return new LoginResult(false, "No registered accounts found. Please register first.", null, false);
@@ -36,6 +42,7 @@ public class AuthenticationService {
                 boolean mfaEnabled = UserLogin.isMFAEnabled(username);
                 if (!mfaEnabled) {
                     UserLogin.saveSession(username);
+
                     return new LoginResult(true, "Login successful! Welcome, " + username + ".", username, false);
                 } else {
                     return new LoginResult(false, "MFA required", username, true);
