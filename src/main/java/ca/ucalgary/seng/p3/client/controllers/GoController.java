@@ -20,6 +20,7 @@ public class GoController {
     public Label passLabel;
 
     public GridPane board;
+    public Label invalidLabel;
     Board boardGo = new Board();
     int player1Color = 1;
     int player2Color = 2;
@@ -27,7 +28,7 @@ public class GoController {
     @FXML
     public void initialize() {
         board.setGridLinesVisible(true);
-        boardGo.initialize();
+        boardGo.initialize(null);
 
         currentPlayer.set(player1Color);
         createBoard();
@@ -40,6 +41,7 @@ public class GoController {
                 currentPlayer.set(player1Color);
                 turnLabel.setText("Your turn");
             }
+            checkState();
         });
         surrenderLabel.setOnMouseClicked(e -> {
             if (currentPlayer.get() == player1Color) {
@@ -55,6 +57,7 @@ public class GoController {
     }
 
     public void createBoard() {
+        Button[] btns = new Button[board.getRowCount() * board.getColumnCount()];
         for(int i = 0; i < board.getRowCount(); i++){
             for(int j = 0; j < board.getColumnCount(); j++){
                 Button b = new Button();
@@ -63,8 +66,15 @@ public class GoController {
                 b.setStyle("-fx-background-color:rgba(0,0,0,0); ");
                 int finalI = i;
                 int finalJ = j;
+                btns[i * board.getRowCount() + j] = b;
                 b.setOnAction((ActionEvent e) -> {
-                    if(boardGo.placeStone(finalI,finalJ, currentPlayer.get())) {
+                    Board.MoveResult res = boardGo.placeStone(finalI,finalJ, currentPlayer.get());
+                    invalidLabel.setVisible(!res.success);
+                    if(res.success) {
+                        for (int[] coord : res.cleared) {
+                            Button clear = btns[coord[0] * board.getRowCount() + coord[1]];
+                            clear.setGraphic(null);
+                        }
                         Paint color;
                         if (currentPlayer.get() == player1Color) {
                             color = new Color(0,0,0,1);
@@ -76,10 +86,25 @@ public class GoController {
                             turnLabel.setText("Your turn");
                         }
                         b.setGraphic(new Circle(7, color));
+                    } else {
+
                     }
+                    checkState();
                 });
                 board.add(b, i,j);
             }
+        }
+    }
+
+    private void checkState() {
+        int state = boardGo.checkState();
+        if(state!=0){ // there is a winner
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle(state==1?"VICTORY":"LOSS");
+            alert.setHeaderText(state==1?"YOU WIN IT!":"TRY AGAIN NEXT TIME!");
+
+            alert.setOnCloseRequest(ev -> PageNavigator.navigateTo("startgame_go"));
+            alert.show();
         }
     }
 

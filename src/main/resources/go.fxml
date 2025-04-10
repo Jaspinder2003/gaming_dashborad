@@ -60,6 +60,13 @@
                     </Label>
                 </HBox>
             </center>
+            <right>
+                <Label visible="false" fx:id="invalidLabel" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20; -fx-font-size: 14; -fx-text-fill: red" text="Invalid Move">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+            </right>
         </BorderPane>
     </bottom>
     <left>
