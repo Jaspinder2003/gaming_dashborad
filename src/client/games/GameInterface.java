@@ -33,4 +33,8 @@ public interface GameInterface {
      * Parses user input into a move JSONObject.
      */
     JSONObject parseMove(String input) throws Exception;
+
+    GeneralPlayer getPlayerOne();
+
+    GeneralPlayer getPlayerTwo();
 }
