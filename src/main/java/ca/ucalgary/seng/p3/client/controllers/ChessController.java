@@ -12,21 +12,44 @@ import javafx.scene.Node;
 import java.util.Timer;
 
 public class ChessController {
+    @FXML
+    private Label pawnsTaken2;
 
     @FXML
-    private Label bishopsTaken;
+    private Label pawnsTaken1;
+
+    @FXML
+    private Label castlesTaken2;
+
+    @FXML
+    private Label castlesTaken1;
+
+    @FXML
+    private Label knightsTaken2;
+
+    @FXML
+    private Label knightsTaken1;
+
+    @FXML
+    private Label bishopsTaken2;
 
     @FXML
     private Label bishopsTaken1;
 
     @FXML
+    private Label queensTaken2;
+
+    @FXML
+    private Label queensTaken1;
+
+    @FXML
+    private Label kingTaken2;
+
+    @FXML
+    private Label kingTaken1;
+
+    @FXML
     public GridPane board;
-
-    @FXML
-    private Label castlesTaken;
-
-    @FXML
-    private Label castlesTaken1;
 
     @FXML
     private TextArea chat_Area;
@@ -38,34 +61,10 @@ public class ChessController {
     private Button exitButton1;
 
     @FXML
-    private Label kingTaken;
-
-    @FXML
-    private Label kingTaken1;
-
-    @FXML
-    private Label knightsTaken;
-
-    @FXML
-    private Label knightsTaken1;
-
-    @FXML
     private Label opponent_Name;
 
     @FXML
     private ImageView opponent_Profile_pic;
-
-    @FXML
-    private Label pawnsTaken;
-
-    @FXML
-    private Label pawnsTaken1;
-
-    @FXML
-    private Label queensTaken;
-
-    @FXML
-    private Label queensTaken1;
 
     @FXML
     private Button send_Button;
@@ -151,9 +150,9 @@ public class ChessController {
                 if (row == 0 && (col == 0 || col == 7)) {
                     tile.setUserData("castle2");
                 } else if (row == 0 && (col == 1 || col == 6)) {
-                    tile.setUserData("bishop2");
-                } else if (row == 0 && (col == 2 || col == 5)) {
                     tile.setUserData("knight2");
+                } else if (row == 0 && (col == 2 || col == 5)) {
+                    tile.setUserData("bishop2");
                 } else if (row == 0 && col == 3) {
                     tile.setUserData("queen2");
                 } else if (row == 0 && col == 4) {
@@ -165,9 +164,9 @@ public class ChessController {
                 else if (row == 7 && (col == 0 || col == 7)) {
                     tile.setUserData("castle1");
                 } else if (row == 7 && (col == 1 || col == 6)) {
-                    tile.setUserData("bishop1");
-                } else if (row == 7 && (col == 2 || col == 5)) {
                     tile.setUserData("knight1");
+                } else if (row == 7 && (col == 2 || col == 5)) {
+                    tile.setUserData("bishop1");
                 } else if (row == 7 && col == 3) {
                     tile.setUserData("queen1");
                 } else if (row == 7 && col == 4) {
@@ -237,9 +236,76 @@ public class ChessController {
         return chessPiece;
     }
 
-    private void piecesCaptured() {
+    // looks at user data and updates when the piece is captured
+    private void piecesCaptured(String tile) {
+        int targetCaptured;
+        System.out.println(tile);
+        if (!tile.equals("clear")) {
+            // If the tile is not clear keep an index of what pieces are captured
+            //Player 1 pieces black
+            if (tile.equals("pawn1")) {
+                targetCaptured = Integer.parseInt(pawnsTaken1.getText());
+                targetCaptured += 1;
+                pawnsTaken1.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("castle1")) {
+                targetCaptured = Integer.parseInt(castlesTaken1.getText());
+                targetCaptured += 1;
+                castlesTaken1.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("knight1")) {
+                targetCaptured = Integer.parseInt(knightsTaken1.getText());
+                targetCaptured += 1;
+                knightsTaken1.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("bishop1")) {
+                targetCaptured = Integer.parseInt(bishopsTaken1.getText());
+                targetCaptured += 1;
+                bishopsTaken1.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("queen1")) {
+                targetCaptured = Integer.parseInt(queensTaken1.getText());
+                targetCaptured += 1;
+                queensTaken1.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("king1")) {
+                targetCaptured = Integer.parseInt(kingTaken1.getText());
+                targetCaptured += 1;
+                kingTaken1.setText(Integer.toString(targetCaptured));
+            }
 
-
+            //Player 2 pieces white
+            if (tile.equals("pawn2")) {
+                targetCaptured = Integer.parseInt(pawnsTaken2.getText());
+                targetCaptured += 1;
+                pawnsTaken2.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("castle2")) {
+                targetCaptured = Integer.parseInt(castlesTaken2.getText());
+                targetCaptured += 1;
+                castlesTaken2.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("knight2")) {
+                targetCaptured = Integer.parseInt(knightsTaken2.getText());
+                targetCaptured += 1;
+                knightsTaken2.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("bishop2")) {
+                targetCaptured = Integer.parseInt(bishopsTaken2.getText());
+                targetCaptured += 1;
+                bishopsTaken2.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("queen2")) {
+                targetCaptured = Integer.parseInt(queensTaken2.getText());
+                targetCaptured += 1;
+                queensTaken2.setText(Integer.toString(targetCaptured));
+            }
+            if (tile.equals("king2")) {
+                targetCaptured = Integer.parseInt(kingTaken2.getText());
+                targetCaptured += 1;
+                kingTaken2.setText(Integer.toString(targetCaptured));
+            }
+        }
     }
 
     // Determines whether the button's graphic is the default clear tile image
@@ -258,7 +324,7 @@ public class ChessController {
         // turnIndicator commented out for testing purposes so you can move all the pieces around the screen to ensure they work
         // if (!turnIndicator) return;
 
-        Button clickedTile = (Button)getTile(board, col, row);
+        Button clickedTile = (Button) getTile(board, col, row);
 
         // case 1: no piece is selected yet
         if (selectedTile == null) {
@@ -266,6 +332,7 @@ public class ChessController {
             if (!isClearTile(clickedTile)) {
                 selectedTile = clickedTile;
                 System.out.println(selectedTile.getId());
+                System.out.println(clickedTile.getUserData());
                 // optionally (can remove) a visual indicator to show selection
                 selectedTile.setStyle("-fx-border-color: red; -fx-border-width: 2;");
             }
@@ -299,6 +366,8 @@ public class ChessController {
             clickedTile.setGraphic(newImageView);
             clickedTile.setUserData(selectedTile.getUserData());
 
+            //Check which piece is in checkmate
+            piecesCaptured(clickPieceData);
             checkMate(clickPieceData);
             setmPointAdv();
             // replace original tile's graphic with a clear tile
@@ -329,21 +398,21 @@ public class ChessController {
     private Boolean vaildMove(Button tile) {
         // Take the selected tile and calculate it proper movement
         // Implement it here
-        if (!tile.getId().equals("A button with a valid move except without the not at the front")){
+        if (!tile.getId().equals("A button with a valid move except without the not at the front")) {
             return true;
         }
         return false;
     }
 
-    private Boolean checkMate(String tile){
-        if(tile.equals("king1")) {
+    private Boolean checkMate(String tile) {
+        if (tile.equals("king1")) {
             Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
             gameEnd.setHeaderText("PLAYER 2 WON");
             gameEnd.setContentText("Player 1 lost, Challenge them and try again");
             gameEnd.show();
             return true;
         }
-        if(tile.equals("king2")) {
+        if (tile.equals("king2")) {
             Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
             gameEnd.setHeaderText("PLAYER 1 WON");
             gameEnd.setContentText("Player 2 lost, Challenge them and try again");
@@ -358,7 +427,7 @@ public class ChessController {
     private void setmPointAdv() {
         // Calculate the material point Advantage is and update the label after
         Integer player1Mpoint = 0;
-        Integer player2Mpoint = 1;
+        Integer player2Mpoint = 0;
         mPointAdv.setText(player1Mpoint.toString() + "/" + player2Mpoint.toString());
     }
 
