@@ -47,7 +47,7 @@
          <children>
             <AnchorPane prefHeight="61.0" prefWidth="31.0" AnchorPane.bottomAnchor="0.0" AnchorPane.topAnchor="0.0">
                <children>
-                  <ImageView fx:id="opponent_Profile_pic" fitHeight="62.0" fitWidth="69.0" pickOnBounds="true" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="9.0" AnchorPane.topAnchor="0.0" />
+                  <ImageView fx:id="opponent_Profile_pic" fitHeight="62.0" fitWidth="64.0" pickOnBounds="true" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="0.0" />
                </children>
             </AnchorPane>
             <AnchorPane layoutX="65.0" layoutY="14.0" prefHeight="38.0" prefWidth="180.0">
