@@ -32,7 +32,7 @@ public class UserLogoutTest {
         String simulatedInput = "no\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
 
-        UserLogout.logout();
+        authentication.UserLogout.logout();
 
         assertTrue(sessionFile.exists());
     }
@@ -42,7 +42,7 @@ public class UserLogoutTest {
         String simulatedInput = "yes\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
 
-        UserLogout.logout();
+        authentication.UserLogout.logout();
 
         assertTrue(sessionFile.exists());
     }
@@ -54,8 +54,8 @@ public class UserLogoutTest {
         }
         String simulatedInput = "yes\nwrongUser\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
-        UserLogout.logout();
-        List<String> users = UserLogout.getSessionUsers();
+        authentication.UserLogout.logout();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(1, users.size());
         assertEquals("correctUser", users.get(0));
     }
@@ -66,20 +66,21 @@ public class UserLogoutTest {
             writer.write("user1\n");
             writer.flush();
         }
-        assertEquals(1, UserLogout.getSessionUsers().size());
+        assertEquals(1, authentication.UserLogout.getSessionUsers().size());
         String simulatedInput = "yes\nuser1\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
         try {
-            UserLogout.logout();
+            authentication.UserLogout.logout();
         } catch (NoSuchElementException e) {
             System.out.println("Expected exception caught: " + e.getMessage());
         }
-        assertTrue(UserLogout.getSessionUsers().isEmpty());
+        assertTrue(authentication.UserLogout.getSessionUsers().isEmpty());
     }
 
     @Test
-    public void testGetSessionUsers_EmptyFile() {
-        List<String> users = UserLogout.getSessionUsers();
+    public void testGetSessionUsers_EmptyFile() throws IOException {
+        sessionFile.createNewFile();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertTrue(users.isEmpty());
     }
 
@@ -89,7 +90,7 @@ public class UserLogoutTest {
             writer.write("user1\nuser2\n");
         }
 
-        List<String> users = UserLogout.getSessionUsers();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(2, users.size());
         assertTrue(users.contains("user1"));
         assertTrue(users.contains("user2"));
@@ -101,9 +102,9 @@ public class UserLogoutTest {
             writer.write("user1\nuser2\n");
         }
 
-        UserLogout.clearSession("user1");
+        authentication.UserLogout.clearSession("user1");
 
-        List<String> users = UserLogout.getSessionUsers();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(1, users.size());
         assertEquals("user2", users.get(0));
     }
@@ -114,9 +115,9 @@ public class UserLogoutTest {
             writer.write("user1\n");
         }
 
-        UserLogout.clearSession("user2");
+        authentication.UserLogout.clearSession("user2");
 
-        List<String> users = UserLogout.getSessionUsers();
+        List<String> users = authentication.UserLogout.getSessionUsers();
         assertEquals(1, users.size());
         assertEquals("user1", users.get(0));
     }
@@ -124,6 +125,101 @@ public class UserLogoutTest {
     @Test
     public void testRedirectToLogin() {
         System.setIn(new ByteArrayInputStream("exit\n".getBytes()));
-        UserLogout.redirectToLogin();
+        authentication.UserLogout.redirectToLogin();
+
+    }
+    @Test
+    public void testGetSessionUsers_IOException() {
+        File file = new File("session.csv");
+        file.setReadable(false);
+
+        try {
+            List<String> users = authentication.UserLogout.getSessionUsers();
+            assertTrue(users.isEmpty());
+        } finally {
+            file.setReadable(true);
+        }
+    }
+    @Test
+    public void testClearSession_FileDoesNotExist() {
+        File file = new File("session.csv");
+        if (file.exists()) file.delete(); 
+
+        authentication.UserLogout.clearSession("user1");
+
+        assertFalse(file.exists());
+    }
+    @Test
+    public void testGetSessionUsers_BlankLines() throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("session.csv"))) {
+            writer.write("\nuser1\n\nuser2\n");
+        }
+
+        List<String> users = authentication.UserLogout.getSessionUsers();
+        assertEquals(2, users.size());
+        assertTrue(users.contains("user1"));
+        assertTrue(users.contains("user2"));
+    }
+    @Test
+    public void testClearSession_IOException() throws IOException {
+        File sessionFile = new File("session.csv");
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(sessionFile))) {
+            writer.write("user1\n");
+        }
+
+        sessionFile.setReadOnly();
+
+        authentication.UserLogout.clearSession("user1");
+
+        sessionFile.setWritable(true);
+
+        List<String> users = authentication.UserLogout.getSessionUsers();
+        assertEquals(1, users.size());
+        assertEquals("user1", users.get(0));
+    }
+    @Test
+    public void testGetSessionUsers_OnlyWhitespaceLines() throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("session.csv"))) {
+            writer.write("\n   \n\t\n");
+        }
+
+        List<String> users = authentication.UserLogout.getSessionUsers();
+        assertTrue(users.isEmpty());
+    }
+    @Test
+    public void testLogout_EmptyUsername() throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("session.csv"))) {
+            writer.write("user1\n");
+        }
+
+        String simulatedInput = "yes\n\n";
+        System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
+        authentication.UserLogout.logout();
+
+        List<String> users = authentication.UserLogout.getSessionUsers();
+        assertEquals(1, users.size());
+    }
+    @Test
+    public void testClearSession_SubstringMismatch() throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("session.csv"))) {
+            writer.write("user123\n");
+        }
+
+        authentication.UserLogout.clearSession("user");
+
+        List<String> users = authentication.UserLogout.getSessionUsers();
+        assertEquals(1, users.size());
+        assertEquals("user123", users.get(0));
+    }
+    @Test
+    public void testClearSession_FileWithBlankLines() throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("session.csv"))) {
+            writer.write("user1\n\n\n");
+        }
+
+        authentication.UserLogout.clearSession("user1");
+
+        List<String> users = authentication.UserLogout.getSessionUsers();
+        assertTrue(users.isEmpty());
     }
 }

@@ -4,20 +4,29 @@
 - removeMatch : removes match from the matches list
 - getMatchhistory : get match history, view a list of all the match objects
 
-### Profile Editor ###
-Allows user to make changes to their profile
-- startProfileEditor(): Main menu for profile editing
-- getPassword(): Returns a masked password for display purposes
-- getEmail(String email): Masks user email for display purposes
-- getAccountDetails(String username): Retrieves user information from file
-- updateUsername(): Updates username
-- updateEmail() : Updates email if input is valid
-- updatePassword(): Updates password if all requirements are met
-- writeAllAccounts(): Saves all accounts 
+## Profile Editor
+Allows user to make changes to their profile 
+- startProfileEditor(): Main menu for profile editing 
+- getPassword(): Returns a masked password for display purposes 
+- getEmail(String email): Masks user email for display purposes 
+- getAccountDetails(String username): Retrieves user information from file 
+- updateUsername(String currentUsername, String newUsername): Updates username if new username is available 
+- updateEmail(String username, String newEmail): Updates email if input is valid 
+- updatePassword(String username, String newPassword): Updates password if all requirements are met 
+- writeAllAccounts(Map<String, String[]> accounts): Saves all accounts to CSV file 
 - loadAccounts(): Loads accounts from CSV file to a map 
-- isValidEmail(): Ensures email is in correct format
-- isValidPassword(): Ensures password meets criteria 
+- isValidEmail(String email): Ensures email is in correct format (user@domain)
+- isValidPassword(String password): Ensures password meets criteria (8+ chars, 1 number, 1 capital, no spaces)
 
+## View Player Profile
+Provides access to player statistics and match history
+- getPlayerStats(String username): Retrieves all player statistics including overall and game-specific stats 
+- getMatchHistoryData(String username): Returns raw match history data
+- getLeaderboardPositions(String username): Shows player's ranking across all games 
+- getGameStats(GameStats gameStats): Converts GameStats to map format 
+- getFormattedMatchHistory(String username): Returns formatted match history string 
+- printGameStats(String gameName, Map<String, Integer> stats): Helper to print game statistics 
+- main(String[] args): Testing method demonstrating all functionality
 
 ### Account Registration/ Creation ###
 Allows user to create new accounts and stores the credentials in a CSV file
