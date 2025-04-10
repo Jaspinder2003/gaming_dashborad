@@ -27,7 +27,6 @@ public class ViewPlayerProfile {
         stats.put("matchHistory", getMatchHistoryData(username));
 
         return stats;
-
     }
 
     public static List<String[]> getMatchHistoryData(String username) {
@@ -38,15 +37,17 @@ public class ViewPlayerProfile {
     public static Map<String, Map<String, Integer>> getLeaderboardPositions(String username) throws IOException {
         Map<String, Map<String, Integer>> positions = new HashMap<>();
 
-        positions.put("chess", getLeaderboardPosition(username, "chess"));
-        positions.put("connect4", getLeaderboardPosition(username, "connect4"));
-        positions.put("go", getLeaderboardPosition(username, "go"));
-        positions.put("tictactoe", getLeaderboardPosition(username, "tictactoe"));
+        PlayerStatData playerStats = DatabaseStub.getPlayerStatData(username);
+
+        positions.put("chess", getGameStats(playerStats.getGameStats("chess")));
+        positions.put("connect4", getGameStats(playerStats.getGameStats("connect4")));
+        positions.put("go", getGameStats(playerStats.getGameStats("go")));
+        positions.put("tictactoe", getGameStats(playerStats.getGameStats("tictactoe")));
 
         return positions;
     }
 
-    private static Map<String, Integer> getGameStats(GameStats gameStats) {
+    static Map<String, Integer> getGameStats(GameStats gameStats) {
         Map<String, Integer> stats = new HashMap<>();
         stats.put("gamesPlayed", gameStats.getGamesPlayed());
         stats.put("gamesWon", gameStats.getGamesWon());
@@ -56,17 +57,6 @@ public class ViewPlayerProfile {
         return stats;
     }
 
-
-    private static Map<String, Integer> getLeaderboardPosition(String username, String gameType) throws IOException {
-        LeaderboardData leaderboard = DatabaseStub.getLeaderboard(gameType);
-        int index = leaderboard.getPlayerIds().indexOf(username);
-
-        Map<String, Integer> position = new HashMap<>();
-        position.put("rank", index != -1 ? index + 1 : -1);
-        position.put("elo", index != -1 ? leaderboard.getPlayerScores().get(index) : 0);
-
-        return position;
-    }
     public static String getFormattedMatchHistory(String username) {
         List<String[]> rawHistory = getMatchHistoryData(username);
         return Match_History.matchHistoryToString(rawHistory);
@@ -74,7 +64,7 @@ public class ViewPlayerProfile {
 
     public static void main(String[] args) {
         try {
-            String testPlayer = "player2";
+            String testPlayer = "newPlayer";
 
             System.out.println("=== Player Statistics for " + testPlayer + " ===");
             System.out.println("--------------------------------------------");
@@ -122,7 +112,7 @@ public class ViewPlayerProfile {
         }
     }
 
-    private static void printGameStats(String gameName, Map<String, Integer> stats) {
+    static void printGameStats(String gameName, Map<String, Integer> stats) {
         System.out.println("  " + gameName + ":");
         System.out.println("    Games Played: " + stats.get("gamesPlayed"));
         System.out.println("    Games Won: " + stats.get("gamesWon"));
