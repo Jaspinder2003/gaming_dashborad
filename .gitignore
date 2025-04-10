@@ -1,8 +1,10 @@
 .idea/
 target/
+out/
+
 *.iml
 *.iws
-out/
+
 misc.xml
 modules.xml
 vcs.xml
