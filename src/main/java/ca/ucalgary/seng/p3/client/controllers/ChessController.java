@@ -1,19 +1,15 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
-import java.util.Objects;
 import javafx.scene.Node;
+
+import java.util.Timer;
 
 public class ChessController {
 
@@ -78,16 +74,18 @@ public class ChessController {
     private Label timer;
 
     @FXML
-    private Label turnLabel1;
+    private Label mPointAdv;
+
+    @FXML
+    private Label turnLabel;
 
     boolean turnIndicator = true;
 
     // field to store the currently selected tile
     private Button selectedTile = null;
 
-    String[] player1 = {"pawn", "castle", "bishop","knight","queen","king"};
-    String[] player2 = {"pawn2", "castle2", "bishop2","knight2","queen2","king2"};
-
+    // Create a timer for the game
+    private Timer time = new Timer();
 
     @FXML
     public void initialize() {
@@ -97,18 +95,19 @@ public class ChessController {
             chat_Area.setEditable(false);
         }
 
-//        player2Name.setText("PLAYER 2");
+//        opponent_Name.setText("PLAYER 2");
         timer.setText("10:00");
     }
 
-    //*
+    // Tracks who turn it is
     private void updateTurnIndicator() {
         if (!turnIndicator) {
             turnIndicator = true;
-            turnLabel1.setText("YOUR TURN");
+            // Change this to the usernames
+            turnLabel.setText("PLAYER 1 TURN");
         } else {
             turnIndicator = false;
-            turnLabel1.setText("THEIR TURN");
+            turnLabel.setText("PLAYER 2 TURN");
         }
     }
 
@@ -121,10 +120,11 @@ public class ChessController {
 
                 // Set all buttons with the same functions and put the starting pieces in their place
                 Button tile = new Button();
-                tile.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
+                tile.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+                tile.setId("Button_" + row + "_" + col);
 
                 // Flip the colour of the background to make a chess pattern
-                if(row % 2 == 0) {
+                if (row % 2 == 0) {
                     if (colourFlipper.equals(false)) {
                         tile.setBackground(Background.fill(Color.BLACK));
                         colourFlipper = true;
@@ -163,17 +163,17 @@ public class ChessController {
                 }
                 // player 1's board (bottom)
                 else if (row == 7 && (col == 0 || col == 7)) {
-                    tile.setUserData("castle");
+                    tile.setUserData("castle1");
                 } else if (row == 7 && (col == 1 || col == 6)) {
-                    tile.setUserData("bishop");
+                    tile.setUserData("bishop1");
                 } else if (row == 7 && (col == 2 || col == 5)) {
-                    tile.setUserData("knight");
+                    tile.setUserData("knight1");
                 } else if (row == 7 && col == 3) {
-                    tile.setUserData("queen");
+                    tile.setUserData("queen1");
                 } else if (row == 7 && col == 4) {
-                    tile.setUserData("king");
+                    tile.setUserData("king1");
                 } else if (row == 6) {
-                    tile.setUserData("pawn");
+                    tile.setUserData("pawn1");
                 } else {
                     // all other tiles are empty
                     tile.setUserData("clear");
@@ -184,7 +184,7 @@ public class ChessController {
                 final int row1 = row;
                 tile.setOnAction(e -> handleTileSelection(column, row1));
 
-                board.add(tile,col,row);
+                board.add(tile, col, row);
 
             }
         }
@@ -196,42 +196,42 @@ public class ChessController {
         ImageView chessPiece = new ImageView("Game Assets/Clear tile.png");
 
         //player 2's board
-        if(row == 0 && (col == 0 || col == 7)){
+        if (row == 0 && (col == 0 || col == 7)) {
             chessPiece = new ImageView("Game Assets/Chess Castle 2.png");
         }
-        if(row == 0 && (col == 1 || col == 6)){
-            chessPiece = new ImageView("Game Assets/Chess Bishop 2.png");
-        }
-        if(row == 0 && (col == 2 || col == 5)){
+        if (row == 0 && (col == 1 || col == 6)) {
             chessPiece = new ImageView("Game Assets/Chess Horse 2.png");
         }
-        if(row == 0 && col == 3){
+        if (row == 0 && (col == 2 || col == 5)) {
+            chessPiece = new ImageView("Game Assets/Chess Bishop 2.png");
+        }
+        if (row == 0 && col == 3) {
             chessPiece = new ImageView("Game Assets/Chess Queen 2.png");
         }
-        if(row == 0 && col == 4){
+        if (row == 0 && col == 4) {
             chessPiece = new ImageView("Game Assets/Chess king 2.png");
         }
-        if(row == 1){
+        if (row == 1) {
             chessPiece = new ImageView("Game Assets/Chess Pawn 2.png");
         }
 
         //player 1's board
-        if(row == 7 && (col == 0 || col == 7)){
+        if (row == 7 && (col == 0 || col == 7)) {
             chessPiece = new ImageView("Game Assets/Chess Castle.png");
         }
-        if(row == 7 && (col == 1 || col == 6)){
-            chessPiece = new ImageView("Game Assets/Chess Bishop.png");
-        }
-        if(row == 7 && (col == 2 || col == 5)){
+        if (row == 7 && (col == 1 || col == 6)) {
             chessPiece = new ImageView("Game Assets/Chess Horse.png");
         }
-        if(row == 7 && col == 3){
+        if (row == 7 && (col == 2 || col == 5)) {
+            chessPiece = new ImageView("Game Assets/Chess Bishop.png");
+        }
+        if (row == 7 && col == 3) {
             chessPiece = new ImageView("Game Assets/Chess Queen.png");
         }
-        if(row == 7 && col == 4){
+        if (row == 7 && col == 4) {
             chessPiece = new ImageView("Game Assets/Chess king.png");
         }
-        if(row == 6){
+        if (row == 6) {
             chessPiece = new ImageView("Game Assets/Chess Pawn.png");
         }
         return chessPiece;
@@ -259,14 +259,13 @@ public class ChessController {
         // if (!turnIndicator) return;
 
         Button clickedTile = (Button)getTile(board, col, row);
-        Object userName = clickedTile.getUserData();
-
 
         // case 1: no piece is selected yet
         if (selectedTile == null) {
             // only allow selection if this tile isn't an empty tile
             if (!isClearTile(clickedTile)) {
                 selectedTile = clickedTile;
+                System.out.println(selectedTile.getId());
                 // optionally (can remove) a visual indicator to show selection
                 selectedTile.setStyle("-fx-border-color: red; -fx-border-width: 2;");
             }
@@ -280,9 +279,15 @@ public class ChessController {
                 return;
             }
 
-            // prevent moves onto a tile that already contains a piece
-            if (!isClearTile(clickedTile)) {
-                System.out.println("Cannot move onto a tile that already contains a piece.");
+            String selectedPieceData = selectedTile.getUserData().toString();
+            String clickPieceData = clickedTile.getUserData().toString();
+            // prevent moves onto a tile that already contains a piece from your side
+            if ((selectedPieceData.contains("1") && clickPieceData.contains("1")) && vaildMove(clickedTile) ||
+                    (selectedPieceData.contains("2") && clickPieceData.contains("2") && vaildMove(clickedTile))) {
+                Alert invalidMove = new Alert(Alert.AlertType.WARNING);
+                invalidMove.setHeaderText("Invalid Move");
+                invalidMove.setContentText("Your piece cannot move to the selected tile");
+                invalidMove.show();
                 selectedTile.setStyle(null);
                 selectedTile = null;
                 return;
@@ -294,6 +299,8 @@ public class ChessController {
             clickedTile.setGraphic(newImageView);
             clickedTile.setUserData(selectedTile.getUserData());
 
+            checkMate(clickPieceData);
+            setmPointAdv();
             // replace original tile's graphic with a clear tile
             selectedTile.setGraphic(new ImageView("Game Assets/Clear tile.png"));
             selectedTile.setUserData("clear");
@@ -319,9 +326,40 @@ public class ChessController {
         return null;
     }
 
-    private void updateBoard() {
-        System.out.println("hi");
-        updateTurnIndicator();
+    private Boolean vaildMove(Button tile) {
+        // Take the selected tile and calculate it proper movement
+        // Implement it here
+        if (!tile.getId().equals("A button with a valid move except without the not at the front")){
+            return true;
+        }
+        return false;
+    }
+
+    private Boolean checkMate(String tile){
+        if(tile.equals("king1")) {
+            Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
+            gameEnd.setHeaderText("PLAYER 2 WON");
+            gameEnd.setContentText("Player 1 lost, Challenge them and try again");
+            gameEnd.show();
+            return true;
+        }
+        if(tile.equals("king2")) {
+            Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
+            gameEnd.setHeaderText("PLAYER 1 WON");
+            gameEnd.setContentText("Player 2 lost, Challenge them and try again");
+            gameEnd.show();
+            return true;
+        }
+
+        return false;
+    }
+
+    // Based on How many pieces are captured will calculate the material point advantage
+    private void setmPointAdv() {
+        // Calculate the material point Advantage is and update the label after
+        Integer player1Mpoint = 0;
+        Integer player2Mpoint = 1;
+        mPointAdv.setText(player1Mpoint.toString() + "/" + player2Mpoint.toString());
     }
 
     @FXML
