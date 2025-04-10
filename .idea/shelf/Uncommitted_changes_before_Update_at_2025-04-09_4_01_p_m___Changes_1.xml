@@ -1,9 +1,0 @@
-<changelist name="Uncommitted_changes_before_Update_at_2025-04-09_4_01_p_m__[Changes]1" date="1744236142310" recycled="true" deleted="true">
-  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2025-04-09_4_01_p_m__[Changes]1/shelved.patch" />
-  <option name="DESCRIPTION" value="Uncommitted changes before Update at 2025-04-09 4:01 p.m. [Changes]" />
-  <binary>
-    <option name="BEFORE_PATH" value="target/classes/ca/ucalgary/seng/p3/client/GameApplication.class" />
-    <option name="AFTER_PATH" value="target/classes/ca/ucalgary/seng/p3/client/GameApplication.class" />
-    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2025-04-09_4_01_p_m__[Changes]1/GameApplication.class" />
-  </binary>
-</changelist>
