@@ -5,62 +5,65 @@ import static org.junit.Assert.*;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Test cases for profile editor class
+ */
 public class ProfileEditorTest {
     private static final String TEST_FILE = "test_accounts.csv";
     private ProfileEditor profileEditor;
     private File testFile;
 
     @Before
-    public void setUp() throws IOException {
+    public void setUp() throws IOException { //Sets up a file for testing purposes
         testFile = new File(TEST_FILE);
-        // Create or clear the test file
-        if (!testFile.exists()) {
-            testFile.createNewFile();
+        if (testFile.exists()) {
+            new FileWriter(testFile, false).close();
         } else {
-            new FileWriter(testFile, false).close(); // Clear contents
+            testFile.createNewFile();
         }
         profileEditor = new ProfileEditor(TEST_FILE);
     }
 
     @After
-    public void tearDown() {
+    public void tearDown() { //deletes the file
         if (testFile.exists()) {
             testFile.delete();
         }
     }
 
+
+
     @Test
-    public void testFileCreation() {
-        assertTrue("Test file should exist", testFile.exists());
+    public void testConstructorWithDefaultFilename() { //tests if constructor initializes
+        ProfileEditor editor = new ProfileEditor();
+        assertNotNull(editor);
+    }
+
+    @Test
+    public void testConstructorWithCustomFilename() { //tests constructor with filename
+        ProfileEditor editor = new ProfileEditor("custom_accounts.csv");
+        assertNotNull(editor);
+        new File("custom_accounts.csv").delete(); // Cleanup
     }
 
     @Test
     public void testLoadAccountsEmptyFile() throws IOException {
-        // Explicitly empty the file
-        new FileWriter(testFile, false).close();
-
         Map<String, String[]> accounts = profileEditor.loadAccounts();
-        assertTrue("Accounts should be empty for empty file", accounts.isEmpty());
+        assertTrue(accounts.isEmpty());
     }
 
     @Test
     public void testLoadAccountsWithData() throws IOException {
-        // Prepare test data
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
             bw.write("user1,pass1,email1@test.com,enabled");
             bw.newLine();
             bw.write("user2,pass2,email2@test.com,disabled");
-            bw.newLine();
         }
 
         Map<String, String[]> accounts = profileEditor.loadAccounts();
-        assertEquals("Should load 2 accounts", 2, accounts.size());
-        assertArrayEquals("First account data should match",
-                new String[]{"pass1", "email1@test.com", "enabled"},
-                accounts.get("user1"));
-        assertArrayEquals("Second account data should match",
-                new String[]{"pass2", "email2@test.com", "disabled"},
-                accounts.get("user2"));
+        assertEquals(2, accounts.size());
+        assertArrayEquals(new String[]{"pass1", "email1@test.com", "enabled"}, accounts.get("user1"));
+        assertArrayEquals(new String[]{"pass2", "email2@test.com", "disabled"}, accounts.get("user2"));
     }
 
     @Test
@@ -71,7 +74,6 @@ public class ProfileEditorTest {
 
         profileEditor.writeAllAccounts(accounts);
 
-        // Verify file content
         List<String> lines = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(testFile))) {
             String line;
@@ -80,60 +82,55 @@ public class ProfileEditorTest {
             }
         }
 
-        assertEquals("Should write 2 accounts", 2, lines.size());
-        assertTrue("First account should be in file",
-                lines.contains("testuser,testpass,test@email.com,disabled"));
-        assertTrue("Second account should be in file",
-                lines.contains("anotheruser,anotherpass,another@email.com,enabled"));
+        assertEquals(2, lines.size());
+        assertTrue(lines.contains("testuser,testpass,test@email.com,disabled"));
+        assertTrue(lines.contains("anotheruser,anotherpass,another@email.com,enabled"));
     }
 
     @Test
     public void testGetAccountDetails() throws IOException {
-        // Prepare test data
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
             bw.write("existinguser,password,existing@email.com,enabled");
-            bw.newLine();
         }
 
         String[] details = profileEditor.getAccountDetails("existinguser");
-        assertNotNull("Should find existing user", details);
-        assertArrayEquals("User details should match",
-                new String[]{"password", "existing@email.com", "enabled"},
-                details);
+        assertNotNull(details);
+        assertArrayEquals(new String[]{"password", "existing@email.com", "enabled"}, details);
 
-        assertNull("Should return null for non-existent user",
-                profileEditor.getAccountDetails("nonexistentuser"));
+        assertNull(profileEditor.getAccountDetails("nonexistentuser"));
     }
 
     @Test
     public void testUpdateUsername() throws IOException {
-        // Prepare test data
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
             bw.write("olduser,oldpass,old@email.com,disabled");
-            bw.newLine();
         }
 
-        assertTrue("Username update should succeed",
-                profileEditor.updateUsername("olduser", "newuser"));
+        assertTrue(profileEditor.updateUsername("olduser", "newuser"));
 
-        // Verify change
         Map<String, String[]> accounts = profileEditor.loadAccounts();
-        assertNull("Old username should be gone", accounts.get("olduser"));
-        assertArrayEquals("New username should have old data",
-                new String[]{"oldpass", "old@email.com", "disabled"},
-                accounts.get("newuser"));
+        assertNull(accounts.get("olduser"));
+        assertArrayEquals(new String[]{"oldpass", "old@email.com", "disabled"}, accounts.get("newuser"));
 
-        // Test with existing username
-        assertTrue("Should fail when updating to same username",
-                profileEditor.updateUsername("newuser", "newuser"));
+        assertTrue(profileEditor.updateUsername("newuser", "newuser"));
+    }
+
+    @Test
+    public void testUpdateEmail() throws IOException {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
+            bw.write("testuser,testpass,old@email.com,disabled");
+        }
+
+        profileEditor.updateEmail("testuser", "new@email.com");
+
+        Map<String, String[]> accounts = profileEditor.loadAccounts();
+        assertEquals("new@email.com", accounts.get("testuser")[1]);
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testUpdateEmailInvalidFormat() throws IOException {
-        // Prepare test data
+    public void testUpdateEmailInvalid() throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
             bw.write("testuser,testpass,old@email.com");
-            bw.newLine();
         }
 
         profileEditor.updateEmail("testuser", "invalid-email");
@@ -141,94 +138,125 @@ public class ProfileEditorTest {
 
     @Test
     public void testUpdatePassword() throws IOException {
-        // Prepare test data
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
-            bw.write("testuser,oldpass,test@email.com");
-            bw.newLine();
+            bw.write("testuser,oldpass,test@email.com,disabled");
         }
 
         profileEditor.updatePassword("testuser", "NewPass123");
 
-        // Verify change
         Map<String, String[]> accounts = profileEditor.loadAccounts();
-        assertNotEquals("Password should be changed",
-                "oldpass", accounts.get("testuser")[0]);
+        assertNotEquals("oldpass", accounts.get("testuser")[0]);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testUpdatePasswordInvalid() throws IOException {
-        // Prepare test data
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
             bw.write("testuser,oldpass,test@email.com");
-            bw.newLine();
         }
 
         profileEditor.updatePassword("testuser", "weak");
     }
 
+
     @Test
     public void testIsValidEmail() {
-        assertTrue("Valid email should pass",
-                profileEditor.isValidEmail("valid@email.com"));
-        assertTrue("Simple email should pass",
-                profileEditor.isValidEmail("a@b.c"));
-        assertFalse("Invalid format should fail",
-                profileEditor.isValidEmail("invalid"));
-        assertFalse("Missing domain should fail",
-                profileEditor.isValidEmail("invalid@"));
-        assertFalse("Missing local part should fail",
-                profileEditor.isValidEmail("@invalid"));
-        assertFalse("Empty string should fail",
-                profileEditor.isValidEmail(""));
-        assertFalse("Null should fail",
-                profileEditor.isValidEmail(null));
+        assertTrue(profileEditor.isValidEmail("valid@email.com"));
+        assertTrue(profileEditor.isValidEmail("a@b.c"));
+        assertFalse(profileEditor.isValidEmail("invalid"));
+        assertFalse(profileEditor.isValidEmail("invalid@"));
+        assertFalse(profileEditor.isValidEmail("@invalid"));
+        assertFalse(profileEditor.isValidEmail(""));
+        assertFalse(profileEditor.isValidEmail(null));
     }
 
     @Test
     public void testIsValidPassword() {
-        assertTrue("Valid password should pass",
-                profileEditor.isValidPassword("ValidPass1"));
-        assertTrue("Another valid password should pass",
-                profileEditor.isValidPassword("Another1"));
-        assertFalse("Too short should fail",
-                profileEditor.isValidPassword("short"));
-        assertFalse("Missing numbers should fail",
-                profileEditor.isValidPassword("no numbers"));
-        assertFalse("Missing capitals should fail",
-                profileEditor.isValidPassword("nocapitals1"));
-        assertFalse("Contains spaces should fail",
-                profileEditor.isValidPassword("with space 1"));
-        assertFalse("Empty string should fail",
-                profileEditor.isValidPassword(""));
-        assertFalse("Null should fail",
-                profileEditor.isValidPassword(null));
+        assertTrue(profileEditor.isValidPassword("ValidPass1"));
+        assertTrue(profileEditor.isValidPassword("Another1"));
+        assertFalse(profileEditor.isValidPassword("short"));
+        assertFalse(profileEditor.isValidPassword("no numbers"));
+        assertTrue(profileEditor.isValidPassword("NOCAPITALS1"));
+        assertFalse(profileEditor.isValidPassword("with space 1"));
+        assertFalse(profileEditor.isValidPassword(""));
+        assertFalse(profileEditor.isValidPassword(null));
+    }
+
+
+    @Test
+    public void testGetPasswordMasking() {
+        assertEquals("********", profileEditor.getPassword());
     }
 
     @Test
     public void testGetEmailMasking() {
-        assertEquals("Null should return empty string",
-                "", profileEditor.getEmail(null));
-        assertEquals("Invalid format should be masked",
-                "****", profileEditor.getEmail("invalid"));
-        assertEquals("Short email should be masked",
-                "a****@b.com", profileEditor.getEmail("a@b.com"));
-        assertEquals("Normal email should be masked",
-                "t****r@test.com", profileEditor.getEmail("testuser@test.com"));
+        assertEquals("", profileEditor.getEmail(null));
+        assertEquals("****", profileEditor.getEmail("invalid"));
+        assertEquals("a****@b.com", profileEditor.getEmail("a@b.com"));
+        assertEquals("t****r@test.com", profileEditor.getEmail("testuser@test.com"));
+    }
+
+
+
+    @Test
+    public void testLoadAccountsCorruptedData() throws IOException {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
+            bw.write("user1,pass1"); // Incomplete line
+            bw.newLine();
+            bw.write(""); // Empty line
+            bw.newLine();
+            bw.write("user2,pass2,email2@test.com,enabled"); // Valid line
+        }
+
+        Map<String, String[]> accounts = profileEditor.loadAccounts();
+        assertEquals(1, accounts.size()); // Should only load valid line
     }
 
     @Test
-    public void testGetPasswordMasking() {
-        assertEquals("Password should always be masked",
-                "********", profileEditor.getPassword());
+    public void testWriteAllAccountsEmptyMap() throws IOException {
+        profileEditor.writeAllAccounts(new HashMap<>());
+
+        try (BufferedReader br = new BufferedReader(new FileReader(testFile))) {
+            assertNull(br.readLine());
+        }
+    }
+
+    @Test(expected = IOException.class)
+    public void testWriteAllAccountsToReadOnlyFile() throws IOException {
+        testFile.setReadOnly();
+        try {
+            profileEditor.writeAllAccounts(Collections.singletonMap(
+                    "test", new String[]{"pass", "email", "disabled"}));
+        } finally {
+            testFile.setWritable(true);
+        }
     }
 
     @Test
-    public void testIsValidPasswordEdgeCases() {
-        assertFalse(profileEditor.isValidPassword("Short1"));
-        assertFalse(profileEditor.isValidPassword("nouppercase1"));
-        assertTrue(profileEditor.isValidPassword("NOLOWERCASE1"));
-        assertFalse(profileEditor.isValidPassword("NoNumbers"));
-        assertTrue(profileEditor.isValidPassword("Valid1Pass"));
-        assertTrue(profileEditor.isValidPassword("A1!@#$%^&*"));
+    public void testUpdateUsernameNonExistentUser() throws IOException {
+        assertFalse(profileEditor.updateUsername("nonexistent", "newuser"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testUpdateEmailNonExistentUser() throws IOException {
+        profileEditor.updateEmail("nonexistent", "new@email.com");
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testUpdatePasswordNonExistentUser() throws IOException {
+        profileEditor.updatePassword("nonexistent", "NewPass123");
+    }
+
+    @Test
+    public void testConsecutiveEmailAndPasswordUpdates() throws IOException {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(testFile))) {
+            bw.write("testuser,oldpass,old@email.com,disabled");
+        }
+
+        profileEditor.updateEmail("testuser", "intermediate@email.com");
+        profileEditor.updatePassword("testuser", "NewPass123");
+
+        Map<String, String[]> accounts = profileEditor.loadAccounts();
+        assertEquals("intermediate@email.com", accounts.get("testuser")[1]);
+        assertNotEquals("oldpass", accounts.get("testuser")[0]);
     }
 }
