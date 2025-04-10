@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="seng300-w25-project">
+    <CLASSES>
+      <root url="file://$PROJECT_DIR$" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/p1/Game Logic Team Files/GoGameBasicClass" />
+      <root url="file://$PROJECT_DIR$/src/main/java" />
+    </SOURCES>
+  </library>
+</component>
