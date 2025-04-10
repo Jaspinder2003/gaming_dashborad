@@ -38,11 +38,6 @@ public class TicTacToeGame implements GameInterface {
     }
 
     @Override
-    public JSONObject getGameState() {
-        return gameState;
-    }
-
-    @Override
     public String getWinner() {
         // Dummy logic. Replace with actual win-checking logic.
         return playerOneTurns > playerTwoTurns ? "X" : "O";
@@ -56,34 +51,5 @@ public class TicTacToeGame implements GameInterface {
     @Override
     public int getPlayerTwoTurns() {
         return playerTwoTurns;
-    }
-
-    /**
-     * Parses input into a move JSONObject.
-     * Expected format: "row col player [final]"
-     * E.g., "1 1 X final"
-     */
-    @Override
-    public JSONObject parseMove(String input) throws Exception {
-        String[] tokens = input.trim().split("\\s+");
-        if (tokens.length < 3) {
-            throw new Exception("Expected format: <row> <col> <player> [final]");
-        }
-        int row, col;
-        try {
-            row = Integer.parseInt(tokens[0]);
-            col = Integer.parseInt(tokens[1]);
-        } catch (NumberFormatException e) {
-            throw new Exception("Row and column must be integers");
-        }
-        String player = tokens[2];
-        JSONObject move = new JSONObject();
-        move.put("row", row);
-        move.put("col", col);
-        move.put("player", player);
-        if (tokens.length >= 4 && tokens[3].equalsIgnoreCase("final")) {
-            move.put("final", true);
-        }
-        return move;
     }
 }

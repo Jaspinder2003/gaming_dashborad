@@ -37,10 +37,7 @@ public class GoGame implements GameInterface {
         return move.optBoolean("final", false);
     }
 
-    @Override
-    public JSONObject getGameState() {
-        return gameState;
-    }
+    
 
     @Override
     public String getWinner() {
@@ -56,34 +53,5 @@ public class GoGame implements GameInterface {
     @Override
     public int getPlayerTwoTurns() {
         return playerTwoTurns;
-    }
-
-    /**
-     * Parses input into a move JSONObject.
-     * Expected format: "x y player [final]"
-     * E.g., "3 3 Black final"
-     */
-    @Override
-    public JSONObject parseMove(String input) throws Exception {
-        String[] tokens = input.trim().split("\\s+");
-        if (tokens.length < 3) {
-            throw new Exception("Expected format: <x> <y> <player> [final]");
-        }
-        int x, y;
-        try {
-            x = Integer.parseInt(tokens[0]);
-            y = Integer.parseInt(tokens[1]);
-        } catch (NumberFormatException e) {
-            throw new Exception("x and y must be integers");
-        }
-        String player = tokens[2];
-        JSONObject move = new JSONObject();
-        move.put("x", x);
-        move.put("y", y);
-        move.put("player", player);
-        if (tokens.length >= 4 && tokens[3].equalsIgnoreCase("final")) {
-            move.put("final", true);
-        }
-        return move;
     }
 }

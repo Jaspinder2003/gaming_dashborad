@@ -10,11 +10,6 @@ public interface GameInterface {
     boolean updateGame(JSONObject move);
 
     /**
-     * Returns the current game state as a JSONObject.
-     */
-    JSONObject getGameState();
-
-    /**
      * Returns the final winner's name.
      */
     String getWinner();
@@ -28,11 +23,6 @@ public interface GameInterface {
      * Returns the number of turns played by Player Two.
      */
     int getPlayerTwoTurns();
-
-    /**
-     * Parses user input into a move JSONObject.
-     */
-    JSONObject parseMove(String input) throws Exception;
 
     GeneralPlayer getPlayerOne();
 

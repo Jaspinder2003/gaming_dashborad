@@ -41,11 +41,6 @@ public class ChessGame implements GameInterface {
     }
 
     @Override
-    public JSONObject getGameState() {
-        return gameState;
-    }
-
-    @Override
     public String getWinner() {
         // Dummy logic: for demonstration, return the player with more turns.
         // Replace with your actual game-winning logic.
@@ -60,31 +55,5 @@ public class ChessGame implements GameInterface {
     @Override
     public int getPlayerTwoTurns() {
         return playerTwoTurns;
-    }
-
-    /**
-     * Parses input into a move JSONObject.
-     * Expected format: "piece from to player [final]"
-     * E.g., "Pawn e2 e4 White final"
-     */
-    @Override
-    public JSONObject parseMove(String input) throws Exception {
-        String[] tokens = input.trim().split("\\s+");
-        if (tokens.length < 4) {
-            throw new Exception("Expected format: <piece> <from> <to> <player> [final]");
-        }
-        String piece = tokens[0];
-        String from = tokens[1];
-        String to = tokens[2];
-        String player = tokens[3];
-        JSONObject move = new JSONObject();
-        move.put("piece", piece);
-        move.put("from", from);
-        move.put("to", to);
-        move.put("player", player);
-        if (tokens.length >= 5 && tokens[4].equalsIgnoreCase("final")) {
-            move.put("final", true);
-        }
-        return move;
     }
 }

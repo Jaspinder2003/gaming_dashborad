@@ -39,11 +39,6 @@ public class Connect4Game implements GameInterface {
     }
 
     @Override
-    public JSONObject getGameState() {
-        return gameState;
-    }
-
-    @Override
     public String getWinner() {
         // Dummy logic. Replace with real win-checking.
         return playerOneTurns > playerTwoTurns ? "Red" : "Yellow";
@@ -57,32 +52,5 @@ public class Connect4Game implements GameInterface {
     @Override
     public int getPlayerTwoTurns() {
         return playerTwoTurns;
-    }
-
-    /**
-     * Parses input into a move JSONObject.
-     * Expected format: "column player [final]"
-     * E.g., "3 Red final"
-     */
-    @Override
-    public JSONObject parseMove(String input) throws Exception {
-        String[] tokens = input.trim().split("\\s+");
-        if (tokens.length < 2) {
-            throw new Exception("Expected format: <column> <player> [final]");
-        }
-        int column;
-        try {
-            column = Integer.parseInt(tokens[0]);
-        } catch (NumberFormatException e) {
-            throw new Exception("Column must be an integer");
-        }
-        String player = tokens[1];
-        JSONObject move = new JSONObject();
-        move.put("column", column);
-        move.put("player", player);
-        if (tokens.length >= 3 && tokens[2].equalsIgnoreCase("final")) {
-            move.put("final", true);
-        }
-        return move;
     }
 }
