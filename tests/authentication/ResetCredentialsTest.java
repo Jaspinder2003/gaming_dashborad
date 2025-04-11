@@ -7,6 +7,7 @@ import java.util.*;
 import static authentication.ResetCredentials.generateOneTimeCode;
 import static org.junit.Assert.*;
 
+// Tests for ResetCredentials
 public class ResetCredentialsTest {
     private static final String TEST_FILE = "test_accounts.csv";
     private static final String EMPTY_FILE = "empty_accounts.csv";
@@ -19,7 +20,7 @@ public class ResetCredentialsTest {
             writer.write("testuser,OldPassword123,test@example.com\n");
             writer.write("user2,Password456,user2@example.com\n");
         }
-        new File(EMPTY_FILE).createNewFile();
+        new File(EMPTY_FILE).createNewFile(); // Create an empty file for other tests
     }
 
     @After
@@ -30,7 +31,7 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testIsValidPassword() {
+    public void testIsValidPassword() { // Test password strength rules
         assertTrue(authentication.ResetCredentials.isValidPassword("Strong1Password"));
         assertFalse(authentication.ResetCredentials.isValidPassword("weak"));
         assertFalse(authentication.ResetCredentials.isValidPassword("NoNumberHere"));
@@ -39,7 +40,7 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testIsUsernameTaken() {
+    public void testIsUsernameTaken() { // Test checking if a username already exists
         List<String[]> accounts = Arrays.asList(
                 new String[]{"testuser", "password", "test@example.com"},
                 new String[]{"user2", "password", "user2@example.com"}
@@ -49,7 +50,7 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testLoadAccounts() {
+    public void testLoadAccounts() { // Test loading accounts from file
         List<String[]> accounts = authentication.ResetCredentials.loadAccounts();
         assertNotNull(accounts);
         assertFalse(accounts.isEmpty());
@@ -57,7 +58,7 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testSaveAccounts() {
+    public void testSaveAccounts() { // Test saving new accounts to file
         List<String[]> accounts = new ArrayList<>();
         accounts.add(new String[]{"newuser", "NewPass123", "new@example.com"});
         authentication.ResetCredentials.saveAccounts(accounts);
@@ -68,31 +69,31 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testFindAccountByEmail() {
+    public void testFindAccountByEmail() { // Test finding an account by email
         List<String[]> accounts = authentication.ResetCredentials.loadAccounts();
         String[] account = authentication.ResetCredentials.findAccountByEmail(accounts, "test@example.com");
         assertNotNull(account);
         assertEquals("testuser", account[0]);
         assertEquals("OldPassword123", account[1]);
-        assertNull(authentication.ResetCredentials.findAccountByEmail(accounts, "nonexistent@example.com"));
+        assertNull(authentication.ResetCredentials.findAccountByEmail(accounts, "nonexistent@example.com")); // Ensure nonexistent emails return null
     }
 
-    @Test
+    @Test // Test generating a one-time code of given length
     public void testGenerateOneTimeCode() {
         String code = generateOneTimeCode(6);
         assertEquals(6, code.length());
         assertTrue(code.matches("\\d{6}"));
     }
 
-
-    @Test
+ 
+    @Test // Test resetPassword behavior for non-existent emails.
     public void testResetPasswordInvalidEmail() {
         Scanner scanner = new Scanner(new ByteArrayInputStream("invalid@example.com\n".getBytes()));
         authentication.ResetCredentials.resetPassword(scanner);
     }
 
     @Test
-    public void testVerifyEmailWithCode() {
+    public void testVerifyEmailWithCode() { // Simulate user failing MFA code 3 times
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outputStream));
@@ -105,7 +106,7 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testGenerateOneTimeCodeLengthVariations() {
+    public void testGenerateOneTimeCodeLengthVariations() { // Ensure code generation works across different lengths
         for (int length : new int[]{4, 6, 8, 10}) {
             String code = authentication.ResetCredentials.generateOneTimeCode(length);
             assertEquals(length, code.length());
@@ -114,7 +115,7 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testResetUsernameTaken() {
+    public void testResetUsernameTaken() { // Simulate username reset with initial taken name, then unique one
         String input = String.join("\n",
                 "test@example.com",  // existing email
                 "000000",            // correct code (assume it's the code)
@@ -123,7 +124,7 @@ public class ResetCredentialsTest {
         ) + "\n";
         Scanner scanner = new Scanner(new ByteArrayInputStream(input.getBytes()));
 
-        // Override verification method for testing (mock)
+        // Override verification method for testing
         new PrintStream(new OutputStream() {
             public void write(int b) {
             }
@@ -138,22 +139,22 @@ public class ResetCredentialsTest {
     }
 
     @Test
-    public void testFindAccountByEmailCaseInsensitive() {
+    public void testFindAccountByEmailCaseInsensitive() { // Test that email matching is case insensitive
         List<String[]> accounts = authentication.ResetCredentials.loadAccounts();
         String[] account = authentication.ResetCredentials.findAccountByEmail(accounts, "TEST@EXAMPLE.COM");
         assertNotNull(account);
         assertEquals("testuser", account[0]);
     }
     @Test
-    public void testIsValidPasswordWithSpecialChars() {
+    public void testIsValidPasswordWithSpecialChars() { // Test password validation with special characters
         assertTrue(authentication.ResetCredentials.isValidPassword("P@ssw0rd123"));
         assertTrue(authentication.ResetCredentials.isValidPassword("A1!@#$%^&*()"));
     }
     @Test
-    public void testResetUsernameWithMultipleTakenAttempts() {
+    public void testResetUsernameWithMultipleTakenAttempts() { // Simulate multiple failed attempts at choosing a username
         String input = String.join("\n",
                 "test@example.com",    // Email
-                "000000",              // Fake code (simulate correct input)
+                "000000",              // Fake code 
                 "user2",               // Taken username
                 "testuser",            // Also taken
                 "uniqueUsername123"    // Finally unique
@@ -164,20 +165,20 @@ public class ResetCredentialsTest {
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(new ByteArrayOutputStream()));
 
-        // Replace the verification step to always succeed (mock manually if needed)
+        // Replace the verification step to always succeed
         authentication.ResetCredentials.resetUsername(scanner);
 
         System.setOut(originalOut);
     }
     @Test
-    public void testLoadAccountsWithIncompleteData() throws IOException {
+    public void testLoadAccountsWithIncompleteData() throws IOException { // Ensure improperly formatted lines are skipped
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("accounts.csv"))) {
             writer.write("incomplete_line\n");
             writer.write("user2,Password123,user2@example.com\n");
         }
 
         List<String[]> accounts = authentication.ResetCredentials.loadAccounts();
-        assertEquals(1, accounts.size()); // Should skip malformed entry
+        assertEquals(1, accounts.size()); // Should skip incomplete entry
         assertEquals("user2", accounts.get(0)[0]);
     }
     @Test
@@ -210,7 +211,7 @@ public class ResetCredentialsTest {
         System.setOut(originalOut);
     }
     @Test
-    public void testGenerateMultipleCodesAreDifferent() {
+    public void testGenerateMultipleCodesAreDifferent() { // Check that generated codes are reasonably unique
         Set<String> codes = new HashSet<>();
         for (int i = 0; i < 100; i++) {
             codes.add(authentication.ResetCredentials.generateOneTimeCode(6));
@@ -223,6 +224,6 @@ public class ResetCredentialsTest {
         if (file.exists()) file.delete(); // Ensure it doesn't exist
 
         Scanner scanner = new Scanner(new ByteArrayInputStream("test@example.com\n".getBytes()));
-        authentication.ResetCredentials.resetPassword(scanner); // Should handle gracefully
+        authentication.ResetCredentials.resetPassword(scanner); // Should not crash
     }
 }
