@@ -97,12 +97,17 @@ public class GameClient {
      */
     private void handleServerMessage(JSONObject message) {
         String type = message.optString("type", "");
-        if (type.equals("MATCH_FOUND")) {
-            // Retrieve opponent info and alert the user.
+        if (type.equals("MATCH_FOUND")) {            matchFound = true;
+            matchFound = true;
+            // Trigger callback if set.
+            if (onMatchFoundCallback != null) {
+                onMatchFoundCallback.run();
+            }
+
+            // Retrieve opponent info and alert
+            // the user.
             String opponent = message.optString("opponent", "Unknown");
             System.out.println("Match found! Your opponent is: " + opponent);
-            matchFound = true;
-
             try {
                 playerOneLocal = message.getBoolean("playerOneLocal");
             } catch (JSONException e) {
@@ -122,5 +127,11 @@ public class GameClient {
         } else {
             System.out.println("Received unknown message: " + message.toString());
         }
+    }
+
+    private Runnable onMatchFoundCallback;
+
+    public void setOnMatchFoundCallback(Runnable callback) {
+        this.onMatchFoundCallback = callback;
     }
 }
