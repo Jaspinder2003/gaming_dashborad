@@ -2,8 +2,10 @@ package ca.ucalgary.seng.p3.client.games.tictactoe;
 
 
 
+import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.games.GameInterface;
 import ca.ucalgary.seng.p3.client.games.GeneralPlayer;
+import org.json.JSONObject;
 
 import java.util.List;
 
@@ -28,9 +30,7 @@ public class GameRunnerGui implements GameInterface {
         this.input = new InputGui();
         Board board = new Board(3);
 
-        PlayerVsPlayer assigner = new PlayerVsPlayer();
-        Player[] players = assigner.createPlayers(input, localMarker);
-
+        Player[] players = new PlayerVsPlayer().createPlayers(input, localMarker);
         this.playerOne = new PlayerProxy(players[0], "x", 1);
         this.playerTwo = new PlayerProxy(players[1], "o", 2);
 
