@@ -9,7 +9,7 @@ public interface GameInterface {
     GeneralPlayer getPlayerTwo();
 
     /**
-     * Returns the final winner's number if there is one. Otherwise, returns 0.
+     * If there's a winner, returns winning player's number, otherwise returns 0.
      */
     int getWinner();
 

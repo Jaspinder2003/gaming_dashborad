@@ -9,6 +9,7 @@ public class ShowMove implements GameToGuiCommand {
     public CaptureInfo captureInfo;     // null if no capture
     public CastleInfo castleInfo;       // null if not a castle
     public GameOverInfo gameOverInfo;   // null if game not over
+    public boolean clientDisconnected;
 
     public ShowMove(boolean whiteMoved) {
         this.whiteMoved = whiteMoved;

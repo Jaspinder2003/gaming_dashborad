@@ -1,11 +1,13 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
+import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
 import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import org.json.JSONObject;
 import org.json.JSONException;
 
+import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +15,7 @@ import java.util.List;
 public class Player implements GeneralPlayer {
     ChessGame game;
     ClientNetworkManager network;
+    GameController gui;
     boolean playsForWhite;
     Player opponent;
     King king;
@@ -41,6 +44,9 @@ public class Player implements GeneralPlayer {
     public void setNetwork(ClientNetworkManager network) {
         this.network = network;
     }
+
+    @Override
+    public void setGUI(GameController gui) { this.gui = gui; }
 
     // May be renamed to emulateTurn()
     @Override
@@ -198,7 +204,11 @@ public class Player implements GeneralPlayer {
             game.activePlayer = opponent;
         }
 
-        // game.gui.updateGUI(emulateTurnInfo)
+        try {
+            network.sendMessage(emulateTurnInfo);
+        } catch (IOException e) {
+            guiUpdateInfo.clientDisconnected = true;
+        }
         return guiUpdateInfo;
     }
 
