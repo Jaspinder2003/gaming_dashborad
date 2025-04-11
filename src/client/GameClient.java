@@ -2,6 +2,7 @@ package client;
 
 import client.games.GameFactory;
 import client.games.GameInterface;
+import client.games.GeneralPlayer;
 import org.json.JSONObject;
 import java.io.IOException;
 import java.util.Scanner;
@@ -10,6 +11,7 @@ public class GameClient {
     private final ClientNetworkManager network;
     private final Scanner scanner;
     private GameInterface game;
+    private GeneralPlayer localPlayer;
     private String username;
     private String gameType;
     // Flag to indicate whether a match has been made.
@@ -122,7 +124,7 @@ public class GameClient {
             System.out.println("Match found! Your opponent is: " + opponent);
             matchFound = true;
         } else if (type.equals("GAME_UPDATE")) {
-            boolean gameOver = game.updateGame(message);
+            boolean gameOver = localPlayer.updateGame(message);
             if (gameOver) {
                 sendFinalStats();
             }
