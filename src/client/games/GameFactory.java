@@ -1,5 +1,10 @@
 package client.games;
 
+import client.games.chess.ChessGame;
+import client.games.connect4.Connect4Game;
+import client.games.go.GoGame;
+import client.games.tictactoe.TicTacToeGame;
+
 public class GameFactory {
     public static GameInterface createGame(String gameType) {
         return switch (gameType.toLowerCase()) {

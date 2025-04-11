@@ -131,16 +131,15 @@ public class GameClient {
             matchFound = true;
 
             game = GameFactory.createGame(gameType);
-            if (message.optInt("playerNum") == 1) {
-                localPlayerNum = 1;
-                localPlayer = game.getPlayerOne();
-            }
-            else {
-                localPlayerNum = 2;
-                localPlayer = game.getPlayerTwo();
-            }
+            localPlayerNum = message.optInt("playerNum");
+
+            if (localPlayerNum == 1) localPlayer = game.getPlayerOne();
+            else if (localPlayerNum == 2) localPlayer = game.getPlayerTwo();
+            // else handle invalid playerNum
+
             localPlayer.setNetwork(network);
             localPlayer.setGUI(GuiFactory.createGUI(gameType, localPlayer));
+            System.out.println("Game started");
         } else if (type.equals("GAME_UPDATE")) {
             boolean gameOver = localPlayer.updateGame(message);
             if (gameOver) {

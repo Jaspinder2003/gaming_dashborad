@@ -1,23 +1,27 @@
-package client.games;
+package client.games.connect4;
 
+import client.games.GameInterface;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class GoGame implements GameInterface {
+/** For testing GameClient code.
+ * Not actual implementation
+ */
+public class Connect4Game implements GameInterface {
     private JSONObject gameState;
     private int playerOneTurns = 0;
     private int playerTwoTurns = 0;
 
-    public GoGame() {
+    public Connect4Game() {
         gameState = new JSONObject();
-        gameState.put("gameType", "Go");
+        gameState.put("gameType", "Connect4");
         // Initialize with an empty moves array.
         gameState.put("moves", new JSONArray());
     }
 
     /**
      * Updates the game state with the new move.
-     * Expected move properties: "x", "y", "player", and optional "final"
+     * Expected move properties: "column", "player", and optional "final"
      */
     @Override
     public boolean updateGame(JSONObject move) {
@@ -26,9 +30,9 @@ public class GoGame implements GameInterface {
         gameState.put("moves", moves);
         gameState.put("lastMove", move);
 
-        // Assume Player One is "Black" and Player Two is "White" for demonstration.
+        // For demonstration, assume "Red" is Player One.
         String player = move.optString("player", "");
-        if (player.equalsIgnoreCase("black")) {
+        if (player.equalsIgnoreCase("red")) {
             playerOneTurns++;
         } else {
             playerTwoTurns++;
@@ -37,12 +41,10 @@ public class GoGame implements GameInterface {
         return move.optBoolean("final", false);
     }
 
-    
-
     @Override
     public String getWinner() {
-        // Dummy logic. Replace with actual win-checking logic.
-        return playerOneTurns > playerTwoTurns ? "Black" : "White";
+        // Dummy logic. Replace with real win-checking.
+        return playerOneTurns > playerTwoTurns ? "Red" : "Yellow";
     }
 
     @Override

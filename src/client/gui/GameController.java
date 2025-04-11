@@ -1,4 +1,5 @@
 package client.gui;
 
-public interface GameController {
+public interface GameController<T> {
+    void updateGUI(T guiUpdateInfo);
 }

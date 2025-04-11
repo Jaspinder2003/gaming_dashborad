@@ -8,7 +8,7 @@ public interface GeneralPlayer {
 
     void setNetwork(ClientNetworkManager network);
 
-    void setGUI(GameController gui);
+    void setGUI(GameController<?> gui);
 
     /**
      * Updates the game state with the new move.

@@ -4,7 +4,7 @@ import client.games.GameInterface;
 import client.games.GeneralPlayer;
 
 public class GuiFactory {
-    public static GameController createGUI(String gameType, GeneralPlayer player) {
+    public static GameController<?> createGUI(String gameType, GeneralPlayer player) {
         return switch (gameType.toLowerCase()) {
             case "chess" -> new ChessController(player);
             case "connect4" -> new Connect4Controller(player);

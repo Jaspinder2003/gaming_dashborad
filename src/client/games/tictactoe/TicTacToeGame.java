@@ -1,24 +1,24 @@
-package client.games;
+package client.games.tictactoe;
 
 import client.games.GameInterface;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class Connect4Game implements GameInterface {
+public class TicTacToeGame implements GameInterface {
     private JSONObject gameState;
     private int playerOneTurns = 0;
     private int playerTwoTurns = 0;
 
-    public Connect4Game() {
+    public TicTacToeGame() {
         gameState = new JSONObject();
-        gameState.put("gameType", "Connect4");
+        gameState.put("gameType", "TicTacToe");
         // Initialize with an empty moves array.
         gameState.put("moves", new JSONArray());
     }
 
     /**
      * Updates the game state with the new move.
-     * Expected move properties: "column", "player", and optional "final"
+     * Expected move properties: "row", "col", "player", and optional "final"
      */
     @Override
     public boolean updateGame(JSONObject move) {
@@ -27,9 +27,9 @@ public class Connect4Game implements GameInterface {
         gameState.put("moves", moves);
         gameState.put("lastMove", move);
 
-        // For demonstration, assume "Red" is Player One.
+        // Assume "X" is player one.
         String player = move.optString("player", "");
-        if (player.equalsIgnoreCase("red")) {
+        if (player.equalsIgnoreCase("x")) {
             playerOneTurns++;
         } else {
             playerTwoTurns++;
@@ -40,8 +40,8 @@ public class Connect4Game implements GameInterface {
 
     @Override
     public String getWinner() {
-        // Dummy logic. Replace with real win-checking.
-        return playerOneTurns > playerTwoTurns ? "Red" : "Yellow";
+        // Dummy logic. Replace with actual win-checking logic.
+        return playerOneTurns > playerTwoTurns ? "X" : "O";
     }
 
     @Override
