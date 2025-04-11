@@ -1,6 +1,7 @@
 package ca.ucalgary.seng.p3.client.game_client;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
+import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.gamelogic.*;
 import org.json.JSONObject;
 import java.io.IOException;
@@ -9,9 +10,9 @@ import java.util.Scanner;
 public class GameClient {
     private final ClientNetworkManager network;
     private final Scanner scanner;
-    private GameInterface game;
     private int localPlayerNum;
     private GeneralPlayer localPlayer;
+    private GameInterface game;
     private String username;
     private String gameType;
     // Flag to indicate whether a match has been made.
@@ -22,18 +23,11 @@ public class GameClient {
         this.scanner = new Scanner(System.in);
     }
 
-    public void start() {
+    public void start(String username, String gameType) {
         try {
             // Connect to the server.
             network.connect("localhost", 8080, this::handleServerMessage);
             System.out.println("Connected to server.");
-
-            // Prompt the user for a username and game type.
-            System.out.print("Enter your username: ");
-            username = scanner.nextLine().trim();
-
-            System.out.print("Enter game type (chess, connect4, tictactoe, go): ");
-            gameType = scanner.nextLine().trim();
 
             // Send a MATCH_REQUEST message.
             JSONObject matchRequest = new JSONObject();
@@ -65,23 +59,13 @@ public class GameClient {
 
     private void gameLoop() {
         while (true) {
-            System.out.println("\nCurrent Game State:");
-            System.out.println(game.getGameState().toString(2));
-
-            System.out.print("Enter your move (or 'quit' to exit): ");
-            String input = scanner.nextLine().trim();
-            if ("quit".equalsIgnoreCase(input)) {
-                break;
-            }
-
             try {
-                JSONObject move = game.parseMove(input);
-                boolean gameOver = game.updateGame(move);
+                boolean gameOver = localPlayer.updateGame(null);
 
                 JSONObject request = new JSONObject();
                 request.put("type", "GAME_UPDATE");
                 request.put("username", username);
-                request.put("move", move);
+                //request.put("move", move);
                 network.sendMessage(request);
                 System.out.println("Sent game update: " + request.toString());
 
@@ -109,7 +93,7 @@ public class GameClient {
                 finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
             }
             finalStats.put("gameType", gameType);
-            finalStats.put("moves", game.getGameState().opt("moves"));
+            //finalStats.put("moves", game.getGameState().opt("moves"));
             network.sendMessage(finalStats);
             System.out.println("Game over. Final stats sent: " + finalStats.toString());
         } catch (IOException ex) {
@@ -136,7 +120,7 @@ public class GameClient {
             // else handle invalid playerNum
 
             localPlayer.setNetwork(network);
-            localPlayer.setGUI(GameGuiFactory.createGUI(gameType, localPlayer));
+            localPlayer.setGUI((GameController<?>) GameGuiFactory.createGUI(gameType, localPlayer));
             System.out.println("Game started");
         } else if (type.equals("GAME_UPDATE")) {
             boolean gameOver = localPlayer.updateGame(message);
@@ -147,9 +131,5 @@ public class GameClient {
         } else {
             System.out.println("Received unknown message: " + message.toString());
         }
-    }
-
-    public static void main(String[] args) {
-        new GameClient().start();
     }
 }

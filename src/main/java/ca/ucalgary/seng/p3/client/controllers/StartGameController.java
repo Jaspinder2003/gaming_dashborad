@@ -1,5 +1,6 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
+import ca.ucalgary.seng.p3.client.game_client.GameClient;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -110,6 +111,9 @@ public class StartGameController {
             // Unknown game type; do nothing, currently no error messages
             return;
         }
+
+        GameClient gameClient = new GameClient();
+        gameClient.start(LogInController.getCurrentUsername(), gameType);
             PageNavigator.navigateTo(targetPage);
     }
 
