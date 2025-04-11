@@ -138,7 +138,9 @@ public class GameRunnerGui implements GameInterface {
                     winner = (win == null) ? 0 : win.equals("x") ? 1 : 2;
                 }
 
-                if (gui != null) gui.updateGUI(getBoard());
+                if (gui != null) {
+                    gui.updateGUI();
+                }
                 return isGameOver();
             }
             return false;
