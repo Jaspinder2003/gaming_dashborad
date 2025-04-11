@@ -10,7 +10,7 @@ import org.json.JSONObject;
 /** For testing GameClient code.
  * Not actual implementation
  */
-public class Player implements GeneralPlayer {
+public class ChessPlayer implements GeneralPlayer {
     ChessGame game;
     ClientNetworkManager network;
     ChessController gui;

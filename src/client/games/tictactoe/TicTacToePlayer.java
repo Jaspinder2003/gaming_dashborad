@@ -1,4 +1,4 @@
 package client.games.tictactoe;
 
-public class Player {
+public class TicTacToePlayer {
 }

@@ -2,17 +2,16 @@ package client.gui;
 
 import client.game_to_gui_commands.chess.ShowMove;
 
-import client.games.chess.Player;
-import client.games.GeneralPlayer;
+import client.games.chess.ChessPlayer;
 
 /** For testing GameClient code.
  * Not actual implementation
  */
 public class ChessController implements GameController<ShowMove> {
-    Player player;
+    ChessPlayer player;
 
-    public ChessController(GeneralPlayer player) {
-        if (player instanceof Player chessPlayer) this.player = chessPlayer;
+    public ChessController(ChessPlayer player) {
+        this.player = player;
     }
 
     @Override

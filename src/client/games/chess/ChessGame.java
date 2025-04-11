@@ -4,20 +4,20 @@ import client.games.GameInterface;
 
 /** For testing GameClient. Not actual implementation. */
 public class ChessGame implements GameInterface {
-    Player whitePlayer;
-    Player blackPlayer;
+    ChessPlayer whitePlayer;
+    ChessPlayer blackPlayer;
     boolean gameOver;
     int winner;
     private int playerOneTurns;
     private int playerTwoTurns;
 
     @Override
-    public Player getPlayerOne() {
+    public ChessPlayer getPlayerOne() {
         return whitePlayer;
     }
 
     @Override
-    public Player getPlayerTwo() {
+    public ChessPlayer getPlayerTwo() {
         return blackPlayer;
     }
 

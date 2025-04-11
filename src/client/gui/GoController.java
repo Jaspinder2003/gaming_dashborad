@@ -2,17 +2,16 @@ package client.gui;
 
 import client.game_to_gui_commands.go.ShowMove;
 
-import client.games.GeneralPlayer;
-import client.games.go.Player;
+import client.games.go.GoPlayer;
 
 /** For testing GameClient code.
  * Not actual implementation
  */
 public class GoController implements GameController<ShowMove> {
-    Player player;
+    GoPlayer player;
 
-    public GoController(GeneralPlayer player) {
-        if (player instanceof Player goPlayer) this.player = goPlayer;
+    public GoController(GoPlayer player) {
+        this.player = player;
     }
 
     @Override
