@@ -6,31 +6,32 @@ import java.util.*;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
+// Tests for UserLogin
 public class UserLoginTest {
 
     private File accountsFile;
     private File sessionFile;
 
+    // Initialize test files before each test
     @Before
     public void setUp() throws IOException {
         accountsFile = new File("accounts.csv");
         sessionFile = new File("session.csv");
 
-        if (accountsFile.exists()) accountsFile.delete();
+        if (accountsFile.exists()) accountsFile.delete(); // Delete if file already exists to start fresh
         if (sessionFile.exists()) sessionFile.delete();
 
-        accountsFile.createNewFile();
+        accountsFile.createNewFile(); // Create new files
         sessionFile.createNewFile();
 
-        // Write a test user (username,password,other1,MFA status)
-        // Password is assumed to be plain since PasswordHasher is not mocked here
+        // Write a test user (username,password,email1,MFA status)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(accountsFile))) {
-            writer.write("testuser,hashedpass,other,disabled\n");
+            writer.write("testuser,hashedpass,email,disabled\n");
         }
     }
 
     @After
-    public void tearDown() {
+    public void tearDown() { // remove files and reset input after each test
         if (accountsFile.exists()) accountsFile.delete();
         if (sessionFile.exists()) sessionFile.delete();
         System.setIn(System.in);
@@ -38,18 +39,22 @@ public class UserLoginTest {
 
     @Test
     public void testSuccessfulLogin() {
+        // Simulate valid credentials
         String username = "testuser";
         String plainPassword = "secret123";
         String storablePassword = PasswordHasher.generateStorablePassword(plainPassword);
+        // Write valid account info
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(accountsFile))) {
             writer.write(username + "," + storablePassword + ",somevalue,disabled\n");
         } catch (IOException e) {
             fail("Failed to write to accounts.csv: " + e.getMessage());
         }
+        // Simulate user input
         String input = username + "\n" + plainPassword + "\n";
         System.setIn(new ByteArrayInputStream(input.getBytes()));
         Scanner scanner = new Scanner(System.in);
         UserLogin.login(scanner);
+        // Check that username was added to session.csv
         boolean found = false;
         try (BufferedReader reader = new BufferedReader(new FileReader(sessionFile))) {
             String line;
@@ -83,9 +88,11 @@ public class UserLoginTest {
 
     @Test
     public void testLoadAccounts_ValidEntries() throws IOException {
+        // Write multiple valid accounts
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(accountsFile))) {
             writer.write("user1,password1,false\nuser2,password2,true\n");
         }
+        // Check that data loads correctly
         Map<String, String> accounts = UserLogin.loadAccounts();
         assertEquals(2, accounts.size());
         assertEquals("password1", accounts.get("user1"));
@@ -94,6 +101,7 @@ public class UserLoginTest {
 
     @Test
     public void testSaveSession() throws IOException {
+        // Save a session and confirm file content
         UserLogin.saveSession("testUser");
         try (BufferedReader reader = new BufferedReader(new FileReader(sessionFile))) {
             assertEquals("testUser", reader.readLine());
@@ -102,7 +110,9 @@ public class UserLoginTest {
 
     @Test
     public void testGuestLogin() throws IOException {
+        // Perform guest login
         UserLogin.guestLogin();
+        // Confirm guest session is saved
         try (BufferedReader reader = new BufferedReader(new FileReader(sessionFile))) {
             String guestEntry = reader.readLine();
             assertTrue(guestEntry.startsWith("Guest"));
@@ -111,24 +121,29 @@ public class UserLoginTest {
 
     @Test
     public void testLogin_WithMFA_Successful() throws IOException, InterruptedException {
+        // Setup user with MFA enabled
         String username = "user1";
         String password = "password1";
         String hashedPassword = PasswordHasher.generateStorablePassword(password);
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("accounts.csv"))) {
             writer.write(username + "," + hashedPassword + ",user1@example.com,enabled\n");
         }
+        // Redirect output to capture MFA code
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outContent));
+        // Prepare input/output pipes to simulate live input
         PipedOutputStream pipedOut = new PipedOutputStream();
         PipedInputStream pipedIn = new PipedInputStream(pipedOut);
         System.setIn(pipedIn);
         PrintWriter testInputWriter = new PrintWriter(pipedOut, true);
+        // Start login
         Thread loginThread = new Thread(() -> UserLogin.login(new Scanner(System.in)));
         loginThread.start();
+        // Simulate username and password input
         testInputWriter.println(username);
         testInputWriter.println(password);
-        Thread.sleep(300);
+        Thread.sleep(300); // Wait for MFA output
         String output = outContent.toString();
         String mfaCode = null;
         for (String line : output.split("\n")) {
@@ -138,10 +153,11 @@ public class UserLoginTest {
             }
         }
         assertNotNull("MFA code was not found in output", mfaCode);
+        // Submit MFA code
         testInputWriter.println(mfaCode);
         loginThread.join(1000);
-        System.setOut(originalOut);
-        try (BufferedReader reader = new BufferedReader(new FileReader("session.csv"))) {
+        System.setOut(originalOut); // Restore original System.out
+        try (BufferedReader reader = new BufferedReader(new FileReader("session.csv"))) { // Verify session file contains user
             String sessionUser = reader.readLine();
             assertEquals(username, sessionUser);
         }
@@ -150,9 +166,9 @@ public class UserLoginTest {
 
 
     @Test
-    public void testIsMFAEnabled_enabled() throws IOException {
+    public void testIsMFAEnabled_enabled() throws IOException { 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(accountsFile))) {
-            writer.write("user1,password1,email1,enabled\n");
+            writer.write("user1,password1,email1,enabled\n"); // Setup account with MFA enabled
         }
         assertTrue(UserLogin.isMFAEnabled("user1"));
     }
@@ -160,7 +176,7 @@ public class UserLoginTest {
     @Test
     public void testIsMFAEnabled_disabled() throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(accountsFile))) {
-            writer.write("user1,password1,disabled\n");
+            writer.write("user1,password1,email1,disabled\n"); // Setup account with MFA disabled
         }
         assertFalse(UserLogin.isMFAEnabled("user1"));
     }
