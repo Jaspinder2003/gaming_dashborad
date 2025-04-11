@@ -3,8 +3,7 @@ package ca.ucalgary.seng.p3.client.games.tictactoe;
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.games.GeneralPlayer;
 
-public class HumanPlayer implements Player, GeneralPlayer {
-    private GameController <?> gui;
+public class HumanPlayer implements Player {
     private ClientNetworkManager network;
     private final Input input;
     private final String marker;
@@ -14,15 +13,7 @@ public class HumanPlayer implements Player, GeneralPlayer {
         this.marker = marker;
     }
 
-    @Override
-    public void setGUI(GameController<?> gui) {
-        this.gui = gui;
-    }
 
-    @Override
-    public void setNetwork(ClientNetworkManager network) {
-        this.network = network;
-    }
     @Override
     public String getMarker() {
         return marker;
