@@ -3,14 +3,15 @@ package ca.ucalgary.seng.p3.client.game_client;
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.gamelogic.*;
+import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.IOException;
 import java.util.Scanner;
 
 public class GameClient {
     private final ClientNetworkManager network;
-    private int localPlayerNum;
-    private GeneralPlayer localPlayer;
+    private boolean playerOneLocal;
+    private GeneralPlayer remotePlayer;
     private GameInterface game;
     private String username;
     private String gameType;
@@ -84,9 +85,9 @@ public class GameClient {
             finalStats.put("winner", game.getWinner());
 
             //Add turns of the local Player.
-            if (localPlayerNum == 1) {
+            if (playerOneLocal) {
                 finalStats.put("playerOneTurns", game.getPlayerOneTurns());
-            } else  if (localPlayerNum == 2) {
+            } else {
                 finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
             }
             finalStats.put("gameType", gameType);
@@ -108,21 +109,20 @@ public class GameClient {
             System.out.println("Match found! Your opponent is: " + opponent);
             matchFound = true;
 
-            //game = GameFactory.createGame(gameType);
-            localPlayerNum = message.optInt("playerNum");
+            try {
+                playerOneLocal = message.getBoolean("playerOneLocal");
+            } catch (JSONException e) {
+                // handle invalid value type
+            }
+            // remotePlayer = GameGuiFactory.createGUI(gameType, playerOneLocal, network).getRemotePlayer();
+            // game = remotePlayer.getGame();
 
-            if (localPlayerNum == 1) localPlayer = game.getPlayerOne();
-            else if (localPlayerNum == 2) localPlayer = game.getPlayerTwo();
-            // else handle invalid playerNum
-
-            localPlayer.setNetwork(network);
-            localPlayer.setGUI((GameController<?>) GameGuiFactory.createGUI(gameType, localPlayer));
             System.out.println("Game started");
         } else if (type.equals("GAME_UPDATE")) {
-            localPlayer.updateGame(message.getJSONObject("move"));
+            remotePlayer.updateGame(message.getJSONObject("move"));
             System.out.println("Received game update: " + message.toString());
         } else if (type.equals("GAME_OVER")) {
-            localPlayer.updateGame(message.getJSONObject("move"));
+            remotePlayer.updateGame(message.getJSONObject("move"));
             System.out.println("Received game update: " + message.toString() + "\nOpponent's game over!");
         } else {
             System.out.println("Received unknown message: " + message.toString());
