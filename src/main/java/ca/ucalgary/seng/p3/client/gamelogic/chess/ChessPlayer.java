@@ -2,6 +2,7 @@ package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.controllers.ChessController;
+import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
 import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import org.json.JSONObject;
@@ -12,12 +13,12 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player implements GeneralPlayer<ChessController> {
+public class ChessPlayer implements GeneralPlayer {
     ChessGame game;
     ClientNetworkManager network;
     ChessController gui;
     boolean playsForWhite;
-    Player opponent;
+    ChessPlayer opponent;
     King king;
     Rook kingSideRook;
     Rook queenSideRook;
@@ -31,7 +32,7 @@ public class Player implements GeneralPlayer<ChessController> {
     boolean hasMoved;
     int numTurns;
 
-    public Player(ChessGame game, boolean playsForWhite) {
+    public ChessPlayer(ChessGame game, boolean playsForWhite) {
         this.game = game;
         this.playsForWhite = playsForWhite;
         pieces = new ArrayList<>();
@@ -46,7 +47,9 @@ public class Player implements GeneralPlayer<ChessController> {
     }
 
     @Override
-    public void setGUI(ChessController gui) { this.gui = gui; }
+    public void setGUI(GameController<?> gui) {
+        if (gui instanceof ChessController cc) this.gui = cc;
+    }
 
     // May be renamed to emulateTurn()
     @Override
@@ -97,7 +100,7 @@ public class Player implements GeneralPlayer<ChessController> {
         Class<? extends Piece> type = ChessGame.SYMBOL_TO_PIECE.get(pieceType);
         if ((type == Queen.class) || (type == Rook.class) || (type == Knight.class) || (type == Bishop.class)) {
             try {
-                Piece newPiece = type.getDeclaredConstructor(Player.class, Square.class).newInstance(this, selection.position);
+                Piece newPiece = type.getDeclaredConstructor(ChessPlayer.class, Square.class).newInstance(this, selection.position);
                 pieces.remove(selection);
                 pieces.add(newPiece);
                 selection = newPiece;

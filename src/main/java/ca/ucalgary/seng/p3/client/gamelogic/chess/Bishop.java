@@ -2,7 +2,7 @@ package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 public class Bishop extends PinnerPiece {
 
-    public Bishop(Player player, boolean isOnKingsSide) {
+    public Bishop(ChessPlayer player, boolean isOnKingsSide) {
         super(player,'B',3);
 
         int rankIndex;
@@ -18,7 +18,7 @@ public class Bishop extends PinnerPiece {
         player.game.boardLayout.put(position, this);
     }
 
-    public Bishop(Player player, Square position) {
+    public Bishop(ChessPlayer player, Square position) {
         super(player,'B',3, position);
     }
 

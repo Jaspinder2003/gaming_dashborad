@@ -3,18 +3,18 @@ package ca.ucalgary.seng.p3.client.gamelogic.chess;
 import java.util.Random;
 
 public class PlayerPair {
-    final Player whitePlayer;
-    final Player blackPlayer;
-    Player otherPlayer;
+    final ChessPlayer whitePlayer;
+    final ChessPlayer blackPlayer;
+    ChessPlayer otherPlayer;
 
     public PlayerPair(ChessGame game) {
-        this.whitePlayer = new Player(game, true);
-        this.blackPlayer = new Player(game, false);
+        this.whitePlayer = new ChessPlayer(game, true);
+        this.blackPlayer = new ChessPlayer(game, false);
         whitePlayer.opponent = blackPlayer;
         blackPlayer.opponent = whitePlayer;
     }
 
-    public Player getRandomPlayer() {
+    public ChessPlayer getRandomPlayer() {
         Random random = new Random();
         if (random.nextBoolean()) {
             otherPlayer = blackPlayer;
@@ -26,7 +26,7 @@ public class PlayerPair {
         }
     }
 
-    public Player getOtherPlayer() {
+    public ChessPlayer getOtherPlayer() {
         return otherPlayer;
     }
 }

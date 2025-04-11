@@ -3,7 +3,7 @@ package ca.ucalgary.seng.p3.client.gamelogic.chess;
 public class Pawn extends Piece {
     private final int originRankIndex;
 
-    public Pawn(Player player, int file) {
+    public Pawn(ChessPlayer player, int file) {
         super(player,'P',1);
         if (isWhite) originRankIndex = 1;
         else originRankIndex = 6;

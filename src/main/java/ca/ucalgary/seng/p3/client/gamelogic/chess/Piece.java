@@ -5,7 +5,7 @@ import java.util.List;
 
 public abstract class Piece implements IPiece{
 //    ChessGame game;
-    final Player player;
+    final ChessPlayer player;
     final boolean isWhite;
     final char type;
     final int value;
@@ -16,7 +16,7 @@ public abstract class Piece implements IPiece{
                         // "LH" diagonal going from low rank and file to high rank and file
                         // "RF" diagonal going from high rank and low file to low rank and high file
 
-    public Piece(Player player, char type, int value) {
+    public Piece(ChessPlayer player, char type, int value) {
         this.player = player;
         player.pieces.add(this);
         isWhite = player.playsForWhite;
@@ -26,7 +26,7 @@ public abstract class Piece implements IPiece{
         attackedSquares = new ArrayList<>();
     }
 
-    public Piece(Player player, char type, int value, Square position) {
+    public Piece(ChessPlayer player, char type, int value, Square position) {
         this(player, type, value);
         this.position = position;
         player.game.boardLayout.put(position, this);

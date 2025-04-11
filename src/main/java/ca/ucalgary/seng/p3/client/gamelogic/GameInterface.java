@@ -1,10 +1,10 @@
 package ca.ucalgary.seng.p3.client.gamelogic;
 
-public interface GameInterface<T> {
+public interface GameInterface {
 
-    GeneralPlayer<T> getPlayerOne();
+    GeneralPlayer getPlayerOne();
 
-    GeneralPlayer<T> getPlayerTwo();
+    GeneralPlayer getPlayerTwo();
 
     /**
      * If there's a winner, returns winning player's number, otherwise returns 0.

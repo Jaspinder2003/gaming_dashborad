@@ -7,7 +7,7 @@ public class King extends Piece {
     List<Square> opponentAttackedSquares;
     boolean hasMoved;
 
-    public King(Player player) {
+    public King(ChessPlayer player) {
         super(player,'K',0);
 
         player.king = this;

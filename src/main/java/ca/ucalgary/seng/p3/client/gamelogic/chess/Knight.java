@@ -2,7 +2,7 @@ package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 public class Knight extends Piece {
 
-    public Knight(Player player, boolean isOnKingsSide) {
+    public Knight(ChessPlayer player, boolean isOnKingsSide) {
         super(player,'N',3);
 
         int rankIndex;
@@ -20,7 +20,7 @@ public class Knight extends Piece {
         initializeMoveOptions();
     }
 
-    public Knight(Player player, Square position) {
+    public Knight(ChessPlayer player, Square position) {
         super(player,'N',3, position);
     }
 

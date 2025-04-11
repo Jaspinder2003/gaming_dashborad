@@ -2,7 +2,7 @@ package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 public class Queen extends PinnerPiece {
 
-    public Queen(Player player) {
+    public Queen(ChessPlayer player) {
         super(player,'Q',9);
 
         int rankIndex;
@@ -13,7 +13,7 @@ public class Queen extends PinnerPiece {
         player.game.boardLayout.put(position, this);
     }
 
-    public Queen(Player player, Square position) {
+    public Queen(ChessPlayer player, Square position) {
         super(player,'Q',9, position);
     }
 
