@@ -1,6 +1,7 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
 import ca.ucalgary.seng.p3.client.games.tictactoe.GameRunnerGui;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -126,6 +127,20 @@ public class TicTacToeController {
         updateButton(btn22, board[2][2], "9");
     }
 
+    // Overloaded updateBoardUI() that refreshes the board based on the board data passed to it
+    private void updateBoardUI(String[][] board) {
+        // Update each board cell by calling updateButton() with the corresponding value from the board
+        updateButton(btn00, board[0][0], "1");
+        updateButton(btn01, board[0][1], "2");
+        updateButton(btn02, board[0][2], "3");
+        updateButton(btn10, board[1][0], "4");
+        updateButton(btn11, board[1][1], "5");
+        updateButton(btn12, board[1][2], "6");
+        updateButton(btn20, board[2][0], "7");
+        updateButton(btn21, board[2][1], "8");
+        updateButton(btn22, board[2][2], "9");
+    }
+
     // Helper method to update an individual button.
     // If the cell's value equals its default (i.e. "1", "2", etc.), it is considered empty.
     // Otherwise, it sets the text and style accordingly.
@@ -226,5 +241,32 @@ public class TicTacToeController {
             chatArea.appendText("Me: " + message + "\n");
             chatTextField.clear();
         }
+    }
+
+    public void updateGUI() {
+        Platform.runLater(() -> {
+            // update the board using the current board state from GameRunnerGui
+            String[][] board = gameRunnerGui.getBoard();
+            updateBoardUI(board);
+
+            // update the turn label based on the current player's marker
+            String currentMarker = gameRunnerGui.getCurrentPlayerMarker();
+            if (currentMarker.equalsIgnoreCase("x")) {
+                turnLabel.setText("YOUR TURN");
+            } else {
+                turnLabel.setText("OPPONENT'S TURN");
+            }
+
+            // check if the game is over and if so display a result popup and disable the board
+            if (gameRunnerGui.isGameOver()) {
+                String winner = gameRunnerGui.getWinnerMarker();
+                if (winner != null) {
+                    showPopup("Player " + winner + " wins!");
+                } else {
+                    showPopup("It's a draw!");
+                }
+                disableBoard();
+            }
+        });
     }
 }
