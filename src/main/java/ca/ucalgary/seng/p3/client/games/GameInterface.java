@@ -1,23 +1,15 @@
 package ca.ucalgary.seng.p3.client.games;
 
-import org.json.JSONObject;
-
 public interface GameInterface {
-    /**
-     * Updates the game state with the new move.
-     * Returns true if this move ends the game.
-     */
-    boolean updateGame(JSONObject move);
+
+    GeneralPlayer getPlayerOne();
+
+    GeneralPlayer getPlayerTwo();
 
     /**
-     * Returns the current game state as a JSONObject.
+     * If there's a winner, returns winning player's number, otherwise returns 0.
      */
-    JSONObject getGameState();
-
-    /**
-     * Returns the final winner's name.
-     */
-    String getWinner();
+    int getWinner();
 
     /**
      * Returns the number of turns played by Player One.
@@ -28,9 +20,4 @@ public interface GameInterface {
      * Returns the number of turns played by Player Two.
      */
     int getPlayerTwoTurns();
-
-    /**
-     * Parses user input into a move JSONObject.
-     */
-    JSONObject parseMove(String input) throws Exception;
 }
