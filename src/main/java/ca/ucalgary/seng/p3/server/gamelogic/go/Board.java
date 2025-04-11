@@ -224,7 +224,6 @@ public class Board {
     public static class MoveResult {
         public boolean success;
         public List<int[]> cleared;
-
         public MoveResult(boolean success, List<int[]> cleared) {
             this.success = success;
             this.cleared = cleared;
