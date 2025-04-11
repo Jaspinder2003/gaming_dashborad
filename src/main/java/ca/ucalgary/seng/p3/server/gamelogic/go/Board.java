@@ -221,7 +221,7 @@ public class Board {
         return matrix[x][y].getColor();
     }
 
-    public class MoveResult {
+    public static class MoveResult {
         public boolean success;
         public List<int[]> cleared;
 
