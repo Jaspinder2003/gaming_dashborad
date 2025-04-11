@@ -1,9 +1,8 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
-import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
+import ca.ucalgary.seng.p3.client.game_client.GameClient;
 import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessGame;
 import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessPlayer;
-import ca.ucalgary.seng.p3.client.gamelogic.chess.PlayerPair;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
@@ -60,7 +59,7 @@ public class ChessController {
     @FXML
     private ImageView promoteBishopPic;
     @FXML
-    public GridPane board;
+    public GridPane displayBoard;
     @FXML
     private TextArea chat_Area;
     @FXML
@@ -82,10 +81,9 @@ public class ChessController {
     @FXML
     private Label turnLabel;
 
-    ChessPlayer player1;
-    ChessPlayer player2;
-    private static final int ROWS = 8;
-    private static final int COLUMNS = 8;
+    ChessGame playBoard = new ChessGame();
+    private ChessPlayer player1;
+    private ChessPlayer player2;
 
     boolean turnIndicator = true;
 
@@ -104,7 +102,7 @@ public class ChessController {
     public void initialize() {
         startingBoard();
         promotionVisability.setVisible(!promotionVisability.isVisible());
-        board.setGridLinesVisible(true);
+        displayBoard.setGridLinesVisible(true);
         if (chat_Area != null) {
             chat_Area.setEditable(false);
         }
@@ -118,21 +116,20 @@ public class ChessController {
         if (!turnIndicator) {
             turnIndicator = true;
             // Change this to the usernames
-            turnLabel.setText(player1 + " TURN");
+            turnLabel.setText("WHITE PLAYER TURN");
         } else {
             turnIndicator = false;
-            turnLabel.setText(player2 + " TURN");
+            turnLabel.setText("BLACK PLAYER TURN");
         }
     }
 
     /**
-     * Initializes a board with buttons named a1 - h8
+     * Initializes a displayBoard with buttons named a1 - h8
      */
     private void startingBoard() {
-        ChessGame playBoard = new ChessGame();
-        turnLabel.setText(player1 + " TURN");
+//        player1(playBoard,);
 
-        // Initialize the board
+        // Initialize the displayBoard
         Boolean colourFlipper = true;
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
@@ -167,7 +164,7 @@ public class ChessController {
                 tile.setGraphic(chessPiece);
 
                 // set the tile's piece type using UserData
-                // player 2's board (top)
+                // player 2's displayBoard (top)
                 if (row == 0 && (col == 0 || col == 7)) {
                     tile.setUserData("R");
                 } else if (row == 0 && (col == 1 || col == 6)) {
@@ -181,7 +178,7 @@ public class ChessController {
                 } else if (row == 1) {
                     tile.setUserData("P");
                 }
-                // player 1's board (bottom)
+                // player 1's displayBoard (bottom)
                 else if (row == 7 && (col == 0 || col == 7)) {
                     tile.setUserData("R");
                 } else if (row == 7 && (col == 1 || col == 6)) {
@@ -204,7 +201,7 @@ public class ChessController {
                 final int row1 = row;
                 tile.setOnAction(e -> handleTileSelection(column, row1));
 
-                board.add(tile, col, row);
+                displayBoard.add(tile, col, row);
 
             }
         }
@@ -214,7 +211,7 @@ public class ChessController {
     private static ImageView getImageViewStart(int row, int col) {
         // set every tile as a clear image
         ImageView chessPiece = new ImageView("Game Assets/Clear tile.png");
-        //player 2's board
+        //player 2's displayBoard
         if (row == 0 && (col == 0 || col == 7)) {
             chessPiece = new ImageView("Game Assets/Chess Castle 2.png");
         }
@@ -234,7 +231,7 @@ public class ChessController {
             chessPiece = new ImageView("Game Assets/Chess Pawn 2.png");
         }
 
-        //player 1's board
+        //player 1's displayBoard
         if (row == 7 && (col == 0 || col == 7)) {
             chessPiece = new ImageView("Game Assets/Chess Castle.png");
         }
@@ -344,7 +341,7 @@ public class ChessController {
         // turnIndicator commented out for testing purposes so you can move all the pieces around the screen to ensure they work
         // if (!turnIndicator) return;
 
-        Button clickedTile = (Button) getTile(board, col, row);
+        Button clickedTile = (Button) getTile(displayBoard, col, row);
 
         // case 1: no piece is selected yet
         if (selectedTile == null) {
@@ -400,7 +397,7 @@ public class ChessController {
             // remove the selection highlight
             selectedTile.setStyle(null);
             selectedTile = null;
-            // update the board or turn indicator as needed
+            // update the displayBoard or turn indicator as needed
             updateTurnIndicator();
         }
     }
