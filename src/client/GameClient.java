@@ -102,11 +102,15 @@ public class GameClient {
             JSONObject finalStats = new JSONObject();
             finalStats.put("type", "GAME_UPDATE");  // Optionally, use a different type.
             finalStats.put("username", username);
-            finalStats.put("finalStats", true);
             finalStats.put("winner", game.getWinner());
-            finalStats.put("playerOneTurns", game.getPlayerOneTurns());
-            finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
-            finalStats.put("gameType", game.getGameState().optString("gameType"));
+
+            //Add turns of the local Player.
+            if (localPlayerNum == 1) {
+                finalStats.put("playerOneTurns", game.getPlayerOneTurns());
+            } else  if (localPlayerNum == 2) {
+                finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
+            }
+            finalStats.put("gameType", gameType);
             finalStats.put("moves", game.getGameState().opt("moves"));
             network.sendMessage(finalStats);
             System.out.println("Game over. Final stats sent: " + finalStats.toString());

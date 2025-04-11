@@ -1,6 +1,8 @@
 package server;
 
 import org.json.JSONObject;
+import server.Leaderboard_and_Matchmaking_Classes.PlayerStats;
+
 import java.net.Socket;
 import java.io.PrintWriter;
 import java.io.IOException;
@@ -80,6 +82,67 @@ public class MatchManager {
         String opponent = matchedPairs.remove(username);
         if (opponent != null) {
             matchedPairs.remove(opponent);
+        }
+    }
+
+    // Change the mapping to store the JSON results.
+    private static Map<String, JSONObject> confirmWinner = new ConcurrentHashMap<>();
+
+    /**
+     * Save the final game results from a client.
+     *
+     * @param results A JSONObject containing:
+     *                - "username": the player's username.
+     *                - "gameType": the game identifier.
+     *                - "winner": the username of the winning player.
+     *                - Optionally, "playerOneTurns" or "playerTwoTurns" for turn count.
+     */
+    public static void addWinnerInfo(JSONObject results) {
+        String username = results.getString("username");
+        confirmWinner.put(username, results);
+        System.out.println("Recorded results for " + username + ": " + results.toString());
+    }
+
+    /**
+     * Confirms if both clients have the same final result (game type, winner, turns if applicable)
+     * before updating player stats.
+     *
+     * @param username the username of the client that just submitted results.
+     */
+    public static void confirmEnding(String username) throws IOException {
+        String opponent = getOpponentUsername(username);
+        if (confirmWinner.containsKey(username) && confirmWinner.containsKey(opponent)) {
+            JSONObject userResult = confirmWinner.get(username);
+            JSONObject opponentResult = confirmWinner.get(opponent);
+
+            // Verify that both players reported results for the same game.
+            if (userResult.getString("gameType").equals(opponentResult.getString("gameType"))) {
+                // Compare the reported winners using string content equality.
+                if (userResult.getString("winner").equals(opponentResult.getString("winner"))) {
+                    int turns = 0;
+                    // Use turn information if present. Either key may be available.
+                    if (userResult.has("playerOneTurns")) {
+                        turns = userResult.getInt("playerOneTurns");
+                    } else if (userResult.has("playerTwoTurns")) {
+                        turns = userResult.getInt("playerTwoTurns");
+                    }
+
+                    // Determine the outcome relative to the provided username.
+                    boolean player1Won = username.equals(userResult.getString("winner"));
+                    // Update the player statistics using the collected data.
+                    PlayerStats.updatePlayerStats(username, opponent, player1Won, userResult.getString("gameType"), turns);
+
+                    System.out.println("Game ending confirmed and stats updated for " + username + " and " + opponent);
+
+                    // Clean up the results so they aren’t processed again.
+                    confirmWinner.remove(username);
+                    confirmWinner.remove(opponent);
+                } else {
+                    System.err.println("Mismatch in winner reported for " + username + " and " + opponent);
+                }
+            } else {
+                System.err.println("Mismatch in game type reported by " + username + " and " + opponent);
+            }
         }
     }
 }

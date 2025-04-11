@@ -7,6 +7,8 @@ import java.net.Socket;
 import java.util.Map;
 import java.util.HashMap;
 import server.Leaderboard_and_Matchmaking_Classes.MatchmakingLogic;
+// Ensure MatchManager is imported
+
 
 public class GameServer {
 
@@ -52,6 +54,33 @@ public class GameServer {
                     } else if (type.equals("GAME_UPDATE")) {
                         // A client is sending a game update meant for its opponent.
                         String username = data.getString("username");
+                        if (data.has("finalStats") && data.getBoolean("finalStats")) {
+                            // Create a JSON object to hold the final results.
+                            JSONObject results = new JSONObject();
+                            results.put("username", username);
+                            results.put("gameType", data.getString("gameType"));
+                            results.put("winner", data.getString("winner"));
+
+                            // Remove these items from the original data.
+                            data.remove("finalStats");
+                            data.remove("winner");
+                            data.remove("gameType");
+
+                            // Retrieve number of turns taken by the client and add to results.
+                            if (data.has("playerOneTurns")) {
+                                results.put("playerOneTurns", data.getInt("playerOneTurns"));
+                                data.remove("playerOneTurns");
+                            } else if (data.has("playerTwoTurns")) {
+                                results.put("playerTwoTurns", data.getInt("playerTwoTurns"));
+                                data.remove("playerTwoTurns");
+                            }
+
+                            // Pass the JSON results into MatchManager.
+                            MatchManager.addWinnerInfo(results);
+                            // Attempt to confirm the game ending now.
+                            MatchManager.confirmEnding(username);
+                        }
+
                         // Look up the opponent's socket.
                         Socket opponentSocket = MatchManager.getOpponentSocket(username);
                         if (opponentSocket != null && !opponentSocket.isClosed()) {
