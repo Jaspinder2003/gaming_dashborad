@@ -12,4 +12,5 @@ module ca.ucalgary.seng.p3.client{
     opens ca.ucalgary.seng.p3.client.controllers to javafx.fxml;
     exports ca.ucalgary.seng.p3.client.gamelogic;
     opens ca.ucalgary.seng.p3.client.gamelogic to javafx.fxml;
+    exports ca.ucalgary.seng.p3.client.game_to_gui_commands to javafx.fxml;
 }
