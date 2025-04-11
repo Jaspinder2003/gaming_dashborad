@@ -1,8 +1,6 @@
 package ca.ucalgary.seng.p3.client.game_to_gui_commands.chess;
 
-import ca.ucalgary.seng.p3.client.game_to_gui_commands.GeneralShowMove;
-
-public class ShowMove implements GameToGuiCommand, GeneralShowMove {
+public class ShowMove implements GameToGuiCommand {
     public boolean whiteMoved;      // Determines colour of piece symbols that fill squares
     public String squareToEmpty;        // Ex: b6, h4       May not be necessary for GUI on which move was made if it keeps track of selected square
     public String squareToFill;     // Only needed by GUI on which move wasn't made

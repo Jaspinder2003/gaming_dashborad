@@ -1,7 +1,7 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
-import ca.ucalgary.seng.p3.client.controllers.GameController;
+import ca.ucalgary.seng.p3.client.controllers.ChessController;
 import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
 import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import org.json.JSONObject;
@@ -12,10 +12,10 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player implements GeneralPlayer {
+public class Player implements GeneralPlayer<ChessController> {
     ChessGame game;
     ClientNetworkManager network;
-    GameController gui;
+    ChessController gui;
     boolean playsForWhite;
     Player opponent;
     King king;
@@ -46,7 +46,7 @@ public class Player implements GeneralPlayer {
     }
 
     @Override
-    public void setGUI(GameController gui) { this.gui = gui; }
+    public void setGUI(ChessController gui) { this.gui = gui; }
 
     // May be renamed to emulateTurn()
     @Override
@@ -69,19 +69,21 @@ public class Player implements GeneralPlayer {
                         || (!playsForWhite && clickedSquare.rankIndex == 0)));
 
                 String newPieceTypeString = update.optString("newPieceType");
+                ShowMove guiUpdateInfo;
+
                 if (newPieceTypeString.isEmpty()) {
                     if (promotingPawn) throw new IllegalArgumentException("newPieceType for pawn promotion is missing");
-                    ShowMove guiUpdateInfo = move();
+                    guiUpdateInfo = move();
                 } else {
                     if (!promotingPawn) throw new IllegalArgumentException("No pawn promotion can occur");
                     if (newPieceTypeString.equals("null")) throw new IllegalArgumentException("newPieceType must be a string");
                     try {
-                        ShowMove guiUpdateInfo = promotePawn(newPieceTypeString.charAt(0));
+                        guiUpdateInfo = promotePawn(newPieceTypeString.charAt(0));
                     } catch (InvalidPromotionTypeException e) {
                         throw new IllegalArgumentException("newPieceType is not a valid promotion type");
                     }
                 }
-                // game.gui.updateGUI(guiUpdateInfo);
+                // gui.updateGUI(guiUpdateInfo);
                 return game.activePlayer == null;
             } catch (JSONException e) {
                 throw new IllegalArgumentException("moveDest must exist and have a string value");
