@@ -13,8 +13,6 @@ public class FailedLoginTest {
 
     @Before
     public void setUp() throws IOException {
-        // Create a temporary accounts.csv with known users and hashed passwords.
-        // This file is read by AccountRegistrationCSV.loadAccounts() inside FailedLogin.
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(CSV_FILE))) {
             // Use PasswordHasher to store the storable password.
             bw.write("user1," + PasswordHasher.generateStorablePassword("password1") + ",user1@example.com");
@@ -27,7 +25,6 @@ public class FailedLoginTest {
 
     @After
     public void tearDown() {
-        // Delete the temporary CSV file (or directory, if created by testConstructorExceptionHandling).
         File file = new File(CSV_FILE);
         if (file.exists()) {
             if (file.isDirectory()) {
@@ -38,7 +35,7 @@ public class FailedLoginTest {
         }
     }
 
-    // Helper method to delete a directory recursively.
+
     private void deleteDirectory(File directory) {
         File[] files = directory.listFiles();
         if (files != null) {
@@ -146,16 +143,12 @@ public class FailedLoginTest {
 
     @Test
     public void testUnlockNonexistentAccount() {
-        // Attempt to unlock an account that doesn't exist.
-        // According to the implementation, if there is no lock, unlockAccount returns false.
         boolean result = failedLogin.unlockAccount("nonexistentUser");
         assertFalse(result);
     }
 
     @Test
     public void testUnlockNonLockedAccount() {
-        // Unlock an account that isn't locked.
-        // Since user1 is not locked here, the method should return false.
         assertFalse(failedLogin.unlockAccount("user1"));
     }
 
@@ -176,7 +169,6 @@ public class FailedLoginTest {
 
     @Test
     public void testMainMethod() {
-        // Test the main method by providing standard input.
         String input = "password1\n";
         InputStream originalIn = System.in;
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
@@ -198,8 +190,6 @@ public class FailedLoginTest {
 
     @Test
     public void testMainMethodWithLocking() throws Exception {
-        // To simulate a locked account in the main() method,
-        // supply a sequence of wrong passwords so that the account gets locked.
         int maxAttempts = getMaxAllowedAttempts();
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < maxAttempts; i++) {
@@ -226,37 +216,34 @@ public class FailedLoginTest {
 
     @Test
     public void testConstructorExceptionHandling() throws Exception {
-        // Remove the current accounts file if it exists.
         File file = new File(CSV_FILE);
         if (file.exists()) {
             file.delete();
         }
 
-        // Create a directory with the same name as the accounts file.
+
         File dir = new File(CSV_FILE);
         boolean dirCreated = dir.mkdir();
         assertTrue("Failed to create a directory for testing", dirCreated);
 
         try {
-            // The constructor throws a RuntimeException
             RuntimeException exception = assertThrows(RuntimeException.class, () -> new FailedLogin());
             assertTrue(exception.getMessage().contains("Unable to load accounts"));
         } finally {
-            // Clean up: delete the directory.
             if (dir.exists()) {
                 dir.delete();
             }
         }
     }
 
-    // Helper method to access the private MAX_ALLOWED_ATTEMPTS field via reflection.
+
     private int getMaxAllowedAttempts() throws Exception {
         Field field = FailedLogin.class.getDeclaredField("MAX_ALLOWED_ATTEMPTS");
         field.setAccessible(true);
         return (int) field.get(null);
     }
 
-    // Helper method to set the lock expiry time for a specific user.
+
     private void setLockExpiryTime(String username, long expiryTime) throws Exception {
         Field lockedAccountsField = FailedLogin.class.getDeclaredField("lockedAccounts");
         lockedAccountsField.setAccessible(true);
