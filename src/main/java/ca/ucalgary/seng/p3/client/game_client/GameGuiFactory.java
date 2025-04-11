@@ -6,10 +6,10 @@
 //public class GameGuiFactory {
 //    public static GameController<?> createGUI(String gameType, boolean playerOneLocal, ClientNetworkManager network) {
 //        return switch (gameType.toLowerCase()) {
-//            case "chess" -> new ChessController();
-//            case "connect4" -> new Connect4Controller();
-//            case "tictactoe" -> new TicTacToeController();
-//            case "go" -> new GoController();
+//            case "chess" -> new ChessController(playerOneLocal, network);
+//            case "connect4" -> new Connect4Controller(playerOneLocal, network);
+//            case "tictactoe" -> new TicTacToeController(playerOneLocal, network);
+//            case "go" -> new GoController(playerOneLocal, network);
 //            default -> throw new IllegalArgumentException("Unknown game type: " + gameType);
 //        };
 //    }

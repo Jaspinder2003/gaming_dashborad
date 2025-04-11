@@ -1,12 +1,10 @@
 package ca.ucalgary.seng.p3.client.game_client;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
-import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.gamelogic.*;
-import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.JSONException;
 import java.io.IOException;
-import java.util.Scanner;
 
 public class GameClient {
     private final ClientNetworkManager network;
@@ -84,12 +82,8 @@ public class GameClient {
             //Extra info for the server.
             finalStats.put("winner", game.getWinner());
 
-            //Add turns of the local Player.
-            if (playerOneLocal) {
-                finalStats.put("playerOneTurns", game.getPlayerOneTurns());
-            } else {
-                finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
-            }
+            finalStats.put("playerOneTurns", game.getPlayerOneTurns());
+            finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
             finalStats.put("gameType", gameType);
             network.sendMessage(finalStats);
             System.out.println("Game over. Final stats sent: " + finalStats.toString());
@@ -114,9 +108,10 @@ public class GameClient {
             } catch (JSONException e) {
                 // handle invalid value type
             }
-            // remotePlayer = GameGuiFactory.createGUI(gameType, playerOneLocal, network).getRemotePlayer();
-            // game = remotePlayer.getGame();
 
+            // game = GuiFactory.createGUI(gameType, playerOneLocal, network).getGame();
+            if (playerOneLocal) remotePlayer = game.getPlayerTwo();
+            else remotePlayer = game.getPlayerOne();
             System.out.println("Game started");
         } else if (type.equals("GAME_UPDATE")) {
             remotePlayer.updateGame(message.getJSONObject("move"));
