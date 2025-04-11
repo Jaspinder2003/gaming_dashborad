@@ -13,9 +13,4 @@ module ca.ucalgary.seng.p3.client{
     exports ca.ucalgary.seng.p3.client.gamelogic;
     opens ca.ucalgary.seng.p3.client.gamelogic to javafx.fxml;
     exports ca.ucalgary.seng.p3.client.game_to_gui_commands.chess to javafx.fxml;
-    exports ca.ucalgary.seng.p3.client.game_to_gui_commands.connect4 to javafx.fxml;
-    exports ca.ucalgary.seng.p3.client.game_to_gui_commands.go to javafx.fxml;
-    exports ca.ucalgary.seng.p3.client.game_to_gui_commands.tictactoe to javafx.fxml;
-    exports ca.ucalgary.seng.p3.client.game_client;
-    opens ca.ucalgary.seng.p3.client.game_client to javafx.fxml;
 }
