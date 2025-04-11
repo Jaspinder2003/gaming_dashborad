@@ -12,6 +12,8 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
@@ -321,5 +323,60 @@
             <Label fx:id="timer" prefWidth="98.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 10 20; -fx-font-size: 14;" text="10:00" textAlignment="CENTER" BorderPane.alignment="CENTER" />
          </right>
       </BorderPane>
+      <Pane fx:id="promotionVisability" layoutX="250.0" layoutY="75.0" prefHeight="400.0" prefWidth="400.0" style="-fx-background-color: #e0e0e0; -fx-padding: 20; -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #999; -fx-border-width: 1;">
+         <children>
+            <ImageView fx:id="promotePawnPic" fitHeight="100.0" fitWidth="100.0" layoutX="150.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+            <Label layoutX="108.0" layoutY="114.0" text="Pawn Promotion">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <Label layoutX="125.0" layoutY="150.0" text="choose one to promote into" />
+            <HBox layoutX="22.0" layoutY="199.0" prefHeight="137.0" prefWidth="355.0">
+               <children>
+                  <Pane prefHeight="82.0" prefWidth="94.0">
+                     <children>
+                        <Button fx:id="promoteCastle" layoutY="105.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="94.0" style="-fx-padding: 8 16; -fx-border-color: #999; -fx-background-color: #e0e0e0;" text="Castle">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Button>
+                        <ImageView fx:id="promoteCastlePic" fitHeight="93.0" fitWidth="94.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="82.0" prefWidth="94.0">
+                     <children>
+                        <Button fx:id="promoteKnight" layoutY="105.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="94.0" style="-fx-padding: 8 16; -fx-border-color: #999; -fx-background-color: #e0e0e0;" text="Knight">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Button>
+                        <ImageView fx:id="promoteKnightPic" fitHeight="93.0" fitWidth="94.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="82.0" prefWidth="94.0">
+                     <children>
+                        <Button fx:id="promoteBishop" layoutY="105.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="94.0" style="-fx-padding: 8 16; -fx-border-color: #999; -fx-background-color: #e0e0e0;" text="Bishop">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Button>
+                        <ImageView fx:id="promoteBishopPic" fitHeight="93.0" fitWidth="94.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="82.0" prefWidth="94.0">
+                     <children>
+                        <Button fx:id="promoteQueen" layoutY="105.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="94.0" style="-fx-padding: 8 16; -fx-border-color: #999; -fx-background-color: #e0e0e0;" text="Queen">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Button>
+                        <ImageView fx:id="promoteQueenPic" fitHeight="93.0" fitWidth="94.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+               </children>
+            </HBox>
+         </children>
+      </Pane>
    </children>
 </AnchorPane>
