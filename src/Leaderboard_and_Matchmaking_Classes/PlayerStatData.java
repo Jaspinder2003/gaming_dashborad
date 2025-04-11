@@ -1,6 +1,8 @@
 package Leaderboard_and_Matchmaking_Classes;
 
 import java.util.*;
+import Leaderboard_and_Matchmaking_Classes.MatchData;
+import Leaderboard_and_Matchmaking_Classes.GameStats;
 
 public class PlayerStatData {
 

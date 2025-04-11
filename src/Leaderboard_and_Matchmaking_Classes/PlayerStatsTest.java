@@ -1,9 +1,13 @@
 package Leaderboard_and_Matchmaking_Classes;
 
-import org.junit.Test;
+import org.junit.*;
+import static org.junit.Assert.*;
 import java.util.ArrayList;
 import java.util.HashMap;
-import static org.junit.Assert.*;
+import java.io.*;
+import Leaderboard_and_Matchmaking_Classes.PlayerStats;
+import Leaderboard_and_Matchmaking_Classes.PlayerStatData;
+import Leaderboard_and_Matchmaking_Classes.DatabaseStub;
 
 public class PlayerStatsTest {
 
@@ -11,7 +15,7 @@ public class PlayerStatsTest {
 
     // Makes a file to use as the database that PlayerStats draws from
     @Before
-    public void createFile() throws IOException {
+    public void setUp() throws IOException {
         try (BufferedWriter stats = new BufferedWriter(new FileWriter(STATS_FILE))) {
             stats.write("player1,5,5,300,40,1,1,200,50,1,1,200,50,1,1,200,50\n");
             stats.write("player2,10,6,600,18,1,1,200,50,1,1,200,50,1,1,200,50\n");
@@ -22,14 +26,14 @@ public class PlayerStatsTest {
 
     // Delete the file after testing
     @After
-    public void deleteFile() {
+    public void tearDown() {
         new File(STATS_FILE).delete();
     }
 
     // Chess stats were assigned to 2 players.
     // They play, player 2 wins and the minimum rank change is given to both
     @Test
-    public void playerRankTest throws IOException {
+    public void playerRankTest() throws IOException {
 
         PlayerStats.updatePlayerStats("player1", "player2", false, "chess", 30);
 
