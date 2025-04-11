@@ -7,7 +7,7 @@ import ca.ucalgary.seng.p3.client.games.GameInterface;
  * logic for Tic Tac Toe: encoding local moves, decoding received moves, and
  * applying them to the actual game instance.
  */
-public class GameLogicBridge implements GameInterface {
+public class TicTacToeGame implements GameInterface {
 
     private final GameRunnerGui gui;     // Game logic owner
     private Integer pendingMoveSpace;    // Most recently received move
@@ -16,7 +16,7 @@ public class GameLogicBridge implements GameInterface {
 
     private final String localMarker;
 
-    public GameLogicBridge(String localMarker) {
+    public TicTacToeGame(String localMarker) {
         this.localMarker = localMarker;
         this.gui = new GameRunnerGui(localMarker);
     }
