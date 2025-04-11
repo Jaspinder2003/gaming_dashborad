@@ -6,5 +6,5 @@ import ca.ucalgary.seng.p3.client.games.GameInterface;
 public interface GameController<T> {
     GameInterface getGame();
 
-    void updateGUI(T guiUpdateInfo);    // rename to showMove(T showMoveCommand)?
+    void updateGUI();    // rename to showMove(T showMoveCommand)?
 }
