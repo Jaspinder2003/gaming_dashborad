@@ -1,6 +1,7 @@
-package ca.ucalgary.seng.p3.server.Leaderboard_and_Matchmaking_Classes;
+package server.Leaderboard_and_Matchmaking_Classes;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 public class PlayerStatData {
 

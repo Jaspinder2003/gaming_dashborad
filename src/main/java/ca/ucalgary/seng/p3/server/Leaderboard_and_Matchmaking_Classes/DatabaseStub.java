@@ -1,7 +1,10 @@
-package ca.ucalgary.seng.p3.server.Leaderboard_and_Matchmaking_Classes;
+package server.Leaderboard_and_Matchmaking_Classes;
+
 import java.io.*;
-import java.util.*;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * This class is a stub for the database.
