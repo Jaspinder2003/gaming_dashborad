@@ -1,50 +1,71 @@
 package ca.ucalgary.seng.p3.client.games.tictactoe;
 
+
+
+import ca.ucalgary.seng.p3.client.games.GameInterface;
+import ca.ucalgary.seng.p3.client.games.GeneralPlayer;
+
 import java.util.List;
 
 /**
- * GameRunnerGui serves as the GUI-compatible engine controller for Tic Tac Toe.
- * It replicates the responsibilities of the CLI-based GameRunner class but is
- * event-driven and designed to work with JavaFX button clicks.
- *
- * It holds the Game instance, handles board state updates, and provides
- * methods for the GUI to call when making moves or querying game status.
+ * GameRunnerGui runs the real game and implements GameInterface to work
+ * directly with the multiplayer client system.
  */
-public class GameRunnerGui {
+public class GameRunnerGui implements GameInterface {
+
     private final Game game;
     private final InputGui input;
     private final String localMarker;
+    private final GeneralPlayer playerOne;
+    private final GeneralPlayer playerTwo;
 
-    /**
-     * Initializes a new 3x3 Tic Tac Toe game for the GUI, with the player’s assigned marker.
-     *
-     * @param localMarker The marker ("x" or "o") assigned to this GUI client
-     */
+    private int playerOneTurns = 0;
+    private int playerTwoTurns = 0;
+    private int winner = 0;
+
     public GameRunnerGui(String localMarker) {
         this.localMarker = localMarker;
+        this.input = new InputGui();
         Board board = new Board(3);
-        this.input = new InputGui(); // GUI-driven input handler
 
-        Player player1, player2;
-        if (localMarker.equals("x")) {
-            player1 = new HumanPlayer(input, "x");
-            player2 = new HumanPlayer(input, "o");
-        } else {
-            player1 = new HumanPlayer(input, "o");
-            player2 = new HumanPlayer(input, "x");
-        }
+        PlayerVsPlayer assigner = new PlayerVsPlayer();
+        Player[] players = assigner.createPlayers(input, localMarker);
 
-        // Create the game using selected board and players
-        this.game = new Game(board, player1, player2);
+        this.playerOne = new PlayerProxy(players[0], "x", 1);
+        this.playerTwo = new PlayerProxy(players[1], "o", 2);
+
+        this.game = new Game(board, players[0], players[1]);
     }
 
-    /**
-     * Called when the player clicks a space on the board.
-     * Registers the selected move, then executes the turn through the game engine.
-     *
-     * @param space The space number clicked (1 to 9 for 3x3 board)
-     * @return true if the move was valid and accepted, false otherwise
-     */
+    // ==== GameInterface methods ====
+
+    @Override
+    public GeneralPlayer getPlayerOne() {
+        return playerOne;
+    }
+
+    @Override
+    public GeneralPlayer getPlayerTwo() {
+        return playerTwo;
+    }
+
+    @Override
+    public int getWinner() {
+        return winner;
+    }
+
+    @Override
+    public int getPlayerOneTurns() {
+        return playerOneTurns;
+    }
+
+    @Override
+    public int getPlayerTwoTurns() {
+        return playerTwoTurns;
+    }
+
+    // ==== Local Gameplay Methods ====
+
     public boolean makeMove(int space) {
         if (game.board.isMoveAllowed(space)) {
             input.setSelectedMove(space);
@@ -54,12 +75,6 @@ public class GameRunnerGui {
         return false;
     }
 
-    /**
-     * Returns the current board state as a 2D array of strings.
-     * Used by the GUI to render the board with current values.
-     *
-     * @return 2D array representing the board (e.g., [["x", "o", "3"], ...])
-     */
     public String[][] getBoard() {
         List<String> flat = game.board.getSpaces();
         int size = (int) Math.sqrt(flat.size());
@@ -70,32 +85,63 @@ public class GameRunnerGui {
         return grid;
     }
 
-    /**
-     * Returns the marker ("x" or "o") of the current player.
-     * Can be used by the GUI to update turn labels.
-     *
-     * @return The marker of the current player
-     */
     public String getCurrentPlayerMarker() {
         return game.getCurrentPlayer1().getMarker();
     }
 
-    /**
-     * Checks if the game is over either by win or draw.
-     *
-     * @return true if the game has ended, false otherwise
-     */
     public boolean isGameOver() {
         return game.isGameOver();
     }
 
-    /**
-     * Gets the winner’s marker if the game was won.
-     * Returns null if the game ended in a draw.
-     *
-     * @return "x", "o", or null
-     */
     public String getWinnerMarker() {
-        return game.getWinner() !=null ? game.getWinner().getMarker() : null;
+        return game.getWinner() != null ? game.getWinner().getMarker() : null;
+    }
+
+    // ==== Inner Class: Player Proxy ====
+
+    private class PlayerProxy implements GeneralPlayer {
+        private final Player internal;
+        private final String marker;
+        private final int playerNumber;
+        private GameController<?> gui;
+        private ClientNetworkManager network;
+
+        public PlayerProxy(Player internal, String marker, int playerNumber) {
+            this.internal = internal;
+            this.marker = marker;
+            this.playerNumber = playerNumber;
+        }
+
+        @Override
+        public void setNetwork(ClientNetworkManager network) {
+            this.network = network;
+        }
+
+        @Override
+        public void setGUI(GameController<?> gui) {
+            this.gui = gui;
+        }
+
+        @Override
+        public boolean updateGame(JSONObject move) {
+            int row = move.getInt("row");
+            int col = move.getInt("col");
+            int space = row * 3 + col + 1;
+
+            boolean applied = makeMove(space);
+            if (applied) {
+                if (playerNumber == 1) playerOneTurns++;
+                if (playerNumber == 2) playerTwoTurns++;
+
+                if (isGameOver()) {
+                    String win = getWinnerMarker();
+                    winner = (win == null) ? 0 : win.equals("x") ? 1 : 2;
+                }
+
+                if (gui != null) gui.updateGUI(getBoard());
+                return isGameOver();
+            }
+            return false;
+        }
     }
 }

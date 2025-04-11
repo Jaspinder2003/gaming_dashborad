@@ -1,20 +1,18 @@
 package ca.ucalgary.seng.p3.client.games.tictactoe;
 
-public class PlayerVsPlayer implements GameType{
-    private final Input input;
-    public PlayerVsPlayer(Input input) {
-        this.input = input;
-    }
 
-    @Override
-    public Game execute(Board board) {
-        Player player1 = new HumanPlayer(input, "x");
-        Player player2 = new HumanPlayer(input, "o");
-        return new Game(board, player1, player2);
-    }
+public class PlayerVsPlayer {
 
-    @Override
-    public String title() {
-        return "Player Vs Player";
+    public Player[] createPlayers(Input input, String localMarker) {
+        Player[] players = new Player[2];
+        if (localMarker.equals("x")) {
+            players[0] = new HumanPlayer(input, "x"); // Player 1
+            players[1] = new HumanPlayer(input, "o"); // Player 2
+        } else {
+            players[0] = new HumanPlayer(input, "o"); // Player 1
+            players[1] = new HumanPlayer(input, "x"); // Player 2
+        }
+        return players;
     }
 }
+
