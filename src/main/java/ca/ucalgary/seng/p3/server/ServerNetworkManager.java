@@ -19,6 +19,7 @@ public class ServerNetworkManager {
 
         System.out.println("Server started on port " + port);
 
+        // Accept incoming connections on a dedicated thread.
         new Thread(() -> {
             while (isRunning) {
                 try {
@@ -34,8 +35,7 @@ public class ServerNetworkManager {
     }
 
     private void handleClient(Socket clientSocket, Consumer<JSONObject> messageHandler) {
-        try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-             PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)) {
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()))) {
             String inputLine;
             while ((inputLine = in.readLine()) != null) {
                 JSONObject message = new JSONObject(inputLine);
@@ -45,7 +45,7 @@ public class ServerNetworkManager {
                 messageHandler.accept(wrapper);
             }
         } catch (IOException e) {
-            System.err.println("Client handling error: " + e.getMessage());
+            System.err.println("Client handling error (" + clientSocket.getRemoteSocketAddress() + "): " + e.getMessage());
         } finally {
             try {
                 clientSocket.close();
@@ -58,10 +58,12 @@ public class ServerNetworkManager {
     public void stop() {
         isRunning = false;
         try {
-            if (serverSocket != null)
+            if (serverSocket != null) {
                 serverSocket.close();
-            if (clientHandlerPool != null)
+            }
+            if (clientHandlerPool != null) {
                 clientHandlerPool.shutdown();
+            }
             System.out.println("Server stopped.");
         } catch (IOException e) {
             System.err.println("Error stopping server: " + e.getMessage());
