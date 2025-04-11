@@ -1,3 +1,5 @@
+package ca.ucalgary.seng.p3.server.gamelogic.go;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
