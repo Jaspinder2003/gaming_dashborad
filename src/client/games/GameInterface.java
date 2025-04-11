@@ -1,7 +1,5 @@
 package client.games;
 
-import org.json.JSONObject;
-
 public interface GameInterface {
 
     GeneralPlayer getPlayerOne();

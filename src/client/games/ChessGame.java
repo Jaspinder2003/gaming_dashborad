@@ -3,7 +3,7 @@ package client.games;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class ChessGame implements GameInterface {
+public class ChessGame {
     private JSONObject gameState;
     private int playerOneTurns = 0;
     private int playerTwoTurns = 0;
@@ -19,7 +19,7 @@ public class ChessGame implements GameInterface {
      * Updates the game state with the given move.
      * If the move contains "final": true, the game is over.
      */
-    @Override
+    // @Override
     public boolean updateGame(JSONObject move) {
         // Clear previous moves and store only this move.
         JSONArray moves = new JSONArray();
@@ -40,19 +40,19 @@ public class ChessGame implements GameInterface {
         return move.optBoolean("final", false);
     }
 
-    @Override
+    // @Override
     public String getWinner() {
         // Dummy logic: for demonstration, return the player with more turns.
         // Replace with your actual game-winning logic.
         return playerOneTurns > playerTwoTurns ? "White" : "Black";
     }
 
-    @Override
+    // @Override
     public int getPlayerOneTurns() {
         return playerOneTurns;
     }
 
-    @Override
+    // @Override
     public int getPlayerTwoTurns() {
         return playerTwoTurns;
     }
