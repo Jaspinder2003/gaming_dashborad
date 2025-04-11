@@ -38,12 +38,12 @@ public class MatchManager {
         JSONObject matchMessage1 = new JSONObject();
         matchMessage1.put("type", "MATCH_FOUND");
         matchMessage1.put("opponent", username2);
-        matchMessage1.put("playerNum", 1);
+        matchMessage1.put("playerOneLocal", true);
 
         JSONObject matchMessage2 = new JSONObject();
         matchMessage2.put("type", "MATCH_FOUND");
         matchMessage2.put("opponent", username1);
-        matchMessage2.put("playerNum", 2);
+        matchMessage2.put("playerOneLocal", false);
 
         try {
             Socket socket1 = getSocket(username1);
