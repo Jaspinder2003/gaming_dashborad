@@ -1,4 +1,4 @@
-package ca.ucalgary.seng.p3.server.gamelogic.tictactoe;
+package ca.ucalgary.seng.p3.client.gamelogic.tictactoe;
 
 import java.util.Arrays;
 import java.util.List;

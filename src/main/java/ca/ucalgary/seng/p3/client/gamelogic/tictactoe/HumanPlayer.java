@@ -1,4 +1,4 @@
-package ca.ucalgary.seng.p3.server.gamelogic.tictactoe;
+package ca.ucalgary.seng.p3.client.gamelogic.tictactoe;
 
 public class HumanPlayer implements Player {
     private final Input input;

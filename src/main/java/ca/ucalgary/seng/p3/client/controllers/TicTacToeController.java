@@ -1,6 +1,6 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
-import ca.ucalgary.seng.p3.server.gamelogic.tictactoe.GameRunnerGui;
+import ca.ucalgary.seng.p3.client.gamelogic.tictactoe.GameRunnerGui;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

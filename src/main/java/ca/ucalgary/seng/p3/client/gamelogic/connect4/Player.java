@@ -1,4 +1,4 @@
-package ca.ucalgary.seng.p3.server.gamelogic.connect4;
+package ca.ucalgary.seng.p3.client.gamelogic.connect4;
 
 /* Player class is used to represent  individual players playing the game.
 *  Keeps track of player stats such as name, selected symbol, number of discs placed and

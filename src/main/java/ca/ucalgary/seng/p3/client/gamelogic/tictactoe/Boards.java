@@ -1,4 +1,4 @@
-package ca.ucalgary.seng.p3.server.gamelogic.tictactoe;
+package ca.ucalgary.seng.p3.client.gamelogic.tictactoe;
 
 public interface Boards extends Menu{
     Boards execute();
