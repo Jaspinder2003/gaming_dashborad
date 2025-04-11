@@ -3,7 +3,7 @@ package client.games;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class ChessGame {
+public class ChessGame implements GameInterface{
     private JSONObject gameState;
     private int playerOneTurns = 0;
     private int playerTwoTurns = 0;

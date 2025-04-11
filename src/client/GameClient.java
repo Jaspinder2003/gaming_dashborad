@@ -3,6 +3,7 @@ package client;
 import client.games.GameFactory;
 import client.games.GameInterface;
 import client.games.GeneralPlayer;
+import client.gui.GuiFactory;
 import org.json.JSONObject;
 import java.io.IOException;
 import java.util.Scanner;
@@ -11,6 +12,7 @@ public class GameClient {
     private final ClientNetworkManager network;
     private final Scanner scanner;
     private GameInterface game;
+    private int localPlayerNum;
     private GeneralPlayer localPlayer;
     private String username;
     private String gameType;
@@ -123,6 +125,18 @@ public class GameClient {
             String opponent = message.optString("opponent", "Unknown");
             System.out.println("Match found! Your opponent is: " + opponent);
             matchFound = true;
+
+            game = GameFactory.createGame(gameType);
+            if (message.optInt("playerNum") == 1) {
+                localPlayerNum = 1;
+                localPlayer = game.getPlayerOne();
+            }
+            else {
+                localPlayerNum = 2;
+                localPlayer = game.getPlayerTwo();
+            }
+            localPlayer.setNetwork(network);
+            localPlayer.setGUI(GuiFactory.createGUI(gameType, localPlayer));
         } else if (type.equals("GAME_UPDATE")) {
             boolean gameOver = localPlayer.updateGame(message);
             if (gameOver) {
