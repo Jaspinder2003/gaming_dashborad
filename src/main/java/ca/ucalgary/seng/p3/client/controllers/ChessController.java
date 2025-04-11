@@ -434,57 +434,82 @@ public class ChessController {
         boolean pawnP1Side = button_Position.contains("Button_7");
         
         // toggle visibility
+        // Player 1 black pawn promotion
         if (!promotionVisability.isVisible()) {
             if (pawnName.equals("pawn1") && pawnP2Side) {
+                // Set images
+                ImageView pawn = new ImageView("Game Assets/Chess Pawn Selected.png");
+                ImageView castle = new ImageView("Game Assets/Chess Castle.png");
+                ImageView knight = new ImageView("Game Assets/Chess Horse.png");
+                ImageView bishop = new ImageView("Game Assets/Chess Bishop.png");
+                ImageView queen = new ImageView("Game Assets/Chess Queen.png");
+
+                // Toggle Promote screen Visibility
                 promotionVisability.setVisible(true);
+                promotePawnPic.setImage(pawn.getImage());
+                promoteCastlePic.setImage(castle.getImage());
+                promoteKnightPic.setImage(knight.getImage());
+                promoteBishopPic.setImage(bishop.getImage());
+                promoteQueenPic.setImage(queen.getImage());
+
+                //Upon promotion set an action for every button
                 promoteCastle.setOnAction(actionEvent -> {
                     tile.setUserData("castle1");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Castle.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(castle);
                     promotionVisability.setVisible(false);
                 });
                 promoteKnight.setOnAction(actionEvent -> {
                     tile.setUserData("knight1");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Horse.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(knight);
                     promotionVisability.setVisible(false);
                 });
                 promoteBishop.setOnAction(actionEvent -> {
                     tile.setUserData("bishop1");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Bishop.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(bishop);
                     promotionVisability.setVisible(false);
                 });
                 promoteQueen.setOnAction(actionEvent -> {
                     tile.setUserData("queen1");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Queen.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(queen);
                     promotionVisability.setVisible(false);
                 });
+
+                // Player 2 white pawn promotion
             } else if (pawnName.equals("pawn2") && pawnP1Side) {
+                // Set images
+                ImageView pawn = new ImageView("Game Assets/Chess Pawn 2 Selected.png");
+                ImageView castle = new ImageView("Game Assets/Chess Castle 2.png");
+                ImageView knight = new ImageView("Game Assets/Chess Horse 2.png");
+                ImageView bishop = new ImageView("Game Assets/Chess Bishop 2.png");
+                ImageView queen = new ImageView("Game Assets/Chess Queen 2.png");
+
+                // Toggle Promote screen Visibility
                 promotionVisability.setVisible(true);
+                promotePawnPic.setImage(pawn.getImage());
+                promoteCastlePic.setImage(castle.getImage());
+                promoteKnightPic.setImage(knight.getImage());
+                promoteBishopPic.setImage(bishop.getImage());
+                promoteQueenPic.setImage(queen.getImage());
+
+                //Upon promotion set an action for every button
                 promoteCastle.setOnAction(actionEvent -> {
                     tile.setUserData("castle2");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Castle 2.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(castle);
                     promotionVisability.setVisible(false);
                 });
                 promoteKnight.setOnAction(actionEvent -> {
                     tile.setUserData("knight2");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Horse 2.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(knight);
                     promotionVisability.setVisible(false);
                 });
                 promoteBishop.setOnAction(actionEvent -> {
                     tile.setUserData("bishop2");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Bishop 2.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(bishop);
                     promotionVisability.setVisible(false);
                 });
                 promoteQueen.setOnAction(actionEvent -> {
                     tile.setUserData("queen2");
-                    ImageView chessPiece = new ImageView("Game Assets/Chess Queen 2.png");
-                    tile.setGraphic(chessPiece);
+                    tile.setGraphic(queen);
                     promotionVisability.setVisible(false);
                 });
             }
