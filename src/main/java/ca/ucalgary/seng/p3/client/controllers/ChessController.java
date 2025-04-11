@@ -1,8 +1,10 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
+import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
+import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessGame;
+import ca.ucalgary.seng.p3.client.gamelogic.chess.Player;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Background;
@@ -10,109 +12,81 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.Node;
-import ca.ucalgary.seng.p3.client.gamelogic.*;
-
-import java.util.HashMap;
 import java.util.Timer;
 
 public class ChessController {
+
     @FXML
     private Label pawnsTaken2;
-
     @FXML
     private Label pawnsTaken1;
-
     @FXML
     private Label castlesTaken2;
-
     @FXML
     private Label castlesTaken1;
-
     @FXML
     private Label knightsTaken2;
-
     @FXML
     private Label knightsTaken1;
-
     @FXML
     private Label bishopsTaken2;
-
     @FXML
     private Label bishopsTaken1;
-
     @FXML
     private Label queensTaken2;
-
     @FXML
     private Label queensTaken1;
-
     @FXML
     private Label kingTaken2;
-
     @FXML
     private Label kingTaken1;
-
     @FXML
     private Button promoteCastle;
-
     @FXML
     private ImageView promoteCastlePic;
-
     @FXML
     private Button promoteKnight;
-
     @FXML
     private ImageView promoteKnightPic;
-
     @FXML
     private ImageView promotePawnPic;
-
     @FXML
     private Button promoteQueen;
-
     @FXML
     private ImageView promoteQueenPic;
-
     @FXML
     private Button promoteBishop;
-
     @FXML
     private ImageView promoteBishopPic;
-
     @FXML
     public GridPane board;
-
     @FXML
     private TextArea chat_Area;
-
     @FXML
     private Pane promotionVisability;
-
     @FXML
     private TextField chat_Type_Field;
-
     @FXML
     private Button exitButton1;
-
     @FXML
     private Label opponent_Name;
-
     @FXML
     private ImageView opponent_Profile_pic;
-
     @FXML
     private Button send_Button;
-
     @FXML
     private Label timer;
-
     @FXML
     private Label mPointAdv;
-
     @FXML
     private Label turnLabel;
 
-    String userName = LogInController.getCurrentUsername();
+    private boolean isLocalPlayerTurn = true;
+
+    private Player player1;
+    private Player player2;
+    private static final int ROWS = 8;
+    private static final int COLUMNS = 8;
 
     boolean turnIndicator = true;
 
@@ -145,16 +119,18 @@ public class ChessController {
         if (!turnIndicator) {
             turnIndicator = true;
             // Change this to the usernames
-            turnLabel.setText(userName + " TURN");
+            turnLabel.setText(player1 + " TURN");
         } else {
             turnIndicator = false;
-            turnLabel.setText("PLAYER 2 TURN");
+            turnLabel.setText(player2 + " TURN");
         }
     }
 
     private void startingBoard() {
-        turnLabel.setText(userName + " TURN");
-
+        ChessGame playBoard = new ChessGame();
+        player1 = new Player(playBoard, true); // Red for Player 1
+        player2 = new Player(playBoard, false); // Yellow for Player 2
+        turnLabel.setText(player1 + " TURN");
 
         // Initialize the board
         Boolean colourFlipper = true;
@@ -164,7 +140,8 @@ public class ChessController {
                 // Set all buttons with the same functions and put the starting pieces in their place
                 Button tile = new Button();
                 tile.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-                tile.setId("Button_" + row + "_" + col);
+                String tilePosition = findSquareName(row, col);
+                tile.setId(tilePosition);
 
                 // Flip the colour of the background to make a chess pattern
                 if (row % 2 == 0) {
@@ -547,13 +524,13 @@ public class ChessController {
         if (tile.equals("king1")) {
             Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
             gameEnd.setHeaderText("PLAYER 2 WON");
-            gameEnd.setContentText(userName + " lost, Challenge them and try again");
+            gameEnd.setContentText(player1 + " lost, Challenge them and try again");
             gameEnd.show();
             return true;
         }
         if (tile.equals("king2")) {
             Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
-            gameEnd.setHeaderText(userName + " WON");
+            gameEnd.setHeaderText(player1 + " WON");
             gameEnd.setContentText("Player 2 lost, Challenge them and try again");
             gameEnd.show();
             return true;
