@@ -16,7 +16,6 @@ public class MultifactorAuthenticationTest {
 
     @Before
     public void setUp() throws IOException {
-        // Backup existing accounts.csv
         File prodFile = new File(CSV_FILE);
         if (prodFile.exists()) {
             File backupFile = new File(BACKUP_FILE);
@@ -28,7 +27,6 @@ public class MultifactorAuthenticationTest {
             bw.write("user2,password2,user2@example.com");
             bw.newLine();
         }
-
         originalOut = System.out;
         outputCapture = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputCapture));
@@ -36,27 +34,22 @@ public class MultifactorAuthenticationTest {
 
     @After
     public void tearDown() throws IOException {
-        // Delete the test-specific accounts.csv.
         new File(CSV_FILE).delete();
-        // Restore the original accounts.csv from backup
         File backupFile = new File(BACKUP_FILE);
         if (backupFile.exists()) {
             Files.copy(backupFile.toPath(), new File(CSV_FILE).toPath(), StandardCopyOption.REPLACE_EXISTING);
             backupFile.delete();
         }
-        // Restore original System.out.
         System.setOut(originalOut);
     }
-
 
     private void resetOutputCapture() {
         outputCapture.reset();
     }
 
-
     private String waitForMFACode() throws Exception {
         long start = System.currentTimeMillis();
-        while (System.currentTimeMillis() - start < 2000) { // wait up to 2 seconds
+        while (System.currentTimeMillis() - start < 2000) {
             String out = outputCapture.toString();
             int index = out.indexOf("Your MFA code is:");
             if (index != -1) {
@@ -72,41 +65,51 @@ public class MultifactorAuthenticationTest {
         return null;
     }
 
-
     private boolean runMFAProcessWithDynamicInput(String username, List<String> inputs) throws Exception {
-        // Set up piped streams to simulate dynamic input.
-        PipedOutputStream pos = new PipedOutputStream();
-        PipedInputStream pis = new PipedInputStream(pos);
-        Scanner scanner = new Scanner(pis);
-
+        final PipedOutputStream pos = new PipedOutputStream();
+        final PipedInputStream pis = new PipedInputStream(pos, 1024);
+        final Scanner scanner = new Scanner(pis);
         final boolean[] resultHolder = new boolean[1];
+
         Thread mfaThread = new Thread(() -> {
             resultHolder[0] = MultifactorAuthentication.startMFAProcess(scanner, username);
         });
         mfaThread.start();
 
-        // Wait for the MFA process to generate and print the code.
-        String generatedCode = waitForMFACode();
-        // Provide each input with a small delay.
-        for (String input : inputs) {
-            if ("CORRECT".equals(input)) {
-                input = generatedCode;
+        Thread inputWriter = new Thread(() -> {
+            try {
+                for (String input : inputs) {
+                    if ("CORRECT".equals(input)) {
+                        String code = null;
+                        long start = System.currentTimeMillis();
+                        while (code == null && System.currentTimeMillis() - start < 2000) {
+                            code = waitForMFACode();
+                            Thread.sleep(50);
+                        }
+                        if (code != null) {
+                            input = code;
+                        }
+                    }
+                    pos.write((input + "\n").getBytes());
+                    pos.flush();
+                    Thread.sleep(100);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-            pos.write((input + "\n").getBytes());
-            pos.flush();
-            Thread.sleep(100);
-        }
-        mfaThread.join(3000); // Wait up to 3 seconds for the process to finish.
+        });
+        inputWriter.start();
+
+        mfaThread.join(3000);
+        inputWriter.join(3000);
         scanner.close();
         pos.close();
         pis.close();
         return resultHolder[0];
     }
 
-
     private String captureMFACodeForUser(String username) throws Exception {
         resetOutputCapture();
-        // Supply three dummy newlines.
         String dummyInput = "\n\n\n";
         Scanner scanner = new Scanner(new ByteArrayInputStream(dummyInput.getBytes()));
         MultifactorAuthentication.startMFAProcess(scanner, username);
