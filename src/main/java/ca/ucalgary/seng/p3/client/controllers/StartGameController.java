@@ -118,13 +118,13 @@ public class StartGameController {
 
         GameClient gameClient = new GameClient();
         // Set callback to be notified when a match is found.
-//        gameClient.setOnMatchFoundCallback(() -> {
-//            // Ensure UI updates occur on the JavaFX Application Thread.
-//            Platform.runLater(() -> {
-//                hideWaitingScreen();
-//                PageNavigator.navigateTo(targetPage);
-//            });
-//        });
+        gameClient.setOnMatchFoundCallback(() -> {
+            // Ensure UI updates occur on the JavaFX Application Thread.
+            Platform.runLater(() -> {
+                hideWaitingScreen();
+                PageNavigator.navigateTo(targetPage);
+            });
+        });
 
         // Run the GameClient in a background thread to avoid blocking the UI thread.
         Thread gameClientThread = new Thread(() -> {

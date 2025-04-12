@@ -45,7 +45,7 @@ public class GameClient {
             System.out.println("Match found! Starting game.");
 
             // Create a game instance and start the game loop.
-            //game = GameFactory.createGame(gameType);
+            game = GameFactory.createGame(gameType);
         } catch (IOException e) {
             System.err.println("Connection error: " + e.getMessage());
         } finally {
