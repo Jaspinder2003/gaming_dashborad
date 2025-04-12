@@ -1,6 +1,7 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 import ca.ucalgary.seng.p3.client.gamelogic.GameInterface;
+import ca.ucalgary.seng.p3.client.gamelogic.go.GoGamePlayer;
 
 import java.util.HashMap;
 
@@ -36,11 +37,11 @@ public class ChessGame implements GameInterface {
         activePlayer = players.whitePlayer;
     }
 
-    public ChessPlayer getPlayerOne() {
+    public GoGamePlayer getPlayerOne() {
         return players.whitePlayer;
     }
 
-    public ChessPlayer getPlayerTwo() {
+    public GoGamePlayer getPlayerTwo() {
         return players.blackPlayer;
     }
 

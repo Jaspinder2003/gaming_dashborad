@@ -23,7 +23,8 @@ public class Board {
     }
     //This method used to check if there are group of stones surrounded by enemy stones
     //If so, clear and replace them with eaten stones(occupied block but shown empty).
-    public void checkSurround() {
+    public List<int[]> checkSurround() {
+        List<int[]> totalCleared = new ArrayList<>();
         boolean[][] checked = new boolean[19][19];
         for (int i = 0; i < 19; i++) {
             for (int j = 0; j < 19; j++) {
@@ -31,12 +32,14 @@ public class Board {
                 if ((color == 1 || color == 2) && !checked[i][j]) {
                     boolean[][] visited = new boolean[19][19];
                     if (!hasLiberty(i, j, color, visited)) {
-                        clearGroup(i, j, color);
+                        List<int[]> eatenCoords = clearGroup(i, j, color);
+                        totalCleared.addAll(eatenCoords);
                         checked[i][j] = true;
                     }
                 }
             }
         }
+        return totalCleared;
     }
 
     private boolean isSurrounded(int x, int y, int color) {
@@ -62,17 +65,25 @@ public class Board {
     }
 
     //Clear the stones which got surrounded.
-    private void clearGroup(int x, int y, int color) {
+    private List<int[]> clearGroup(int x, int y, int color) {
+        List<int[]> cleared = new ArrayList<>();
+        clearGroupHelper(x, y, color, cleared);
+        return cleared;
+    }
+
+    private void clearGroupHelper(int x, int y, int color, List<int[]> cleared) {
         if (x < 0 || x >= 19 || y < 0 || y >= 19) return;
         if (matrix[x][y].getColor() != color) return;
 
         matrix[x][y] = (color == 1) ? black_eaten : white_eaten;
-        clearGroup(x+1, y, color);
-        clearGroup(x-1, y, color);
-        clearGroup(x, y+1, color);
-        clearGroup(x, y-1, color);
+        cleared.add(new int[]{x, y});
+
+        clearGroupHelper(x+1, y, color, cleared);
+        clearGroupHelper(x-1, y, color, cleared);
+        clearGroupHelper(x, y+1, color, cleared);
+        clearGroupHelper(x, y-1, color, cleared);
     }
-//This method is used to show all available position for a player to place stone.Implement it when designing GUI.
+    //This method is used to show all available position for a player to place stone.Implement it when designing GUI.
     public List<int[]> getAvailablePositions() {
         List<int[]> available = new ArrayList<>();
         for (int i = 0; i < 19; i++) {
@@ -178,15 +189,18 @@ public class Board {
                 hasLiberty(x, y-1, color, visited);
     }
 
-    public boolean placeStone(int x, int y, int color) {
+    public MoveResult placeStone(int x, int y, int color) {
+        int[] coord = new int[2];
+        coord[0] = x;
+        coord[1] = y;
         if (x < 0 || x >= 19 || y < 0 || y >= 19 || matrix[x][y].getColor() != 0) {
             System.out.println("Invalid move");
-            return false;
+            return new MoveResult(false, color, coord, new ArrayList<>());
         }
         matrix[x][y] = (color == 1) ? black : white;
-        checkSurround();
+        List<int[]> cleared = checkSurround();
         checkState();
-        return true;
+        return new MoveResult(true, color, coord, cleared);
     }
 
     public int surrender(int surrenderingTeam) {
@@ -209,4 +223,17 @@ public class Board {
         if (x < 0 || x >= 19 || y < 0 || y >= 19) return -1;
         return matrix[x][y].getColor();
     }
-} 
+
+    public static class MoveResult {
+        public boolean success;
+        public int color;
+        public int[] coord;
+        public List<int[]> cleared;
+        public MoveResult(boolean success, int color, int[] coord, List<int[]> cleared) {
+            this.success = success;
+            this.cleared = cleared;
+            this.color = color;
+            this.coord = coord;
+        }
+    }
+}

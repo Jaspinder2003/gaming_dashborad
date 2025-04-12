@@ -1,10 +1,12 @@
 package ca.ucalgary.seng.p3.client.gamelogic;
 
+import ca.ucalgary.seng.p3.client.gamelogic.go.GoGamePlayer;
+
 public interface GameInterface {
 
-    GeneralPlayer<?> getPlayerOne();
+    GoGamePlayer getPlayerOne();
 
-    GeneralPlayer<?> getPlayerTwo();
+    GoGamePlayer getPlayerTwo();
 
     /**
      * If there's a winner, returns winning player's number, otherwise returns 0.
