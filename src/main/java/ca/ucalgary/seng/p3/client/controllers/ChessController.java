@@ -1,5 +1,6 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
+import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
 import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessGame;
 import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessPlayer;
@@ -95,6 +96,10 @@ public class ChessController implements GameController {
 
     // Create a timer for the game
     private Timer time = new Timer();
+
+    public ChessController(boolean playerOneLocal, ClientNetworkManager network) {
+
+    }
 
     private static String findSquareName(int i, int j) {
         char[] fileList = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'};
@@ -517,6 +522,7 @@ public class ChessController implements GameController {
     private Boolean vaildMove(Button tile) {
         // Take the selected tile and calculate it proper movement
         // Implement it here
+        player1.enactClick("b6");
         if (!tile.getId().equals("A button with a valid move except without the not at the front")) {
             return true;
         }

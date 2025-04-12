@@ -115,7 +115,7 @@ public class ChessPlayer implements GeneralPlayer<ChessController> {
         throw new InvalidPromotionTypeException();
     }
 
-    protected GameToGuiCommand enactClick(String squareName) throws InvalidSquareNameException {
+    public GameToGuiCommand enactClick(String squareName) throws InvalidSquareNameException {
         clickedSquare = ChessGame.NAME_TO_SQUARE.get(squareName);
         if (clickedSquare == null) throw new InvalidSquareNameException();
         clickedPiece = game.boardLayout.get(clickedSquare);
