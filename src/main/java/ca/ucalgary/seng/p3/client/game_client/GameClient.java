@@ -1,7 +1,7 @@
 package ca.ucalgary.seng.p3.client.game_client;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
-import ca.ucalgary.seng.p3.client.gamelogic.*;
+import ca.ucalgary.seng.p3.client.games.*;
 import ca.ucalgary.seng.p3.client.games.GameInterface;
 import ca.ucalgary.seng.p3.client.games.GeneralPlayer;
 import org.json.JSONObject;
