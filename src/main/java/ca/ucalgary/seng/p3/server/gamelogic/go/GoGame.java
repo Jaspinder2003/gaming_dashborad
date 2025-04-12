@@ -13,47 +13,74 @@ public class GoGame implements GameInterface {
     private int playerOneTurns;
     private int playerTwoTurns;
 
+    /**
+     * Default constructor that initializes the Go board and two players.
+     * playerOne = black, playerTwo = white.
+     */
     public GoGame() {
         this.board = new Board();
         board.initialize(board);
-        this.playerOne = new GoGamePlayer(this, false);
-        this.playerTwo = new GoGamePlayer(this, true);
+        this.playerOne = new GoGamePlayer(this, false); // black
+        this.playerTwo = new GoGamePlayer(this, true);  // white
         playerOne.setOpponent(playerTwo);
         playerTwo.setOpponent(playerOne);
         this.playerOneTurns = 0;
         this.playerTwoTurns = 0;
     }
 
+    /**
+     * Returns the first (black) player.
+     */
     @Override
     public GeneralPlayer getPlayerOne() {
         return playerOne;
     }
 
+    /**
+     * Returns the second (white) player.
+     */
     @Override
     public GeneralPlayer getPlayerTwo() {
         return playerTwo;
     }
 
+    /**
+     * Checks if the game has a winner.
+     * 1 = black, 2 = white, 0 = no winner.
+     */
     @Override
     public int getWinner() {
-        // 1 = black wins, 2 = white wins, otherwise 0 = no winner
         return board.getState() == 1 ? 1 : board.getState() == 2 ? 2 : 0;
     }
 
+    /**
+     * Returns how many turns player one (black) has taken.
+     */
     @Override
     public int getPlayerOneTurns() {
         return playerOneTurns;
     }
 
+    /**
+     * Returns how many turns player two (white) has taken.
+     */
     @Override
     public int getPlayerTwoTurns() {
         return playerTwoTurns;
     }
 
+    /**
+     * Returns the Go board instance.
+     */
     public Board getBoard() {
         return board;
     }
 
+    /**
+     * Increments the turn counter for the player who made a move.
+     * If isWhite = true, increments white's turn count.
+     * Otherwise increments black's turn count.
+     */
     public void incrementTurns(boolean isWhite) {
         if (isWhite) {
             playerTwoTurns++;
@@ -62,23 +89,40 @@ public class GoGame implements GameInterface {
         }
     }
 
+    /**
+     * Sets the network connections for both players.
+     */
     public void setNetworkForPlayers(ClientNetworkManager net1, ClientNetworkManager net2) {
         playerOne.setNetwork(net1);
         playerTwo.setNetwork(net2);
     }
 
+    /**
+     * Sets the GUI controllers for both players.
+     */
     public void setGUIControllers(GameController<?> gui1, GameController<?> gui2) {
         playerOne.setGUI(gui1);
         playerTwo.setGUI(gui2);
-
     }
 
+    /**
+     * Reads a JSON object describing a move and tries to execute it.
+     * Example JSON: { "x": 3, "y": 4 }
+     * If successful, increments the turn count.
+     * @param move The JSON containing coordinates.
+     * @param isWhite Whether it's the white player's move.
+     * @return true if the move was successful, false otherwise.
+     */
     public boolean playMove(JSONObject move, boolean isWhite) {
-        boolean success = playMove(move, isWhite);
-        if (!success) {
-            System.out.println("Invalid place move");
+        int x = move.optInt("x", -1);
+        int y = move.optInt("y", -1);
+        if (x == -1 || y == -1) {
+            return false;
         }
-        int winner = getWinner();
-        return winner != 0;
+        Board.MoveResult result = board.placeStone(x, y, isWhite ? 2 : 1);
+        if (result.success) {
+            incrementTurns(isWhite);
+        }
+        return result.success;
     }
 }
