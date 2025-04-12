@@ -9,7 +9,7 @@ import java.io.IOException;
 public class GameClient {
     private final ClientNetworkManager network;
     private boolean playerOneLocal;
-    private GeneralPlayer remotePlayer;
+    private GeneralPlayer<?> remotePlayer;
     private GameInterface game;
     private String username;
     private String gameType;
@@ -97,7 +97,7 @@ public class GameClient {
      */
     private void handleServerMessage(JSONObject message) {
         String type = message.optString("type", "");
-        if (type.equals("MATCH_FOUND")) {            matchFound = true;
+        if (type.equals("MATCH_FOUND")) {
             matchFound = true;
             // Trigger callback if set.
             if (onMatchFoundCallback != null) {

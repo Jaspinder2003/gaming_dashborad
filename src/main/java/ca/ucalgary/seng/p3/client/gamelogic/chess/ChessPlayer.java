@@ -13,7 +13,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ChessPlayer implements GeneralPlayer {
+public class ChessPlayer implements GeneralPlayer<ChessController> {
     ChessGame game;
     ClientNetworkManager network;
     ChessController gui;
@@ -47,7 +47,7 @@ public class ChessPlayer implements GeneralPlayer {
     }
 
     @Override
-    public void setGUI(GameController<?> gui) {
+    public void setGUI(ChessController gui) {
         if (gui instanceof ChessController cc) this.gui = cc;
     }
 

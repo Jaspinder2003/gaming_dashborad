@@ -5,7 +5,6 @@ import ca.ucalgary.seng.p3.client.gamelogic.GameInterface;
 import java.util.HashMap;
 
 public class ChessGame implements GameInterface {
-    // public final ChessController gui;
     public static final Square[][] BOARD = new Square[8][8];
     public static final HashMap<String, Square> NAME_TO_SQUARE = new HashMap<>();
     public static final HashMap<Character, Class<? extends Piece>> SYMBOL_TO_PIECE = new HashMap<>();
