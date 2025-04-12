@@ -35,6 +35,7 @@ public class PlayerStats {
             player2stats.addLoss(gameType);
             player1stats.addMatch(player1, player2, "Win", gameType, turns);
             player2stats.addMatch(player2, player1, "Loss", gameType,turns);
+            DatabaseStub.saveNewStats(player1);
         } else {
             player1stats.addWin(gameType);
             player2stats.addLoss(gameType);
