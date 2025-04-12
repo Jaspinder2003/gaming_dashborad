@@ -2,13 +2,16 @@ package ca.ucalgary.seng.p3.client;
 
 import ca.ucalgary.seng.p3.client.games.GameFactory;
 import ca.ucalgary.seng.p3.client.games.GameInterface;
+import ca.ucalgary.seng.p3.client.games.GeneralPlayer;
+import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.IOException;
 import java.util.Scanner;
 
 public class GameClient {
     private final ClientNetworkManager network;
-    private final Scanner scanner;
+    private boolean playerOneLocal;
+    private GeneralPlayer remotePlayer;
     private GameInterface game;
     private String username;
     private String gameType;
@@ -17,21 +20,13 @@ public class GameClient {
 
     public GameClient() {
         this.network = new ClientNetworkManager();
-        this.scanner = new Scanner(System.in);
     }
 
-    public void start() {
+    public void start(String username, String gameType) {
         try {
             // Connect to the server.
             network.connect("localhost", 8080, this::handleServerMessage);
             System.out.println("Connected to server.");
-
-            // Prompt the user for a username and game type.
-            System.out.print("Enter your username: ");
-            username = scanner.nextLine().trim();
-
-            System.out.print("Enter game type (chess, connect4, tictactoe, go): ");
-            gameType = scanner.nextLine().trim();
 
             // Send a MATCH_REQUEST message.
             JSONObject matchRequest = new JSONObject();
@@ -52,8 +47,7 @@ public class GameClient {
             System.out.println("Match found! Starting game.");
 
             // Create a game instance and start the game loop.
-            game = GameFactory.createGame(gameType);
-            gameLoop();
+            //game = GameFactory.createGame(gameType);
         } catch (IOException e) {
             System.err.println("Connection error: " + e.getMessage());
         } finally {
@@ -61,49 +55,38 @@ public class GameClient {
         }
     }
 
-    private void gameLoop() {
-        while (true) {
-            System.out.println("\nCurrent Game State:");
-            System.out.println(game.getGameState().toString(2));
-
-            System.out.print("Enter your move (or 'quit' to exit): ");
-            String input = scanner.nextLine().trim();
-            if ("quit".equalsIgnoreCase(input)) {
-                break;
-            }
-
-            try {
-                JSONObject move = game.parseMove(input);
-                boolean gameOver = game.updateGame(move);
-
+    private void sendGameUpdate(JSONObject move, boolean isGameOver) {
+        try {
+            if (!isGameOver) {
                 JSONObject request = new JSONObject();
                 request.put("type", "GAME_UPDATE");
                 request.put("username", username);
                 request.put("move", move);
                 network.sendMessage(request);
                 System.out.println("Sent game update: " + request.toString());
-
-                if (gameOver) {
-                    sendFinalStats();
-                    break;
-                }
-            } catch (Exception e) {
-                System.out.println("Invalid move: " + e.getMessage());
+            } else {
+                sendFinalStats(move);
+                System.out.println("Game over");
             }
+
+        } catch (Exception e) {
+            System.out.println("Invalid move: " + e.getMessage());
         }
     }
 
-    private void sendFinalStats() {
+    private void sendFinalStats(JSONObject move) {
         try {
             JSONObject finalStats = new JSONObject();
-            finalStats.put("type", "GAME_UPDATE");  // Optionally, use a different type.
+            finalStats.put("type", "GAME_OVER");
             finalStats.put("username", username);
-            finalStats.put("finalStats", true);
+            finalStats.put("move", move);
+
+            //Extra info for the server.
             finalStats.put("winner", game.getWinner());
+
             finalStats.put("playerOneTurns", game.getPlayerOneTurns());
             finalStats.put("playerTwoTurns", game.getPlayerTwoTurns());
-            finalStats.put("gameType", game.getGameState().optString("gameType"));
-            finalStats.put("moves", game.getGameState().opt("moves"));
+            finalStats.put("gameType", gameType);
             network.sendMessage(finalStats);
             System.out.println("Game over. Final stats sent: " + finalStats.toString());
         } catch (IOException ex) {
@@ -116,23 +99,41 @@ public class GameClient {
      */
     private void handleServerMessage(JSONObject message) {
         String type = message.optString("type", "");
-        if (type.equals("MATCH_FOUND")) {
-            // Retrieve opponent info and alert the user.
+        if (type.equals("MATCH_FOUND")) {            matchFound = true;
+            matchFound = true;
+            // Trigger callback if set.
+            if (onMatchFoundCallback != null) {
+                onMatchFoundCallback.run();
+            }
+
+            // Retrieve opponent info and alert
+            // the user.
             String opponent = message.optString("opponent", "Unknown");
             System.out.println("Match found! Your opponent is: " + opponent);
-            matchFound = true;
-        } else if (type.equals("GAME_UPDATE")) {
-            boolean gameOver = game.updateGame(message);
-            if (gameOver) {
-                sendFinalStats();
+            try {
+                playerOneLocal = message.getBoolean("playerOneLocal");
+            } catch (JSONException e) {
+                // handle invalid value type
             }
+
+            // game = GuiFactory.createGUI(gameType, playerOneLocal, network).getGame();
+            if (playerOneLocal) remotePlayer = game.getPlayerTwo();
+            else remotePlayer = game.getPlayerOne();
+            System.out.println("Game started");
+        } else if (type.equals("GAME_UPDATE")) {
+            remotePlayer.updateGame(message.getJSONObject("move"));
             System.out.println("Received game update: " + message.toString());
+        } else if (type.equals("GAME_OVER")) {
+            remotePlayer.updateGame(message.getJSONObject("move"));
+            System.out.println("Received game update: " + message.toString() + "\nOpponent's game over!");
         } else {
             System.out.println("Received unknown message: " + message.toString());
         }
     }
 
-    public static void main(String[] args) {
-        new GameClient().start();
+    private Runnable onMatchFoundCallback;
+
+    public void setOnMatchFoundCallback(Runnable callback) {
+        this.onMatchFoundCallback = callback;
     }
 }
