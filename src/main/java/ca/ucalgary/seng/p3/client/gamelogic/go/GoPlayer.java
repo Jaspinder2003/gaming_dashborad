@@ -1,7 +1,6 @@
 package ca.ucalgary.seng.p3.client.gamelogic.go;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
-import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.controllers.GoController;
 import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import org.json.JSONObject;
@@ -9,7 +8,7 @@ import org.json.JSONObject;
 /** For testing GameClient code.
  * Not actual implementation
  */
-public class GoPlayer implements GeneralPlayer {
+public class GoPlayer implements GeneralPlayer<GoController> {
     GoGame game;
     ClientNetworkManager network;
     GoController gui;
@@ -18,8 +17,8 @@ public class GoPlayer implements GeneralPlayer {
         this.network = network;
     }
 
-    public void setGUI(GameController<?> gui) {
-        if (gui instanceof GoController gc) this.gui = gc;
+    public void setGUI(GoController gui) {
+        this.gui = gui;
     }
 
     public boolean updateGame(JSONObject update) {
