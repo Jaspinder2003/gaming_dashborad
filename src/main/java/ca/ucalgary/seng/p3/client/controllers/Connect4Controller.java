@@ -45,12 +45,12 @@ public class Connect4Controller {
     private void initialize() {
         gameBoard = new Connect4_Board();
         player1 = new Player(LogInController.getCurrentUsername(), "R"); // Red for Player 1
-        player2 = new Player("Player 2", "Y"); // Yellow for Player 2
+        player2 = new Player("student", "Y"); // Yellow for Player 2
         chatBox = new ChatBox(player1, player2);
 
         chatArea.setEditable(false);
         player1Name.setText(LogInController.getCurrentUsername());
-        player2Name.setText("PLAYER 2");
+        player2Name.setText("student");
         turns = 0;
         setupGameBoard();
         updateTurnIndicator();
@@ -93,11 +93,16 @@ public class Connect4Controller {
             if (currentPlayer.getName().equals(LogInController.getCurrentUsername())) {
                 showAlert(Alert.AlertType.INFORMATION, "Game Over", "Congratulations " + LogInController.getCurrentUsername() + "! You have won this game!");
                 //TODO: Connect to leaderboard
+//                player1.getName();
+//                player2.getName();
+                PlayerStats.updatePlayerStats(player1.getName(), player2.getName(), true, "connect4", turns);
                 disableBoard();
             }
             else{
                 showAlert(Alert.AlertType.INFORMATION, "Game Over", LogInController.getCurrentUsername()+ "! You have lost this game!");
                 //TODO: Connect to leaderboard
+                PlayerStats.updatePlayerStats(player2.getName(), player1.getName(), true, "connect4", turns);
+//                System.out.println(player1.getName(),player2.getName());
                 disableBoard();
             }
             return;

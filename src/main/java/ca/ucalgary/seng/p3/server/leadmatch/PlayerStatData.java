@@ -2,6 +2,7 @@ package ca.ucalgary.seng.p3.server.leadmatch;
 
 import java.util.*;
 
+
 public class PlayerStatData {
 
     private int overallGamesPlayed;
@@ -22,7 +23,7 @@ public class PlayerStatData {
                           Map<String, GameStats> gameStats, List<MatchData> matchHistory) {
         this.overallGamesPlayed = overallGamesPlayed;
         this.overallGamesWon = overallGamesWon;
-        this.setMatchWinRate();
+        setMatchWinRate();
         this.gameStats = gameStats;
         this.matchHistory = matchHistory;
     }
@@ -39,19 +40,19 @@ public class PlayerStatData {
         return overallWinRate;
     }
 
-    public GameStats getChessStats(String game) {
+    public GameStats getChessStats() {
         return gameStats.get("chess");
     }
 
-    public GameStats getGoStats(String game) {
+    public GameStats getGoStats() {
         return gameStats.get("go");
     }
 
-    public GameStats getConnect4Stats(String game) {
+    public GameStats getConnect4Stats() {
         return gameStats.get("connect4");
     }
 
-    public GameStats getTictactoeStats(String game) {
+    public GameStats getTictactoeStats() {
         return gameStats.get("tictactoe");
     }
 
