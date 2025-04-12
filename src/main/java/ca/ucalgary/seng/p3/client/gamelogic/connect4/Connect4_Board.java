@@ -1,4 +1,4 @@
-package ca.ucalgary.seng.p3.server.gamelogic.connect4;
+package ca.ucalgary.seng.p3.client.gamelogic.connect4;
 
 public class Connect4_Board {
     private final int ROWS = 6;

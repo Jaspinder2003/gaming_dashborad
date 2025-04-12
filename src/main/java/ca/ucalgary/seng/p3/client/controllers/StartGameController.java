@@ -1,5 +1,6 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
+//import ca.ucalgary.seng.p3.client.game_client.GameClient;
 import ca.ucalgary.seng.p3.client.game_client.GameClient;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
