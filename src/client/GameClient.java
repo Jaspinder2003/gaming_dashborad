@@ -13,7 +13,7 @@ public class GameClient {
     private final Scanner scanner;
     private GameInterface game;
     private int localPlayerNum;
-    private GeneralPlayer localPlayer;
+    private GeneralPlayer remotePlayer;
     private String username;
     private String gameType;
     // Flag to indicate whether a match has been made.
@@ -133,15 +133,19 @@ public class GameClient {
             game = GameFactory.createGame(gameType);
             localPlayerNum = message.optInt("playerNum");
 
-            if (localPlayerNum == 1) localPlayer = game.getPlayerOne();
-            else if (localPlayerNum == 2) localPlayer = game.getPlayerTwo();
-            // else handle invalid playerNum
+            if (localPlayerNum == 1) {
+                remotePlayer = game.getPlayerTwo();
+                game.getPlayerOne().setNetwork(network);
+            }
+            else if (localPlayerNum == 2) {
+                remotePlayer = game.getPlayerOne();
+                game.getPlayerTwo().setNetwork(network);
+            } // else handle invalid playerNum
 
-            localPlayer.setNetwork(network);
-            localPlayer.setGUI(GuiFactory.createGUI(gameType, localPlayer));
+            remotePlayer.setGUI(GuiFactory.createGUI(gameType, remotePlayer));
             System.out.println("Game started");
         } else if (type.equals("GAME_UPDATE")) {
-            boolean gameOver = localPlayer.updateGame(message);
+            boolean gameOver = remotePlayer.updateGame(message);
             if (gameOver) {
                 sendFinalStats();
             }
