@@ -190,14 +190,17 @@ public class Board {
     }
 
     public MoveResult placeStone(int x, int y, int color) {
+        int[] coord = new int[2];
+        coord[0] = x;
+        coord[1] = y;
         if (x < 0 || x >= 19 || y < 0 || y >= 19 || matrix[x][y].getColor() != 0) {
             System.out.println("Invalid move");
-            return new MoveResult(false, new ArrayList<>());
+            return new MoveResult(false, color, coord, new ArrayList<>());
         }
         matrix[x][y] = (color == 1) ? black : white;
         List<int[]> cleared = checkSurround();
         checkState();
-        return new MoveResult(true, cleared);
+        return new MoveResult(true, color, coord, cleared);
     }
 
     public int surrender(int surrenderingTeam) {
@@ -223,10 +226,14 @@ public class Board {
 
     public static class MoveResult {
         public boolean success;
+        public int color;
+        public int[] coord;
         public List<int[]> cleared;
-        public MoveResult(boolean success, List<int[]> cleared) {
+        public MoveResult(boolean success, int color, int[] coord, List<int[]> cleared) {
             this.success = success;
             this.cleared = cleared;
+            this.color = color;
+            this.coord = coord;
         }
     }
 }
