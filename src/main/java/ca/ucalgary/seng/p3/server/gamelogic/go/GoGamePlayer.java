@@ -87,5 +87,40 @@ public class GoGamePlayer implements GeneralPlayer {
         // game state becomes 3 (surrender)
         return true; // surrender ends the game
     }
+    public void updateMove(Board.MoveResult r) {
+        if (game != null) {
+            game.updateMove(r);
+        } else {
+            System.out.println("[GoGamePlayer.updateMove] color=" + r.color
+                    + ", placed stone at (" + r.coord[0] + "," + r.coord[1]
+                    + "), cleared=" + r.cleared.size() + " stones.");
+        }
+    }
+
+    public void updatePassTurn(int color) {
+        if (game != null) {
+            game.updatePassTurn(color);
+        } else {
+            System.out.println("[GoGamePlayer.updatePassTurn] Player color=" + color + " has passed.");
+        }
+    }
+
+    public void updateSurrender(int color) {
+        if (game != null) {
+            game.updateSurrender(color);
+        } else {
+            System.out.println("[GoGamePlayer.updateSurrender] Player color=" + color + " has surrendered.");
+        }
+    }
+
+    public void updateFinishGame(int color) {
+        if (game != null) {
+            game.updateFinishGame(color);
+        } else {
+            String winner = (color == 1) ? "Black" : "White";
+            System.out.println("[GoGamePlayer.updateFinishGame] Game finished, winner=" + winner);
+        }
+    }
+
 }
 

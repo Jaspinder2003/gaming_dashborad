@@ -6,6 +6,8 @@ import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.controllers.GameController;
 import org.json.JSONObject;
 
+import static ca.ucalgary.seng.p3.server.gamelogic.go.Board.*;
+
 public class GoGame implements GameInterface {
     private GoGamePlayer playerOne;
     private GoGamePlayer playerTwo;
@@ -119,7 +121,7 @@ public class GoGame implements GameInterface {
         if (x == -1 || y == -1) {
             return false;
         }
-        Board.MoveResult result = board.placeStone(x, y, isWhite ? 2 : 1);
+        MoveResult result = board.placeStone(x, y, isWhite ? 2 : 1);
         if (result.success) {
             incrementTurns(isWhite);
         }
@@ -131,7 +133,7 @@ public class GoGame implements GameInterface {
      * This method can be used to broadcast or log the move.
      * @param result The MoveResult containing success, color, coordinates, and captured stones.
      */
-    public void updateMove(Board.MoveResult result) {
+    public void updateMove(MoveResult result) {
         // TODO: implement how to propagate or store the move result.
         System.out.println("[updateMove] Player color=" + result.color
                 + ", placed stone at (" + result.coord[0] + "," + result.coord[1]
