@@ -15,7 +15,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.Node;
 import java.util.Timer;
 
-public class ChessController {
+public class ChessController implements GameController {
 
     @FXML
     private Label pawnsTaken2;
@@ -82,6 +82,7 @@ public class ChessController {
     @FXML
     private Label turnLabel;
 
+    ChessGame game;
     ChessPlayer player1;
     ChessPlayer player2;
     private static final int ROWS = 8;
@@ -111,6 +112,10 @@ public class ChessController {
 
 //        opponent_Name.setText("PLAYER 2");
         timer.setText("10:00");
+    }
+
+    public ChessGame getGame() {
+        return game;
     }
 
     // Tracks who turn it is

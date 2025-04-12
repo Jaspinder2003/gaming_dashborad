@@ -2,7 +2,6 @@ package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.controllers.ChessController;
-import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
 import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import org.json.JSONObject;
@@ -48,7 +47,7 @@ public class ChessPlayer implements GeneralPlayer<ChessController> {
 
     @Override
     public void setGUI(ChessController gui) {
-        if (gui instanceof ChessController cc) this.gui = cc;
+        this.gui = gui;
     }
 
     // May be renamed to emulateTurn()

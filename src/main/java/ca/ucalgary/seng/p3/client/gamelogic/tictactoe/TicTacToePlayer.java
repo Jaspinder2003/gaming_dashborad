@@ -9,7 +9,7 @@ import org.json.JSONObject;
 /** For testing GameClient code.
  * Not actual implementation
  */
-public class TicTacToePlayer implements GeneralPlayer {
+public class TicTacToePlayer implements GeneralPlayer<TicTacToeController> {
     TicTacToeGame game;
     ClientNetworkManager network;
     TicTacToeController gui;
@@ -18,8 +18,8 @@ public class TicTacToePlayer implements GeneralPlayer {
         this.network = network;
     }
 
-    public void setGUI(GameController<?> gui) {
-        if (gui instanceof TicTacToeController tc) this.gui = tc;
+    public void setGUI(TicTacToeController gui) {
+        this.gui = gui;
     }
 
     public boolean updateGame(JSONObject update) {
