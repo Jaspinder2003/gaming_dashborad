@@ -72,4 +72,13 @@ public class GoGame implements GameInterface {
         playerTwo.setGUI(gui2);
 
     }
+
+    public boolean playMove(JSONObject move, boolean isWhite) {
+        boolean success = playMove(move, isWhite);
+        if (!success) {
+            System.out.println("Invalid place move");
+        }
+        int winner = getWinner();
+        return winner != 0;
+    }
 }
