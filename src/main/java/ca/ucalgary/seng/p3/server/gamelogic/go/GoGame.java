@@ -125,4 +125,44 @@ public class GoGame implements GameInterface {
         }
         return result.success;
     }
+
+    /**
+     * Informs the system that a move has been performed, capturing MoveResult details.
+     * This method can be used to broadcast or log the move.
+     * @param result The MoveResult containing success, color, coordinates, and captured stones.
+     */
+    public void updateMove(Board.MoveResult result) {
+        // TODO: implement how to propagate or store the move result.
+        System.out.println("[updateMove] Player color=" + result.color
+                + ", placed stone at (" + result.coord[0] + "," + result.coord[1]
+                + "), cleared=" + result.cleared.size() + " stones.");
+    }
+
+    /**
+     * Informs the system that the specified color player has passed their turn.
+     * @param color 1=black, 2=white.
+     */
+    public void updatePassTurn(int color) {
+        // TODO: implement how to propagate or store the pass turn event.
+        System.out.println("[updatePassTurn] Player color=" + color + " has passed.");
+    }
+
+    /**
+     * Informs the system that the specified color player has surrendered.
+     * @param color 1=black, 2=white.
+     */
+    public void updateSurrender(int color) {
+        // TODO: implement how to propagate or store the surrender event.
+        System.out.println("[updateSurrender] Player color=" + color + " has surrendered.");
+    }
+
+    /**
+     * Informs the system that the game has ended, specifying the winning color.
+     * @param color 1=black, 2=white.
+     */
+    public void updateFinishGame(int color) {
+        // TODO: implement how to propagate or store the finish event.
+        String winner = (color == 1) ? "Black" : "White";
+        System.out.println("[updateFinishGame] Game finished, winner=" + winner);
+    }
 }
