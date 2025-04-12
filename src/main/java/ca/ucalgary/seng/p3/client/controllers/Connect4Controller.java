@@ -113,7 +113,6 @@ public class Connect4Controller {
             disableBoard();
             return;
         }
-
         switchTurn(!isLocalPlayerTurn);
     }
 
