@@ -1,4 +1,4 @@
-package ca.ucalgary.seng.p3.server.gamelogic.connect4;
+package ca.ucalgary.seng.p3.client.gamelogic.connect4;
 
 
 /* Disc class is used to represent each disc that is placed by a player on the board */

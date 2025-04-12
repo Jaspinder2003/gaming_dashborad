@@ -1,4 +1,5 @@
-package ca.ucalgary.seng.p3.server.gamelogic.connect4;
+package ca.ucalgary.seng.p3.client.gamelogic.connect4;
+
 
 import java.util.Scanner;
 
@@ -35,8 +36,8 @@ public class Connect4 {
         }
 
 
-        Player player_one = new Player("Player1", player1_input);
-        Player player_two = new Player("Player2", player2_symbol);
+         Player player_one = new  Player("Player1", player1_input);
+         Player player_two = new Player("Player2", player2_symbol);
         board.printBoard();
 
         // Main game loop runs until a player wins the game.
@@ -51,7 +52,7 @@ public class Connect4 {
             }
 
             // Updates and prints board with player ones attempt.
-            board.placeDisc(Integer.parseInt(player1_input), new Disc(player_one.getSelectedSymbol()));
+            board.placeDisc(Integer.parseInt(player1_input), new  Disc(player_one.getSelectedSymbol()));
             board.printBoard();
 
             // Checks if player ones recent attempt resulted in a win.

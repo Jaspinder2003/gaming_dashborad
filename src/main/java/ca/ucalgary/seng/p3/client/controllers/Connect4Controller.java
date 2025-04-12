@@ -1,9 +1,9 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
-import ca.ucalgary.seng.p3.server.gamelogic.connect4.Connect4_Board;
-import ca.ucalgary.seng.p3.server.gamelogic.connect4.Disc;
-import ca.ucalgary.seng.p3.server.gamelogic.connect4.Player;
-import ca.ucalgary.seng.p3.server.gamelogic.connect4.ChatBox;
+import ca.ucalgary.seng.p3.client.gamelogic.connect4.ChatBox;
+import ca.ucalgary.seng.p3.client.gamelogic.connect4.Connect4_Board;
+import ca.ucalgary.seng.p3.client.gamelogic.connect4.Disc;
+import ca.ucalgary.seng.p3.client.gamelogic.connect4.Player;
 import ca.ucalgary.seng.p3.server.leadmatch.DatabaseStub;
 import ca.ucalgary.seng.p3.server.leadmatch.MatchData;
 import ca.ucalgary.seng.p3.server.leadmatch.PlayerStats;
@@ -92,10 +92,12 @@ public class Connect4Controller {
         if (gameBoard.checkWin(currentPlayer.getSelectedSymbol())) {
             if (currentPlayer.getName().equals(LogInController.getCurrentUsername())) {
                 showAlert(Alert.AlertType.INFORMATION, "Game Over", "Congratulations " + LogInController.getCurrentUsername() + "! You have won this game!");
+                //TODO: Connect to leaderboard
                 disableBoard();
             }
             else{
                 showAlert(Alert.AlertType.INFORMATION, "Game Over", LogInController.getCurrentUsername()+ "! You have lost this game!");
+                //TODO: Connect to leaderboard
                 disableBoard();
             }
             return;
