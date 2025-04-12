@@ -1,10 +1,11 @@
-package server;
+package ca.ucalgary.seng.p3.client.game_client;
 
-import ca.ucalgary.seng.p3.client.gamelogic.GameInterface;
-import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessGame;
-import ca.ucalgary.seng.p3.client.gamelogic.connect4.Connect4Game;
-import ca.ucalgary.seng.p3.client.gamelogic.go.GoGame;
-import ca.ucalgary.seng.p3.client.gamelogic.tictactoe.TicTacToeGame;
+
+import ca.ucalgary.seng.p3.client.games.ChessGame;
+import ca.ucalgary.seng.p3.client.games.Connect4Game;
+import ca.ucalgary.seng.p3.client.games.GameInterface;
+import ca.ucalgary.seng.p3.client.games.GoGame;
+import ca.ucalgary.seng.p3.client.games.tictactoe.TicTacToeGame;
 
 public class GameFactory {
     public static GameInterface createGame(String gameType) {

@@ -1,4 +1,6 @@
-package server.authentication;
+package ca.ucalgary.seng.p3.server.authentication;
+
+import ca.ucalgary.seng.p3.server.authentication.FailedLogin;
 
 import java.io.*;
 import java.util.HashMap;

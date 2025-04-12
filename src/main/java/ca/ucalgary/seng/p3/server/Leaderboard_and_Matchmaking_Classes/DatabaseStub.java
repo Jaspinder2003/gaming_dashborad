@@ -1,4 +1,4 @@
-package server.Leaderboard_and_Matchmaking_Classes;
+package ca.ucalgary.seng.p3.server.Leaderboard_and_Matchmaking_Classes;
 
 import java.io.*;
 import java.util.ArrayList;

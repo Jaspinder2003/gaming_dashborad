@@ -1,4 +1,4 @@
-package server;
+package ca.ucalgary.seng.p3.client;
 import ca.ucalgary.seng.p3.client.controllers.LogInController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

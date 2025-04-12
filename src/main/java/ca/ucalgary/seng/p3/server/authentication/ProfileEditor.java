@@ -1,4 +1,4 @@
-package server.authentication;
+package ca.ucalgary.seng.p3.server.authentication;
 
 import java.io.*;
 import java.util.Arrays;

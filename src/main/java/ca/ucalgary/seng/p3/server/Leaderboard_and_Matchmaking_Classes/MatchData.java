@@ -1,4 +1,4 @@
-package server.Leaderboard_and_Matchmaking_Classes;
+package ca.ucalgary.seng.p3.server.Leaderboard_and_Matchmaking_Classes;
 
 // Rough code where the purpose is to get the code from the GameStats and store it to use might be reduce to redundancy in the future
 

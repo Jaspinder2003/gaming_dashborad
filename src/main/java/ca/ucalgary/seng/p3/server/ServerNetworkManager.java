@@ -1,4 +1,4 @@
-package server;
+package ca.ucalgary.seng.p3.server;
 
 import org.json.JSONObject;
 

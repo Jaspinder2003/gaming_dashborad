@@ -1,4 +1,4 @@
-package server.Leaderboard_and_Matchmaking_Classes;
+package ca.ucalgary.seng.p3.server.Leaderboard_and_Matchmaking_Classes;
 
 // This class is for giving the information from a completed game to the player statistics database
 // gameType could be changed to a Game object or maybe an int

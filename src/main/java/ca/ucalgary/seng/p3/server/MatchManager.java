@@ -1,4 +1,4 @@
-package server;
+package ca.ucalgary.seng.p3.server;
 
 import ca.ucalgary.seng.p3.server.Leaderboard_and_Matchmaking_Classes.PlayerStats;
 import org.json.JSONObject;

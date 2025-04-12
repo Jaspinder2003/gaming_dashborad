@@ -1,6 +1,6 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
-import ca.ucalgary.seng.p3.client.games.tictactoe.GameRunnerGui;
+import ca.ucalgary.seng.p3.client.games.tictactoe.TicTacToeGame;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -33,7 +33,7 @@ public class TicTacToeController {
     @FXML private Button btn00, btn01, btn02, btn10, btn11, btn12, btn20, btn21, btn22;
 
     // Instance of the game engine
-    private GameRunnerGui gameRunnerGui;
+    private TicTacToeGame ticTacToeGame;
     // Map GUI buttons to board cell numbers (1 to 9)
     private Map<Button, Integer> buttonMapping = new HashMap<>();
 
@@ -56,7 +56,7 @@ public class TicTacToeController {
 
         // Initialize the game engine.
         // Here, we assign "x" to the local player (adjust as needed).
-        gameRunnerGui = new GameRunnerGui("x");
+        ticTacToeGame = new TicTacToeGame("x");
 
         // Update the turn label from game logic
         updateTurnLabel();
@@ -89,11 +89,11 @@ public class TicTacToeController {
         if (cellNumber == null) return;
 
         // (Optional) Prevent moves if game is already over
-        if (gameRunnerGui.isGameOver()) return;
+        if (ticTacToeGame.isGameOver()) return;
 
         // Call game logic to make the move.
         // GameRunnerGui will use the InputGui to validate the move.
-        gameRunnerGui.makeMove(cellNumber);
+        ticTacToeGame.makeMove(cellNumber);
 
         // Update the board UI to reflect the new state.
         updateBoardUI();
@@ -102,8 +102,8 @@ public class TicTacToeController {
         updateTurnLabel();
 
         // If the game is over, show a popup with the result and disable the board.
-        if (gameRunnerGui.isGameOver()) {
-            String winner = gameRunnerGui.getWinnerMarker();
+        if (ticTacToeGame.isGameOver()) {
+            String winner = ticTacToeGame.getWinnerMarker();
             if (winner != null) {
                 showPopup("Player " + winner + " wins!");
             } else {
@@ -115,7 +115,7 @@ public class TicTacToeController {
 
     // Refreshes the board display by reading the state from the game engine.
     private void updateBoardUI() {
-        String[][] board = gameRunnerGui.getBoard();
+        String[][] board = ticTacToeGame.getBoard();
         updateButton(btn00, board[0][0], "1");
         updateButton(btn01, board[0][1], "2");
         updateButton(btn02, board[0][2], "3");
@@ -173,7 +173,7 @@ public class TicTacToeController {
 
     // Updates the turn label based on the current player marker from game logic.
     private void updateTurnLabel() {
-        String currentMarker = gameRunnerGui.getCurrentPlayerMarker();
+        String currentMarker = ticTacToeGame.getCurrentPlayerMarker();
         if (currentMarker.equals("x")) {
             turnLabel.setText("YOUR TURN");
         } else {
@@ -246,11 +246,11 @@ public class TicTacToeController {
     public void updateGUI() {
         Platform.runLater(() -> {
             // update the board using the current board state from GameRunnerGui
-            String[][] board = gameRunnerGui.getBoard();
+            String[][] board = ticTacToeGame.getBoard();
             updateBoardUI(board);
 
             // update the turn label based on the current player's marker
-            String currentMarker = gameRunnerGui.getCurrentPlayerMarker();
+            String currentMarker = ticTacToeGame.getCurrentPlayerMarker();
             if (currentMarker.equalsIgnoreCase("x")) {
                 turnLabel.setText("YOUR TURN");
             } else {
@@ -258,8 +258,8 @@ public class TicTacToeController {
             }
 
             // check if the game is over and if so display a result popup and disable the board
-            if (gameRunnerGui.isGameOver()) {
-                String winner = gameRunnerGui.getWinnerMarker();
+            if (ticTacToeGame.isGameOver()) {
+                String winner = ticTacToeGame.getWinnerMarker();
                 if (winner != null) {
                     showPopup("Player " + winner + " wins!");
                 } else {

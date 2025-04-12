@@ -1,4 +1,4 @@
-package server.Leaderboard_and_Matchmaking_Classes;
+package ca.ucalgary.seng.p3.server.Leaderboard_and_Matchmaking_Classes;
 
 // This is an object used by PlayerStatsData simply to store information about a player's games played and rank
 
