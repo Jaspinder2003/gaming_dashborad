@@ -3,6 +3,7 @@ package ca.ucalgary.seng.p3.client.gamelogic.go;
 import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.controllers.GameController;
 import ca.ucalgary.seng.p3.client.gamelogic.GameInterface;
+import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import org.json.JSONObject;
 
 import static ca.ucalgary.seng.p3.client.gamelogic.go.Board.*;

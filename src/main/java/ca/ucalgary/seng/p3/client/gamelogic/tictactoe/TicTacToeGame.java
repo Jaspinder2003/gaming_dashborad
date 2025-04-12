@@ -1,7 +1,6 @@
 package ca.ucalgary.seng.p3.client.gamelogic.tictactoe;
 
 import ca.ucalgary.seng.p3.client.gamelogic.GameInterface;
-import ca.ucalgary.seng.p3.client.gamelogic.go.GoGamePlayer;
 
 /** For testing GameClient. Not actual implementation. */
 public class TicTacToeGame implements GameInterface {
@@ -13,12 +12,12 @@ public class TicTacToeGame implements GameInterface {
     private int playerTwoTurns;
 
     @Override
-    public GoGamePlayer getPlayerOne() {
+    public TicTacToePlayer getPlayerOne() {
         return playerOne;
     }
 
     @Override
-    public GoGamePlayer getPlayerTwo() {
+    public TicTacToePlayer getPlayerTwo() {
         return playerTwo;
     }
 

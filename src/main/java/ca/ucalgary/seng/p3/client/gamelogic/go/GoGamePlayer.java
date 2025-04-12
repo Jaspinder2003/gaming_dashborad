@@ -31,11 +31,10 @@ public class GoGamePlayer implements GeneralPlayer {
     }
 
     @Override
-    public void setGUI(GameController<?> gui) {
-        if (gui instanceof GameController go) {
-            this.go = gui;
-        }
+    public void setGUI(GameController gui) {
+        this.go = gui;
     }
+
 
     /**
      * Expected JSON fields:
