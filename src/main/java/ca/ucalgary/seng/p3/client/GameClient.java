@@ -1,6 +1,6 @@
 package ca.ucalgary.seng.p3.client;
 
-import ca.ucalgary.seng.p3.client.games.GameFactory;
+import ca.ucalgary.seng.p3.client.game_client.GameFactory;
 import ca.ucalgary.seng.p3.client.games.GameInterface;
 import ca.ucalgary.seng.p3.client.games.GeneralPlayer;
 import org.json.JSONException;
