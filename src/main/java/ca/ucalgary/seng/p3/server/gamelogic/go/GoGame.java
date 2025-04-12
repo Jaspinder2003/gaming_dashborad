@@ -71,3 +71,5 @@ public class GoGame implements GameInterface {
         playerOne.setGUI(gui1);
         playerTwo.setGUI(gui2);
 
+    }
+}
