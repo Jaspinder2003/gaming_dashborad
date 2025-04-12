@@ -1,5 +1,6 @@
 package ca.ucalgary.seng.p3.client.gamelogic.chess;
 
+import ca.ucalgary.seng.p3.client.controllers.ChessController;
 import ca.ucalgary.seng.p3.client.gamelogic.GameInterface;
 
 import java.util.HashMap;

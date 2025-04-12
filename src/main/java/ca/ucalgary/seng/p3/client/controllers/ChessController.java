@@ -1,7 +1,7 @@
 package ca.ucalgary.seng.p3.client.controllers;
 
-import ca.ucalgary.seng.p3.client.ClientNetworkManager;
 import ca.ucalgary.seng.p3.client.game_to_gui_commands.chess.*;
+import ca.ucalgary.seng.p3.client.gamelogic.GeneralPlayer;
 import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessGame;
 import ca.ucalgary.seng.p3.client.gamelogic.chess.ChessPlayer;
 import ca.ucalgary.seng.p3.client.gamelogic.chess.PlayerPair;
@@ -14,6 +14,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.Node;
+
 import java.util.Timer;
 
 public class ChessController implements GameController {
@@ -61,7 +62,7 @@ public class ChessController implements GameController {
     @FXML
     private ImageView promoteBishopPic;
     @FXML
-    public GridPane board;
+    public GridPane displayBoard;
     @FXML
     private TextArea chat_Area;
     @FXML
@@ -84,6 +85,7 @@ public class ChessController implements GameController {
     private Label turnLabel;
 
     ChessGame game;
+    ChessGame playBoard = new ChessGame();
     ChessPlayer player1;
     ChessPlayer player2;
     private static final int ROWS = 8;
@@ -97,12 +99,8 @@ public class ChessController implements GameController {
     // Create a timer for the game
     private Timer time = new Timer();
 
-    public ChessController(boolean playerOneLocal, ClientNetworkManager network) {
-
-    }
-
     private static String findSquareName(int i, int j) {
-        char[] fileList = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'};
+        char[] fileList = {'h','g','f','e','d','c','b','a'};
         return fileList[j] + String.valueOf(i + 1);
     }
 
@@ -110,7 +108,7 @@ public class ChessController implements GameController {
     public void initialize() {
         startingBoard();
         promotionVisability.setVisible(!promotionVisability.isVisible());
-        board.setGridLinesVisible(true);
+
         if (chat_Area != null) {
             chat_Area.setEditable(false);
         }
@@ -139,7 +137,7 @@ public class ChessController implements GameController {
      * Initializes a board with buttons named a1 - h8
      */
     private void startingBoard() {
-        ChessGame playBoard = new ChessGame();
+        playBoard.activePlayer.initializePieces();
         turnLabel.setText(player1 + " TURN");
 
         // Initialize the board
@@ -179,31 +177,31 @@ public class ChessController implements GameController {
                 // set the tile's piece type using UserData
                 // player 2's board (top)
                 if (row == 0 && (col == 0 || col == 7)) {
-                    tile.setUserData("R");
+                    tile.setUserData("R2");
                 } else if (row == 0 && (col == 1 || col == 6)) {
-                    tile.setUserData("N");
+                    tile.setUserData("N2");
                 } else if (row == 0 && (col == 2 || col == 5)) {
-                    tile.setUserData("B");
+                    tile.setUserData("B2");
                 } else if (row == 0 && col == 3) {
-                    tile.setUserData("Q");
+                    tile.setUserData("Q2");
                 } else if (row == 0 && col == 4) {
-                    tile.setUserData("K");
+                    tile.setUserData("K2");
                 } else if (row == 1) {
-                    tile.setUserData("P");
+                    tile.setUserData("P2");
                 }
                 // player 1's board (bottom)
                 else if (row == 7 && (col == 0 || col == 7)) {
-                    tile.setUserData("R");
+                    tile.setUserData("R1");
                 } else if (row == 7 && (col == 1 || col == 6)) {
-                    tile.setUserData("N");
+                    tile.setUserData("N1");
                 } else if (row == 7 && (col == 2 || col == 5)) {
-                    tile.setUserData("B");
+                    tile.setUserData("B1");
                 } else if (row == 7 && col == 3) {
-                    tile.setUserData("Q");
+                    tile.setUserData("Q1");
                 } else if (row == 7 && col == 4) {
-                    tile.setUserData("K");
+                    tile.setUserData("K1");
                 } else if (row == 6) {
-                    tile.setUserData("P");
+                    tile.setUserData("P1");
                 } else {
                     // all other tiles are empty
                     tile.setUserData("clear");
@@ -214,7 +212,7 @@ public class ChessController implements GameController {
                 final int row1 = row;
                 tile.setOnAction(e -> handleTileSelection(column, row1));
 
-                board.add(tile, col, row);
+                displayBoard.add(tile, col, row);
 
             }
         }
@@ -273,64 +271,64 @@ public class ChessController implements GameController {
         if (!tile.equals("clear")) {
             // If the tile is not clear keep an index of what pieces are captured
             //Player 1 pieces black
-            if (tile.equals("P")) {
+            if (tile.equals("P1")) {
                 targetCaptured = Integer.parseInt(pawnsTaken1.getText());
                 targetCaptured += 1;
                 pawnsTaken1.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("castle1")) {
+            if (tile.equals("C1")) {
                 targetCaptured = Integer.parseInt(castlesTaken1.getText());
                 targetCaptured += 1;
                 castlesTaken1.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("knight1")) {
+            if (tile.equals("N1")) {
                 targetCaptured = Integer.parseInt(knightsTaken1.getText());
                 targetCaptured += 1;
                 knightsTaken1.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("bishop1")) {
+            if (tile.equals("B2")) {
                 targetCaptured = Integer.parseInt(bishopsTaken1.getText());
                 targetCaptured += 1;
                 bishopsTaken1.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("queen1")) {
+            if (tile.equals("Q1")) {
                 targetCaptured = Integer.parseInt(queensTaken1.getText());
                 targetCaptured += 1;
                 queensTaken1.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("king1")) {
+            if (tile.equals("K1")) {
                 targetCaptured = Integer.parseInt(kingTaken1.getText());
                 targetCaptured += 1;
                 kingTaken1.setText(Integer.toString(targetCaptured));
             }
 
             //Player 2 pieces white
-            if (tile.equals("P")) {
+            if (tile.equals("P2")) {
                 targetCaptured = Integer.parseInt(pawnsTaken2.getText());
                 targetCaptured += 1;
                 pawnsTaken2.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("castle2")) {
+            if (tile.equals("C2")) {
                 targetCaptured = Integer.parseInt(castlesTaken2.getText());
                 targetCaptured += 1;
                 castlesTaken2.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("knight2")) {
+            if (tile.equals("C2")) {
                 targetCaptured = Integer.parseInt(knightsTaken2.getText());
                 targetCaptured += 1;
                 knightsTaken2.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("bishop2")) {
+            if (tile.equals("B2")) {
                 targetCaptured = Integer.parseInt(bishopsTaken2.getText());
                 targetCaptured += 1;
                 bishopsTaken2.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("queen2")) {
+            if (tile.equals("Q2")) {
                 targetCaptured = Integer.parseInt(queensTaken2.getText());
                 targetCaptured += 1;
                 queensTaken2.setText(Integer.toString(targetCaptured));
             }
-            if (tile.equals("king2")) {
+            if (tile.equals("K2")) {
                 targetCaptured = Integer.parseInt(kingTaken2.getText());
                 targetCaptured += 1;
                 kingTaken2.setText(Integer.toString(targetCaptured));
@@ -354,17 +352,27 @@ public class ChessController implements GameController {
         // turnIndicator commented out for testing purposes so you can move all the pieces around the screen to ensure they work
         // if (!turnIndicator) return;
 
-        Button clickedTile = (Button) getTile(board, col, row);
+        Button clickedTile = (Button) getTile(displayBoard, col, row);
 
         // case 1: no piece is selected yet
         if (selectedTile == null) {
             // only allow selection if this tile isn't an empty tile
             if (!isClearTile(clickedTile)) {
                 selectedTile = clickedTile;
-                System.out.println(selectedTile.getId());
-                System.out.println(clickedTile.getUserData());
-                // a visual indicator to show selection
-                selectedTile.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+                if(turnIndicator = true){
+                    GameToGuiCommand response = player1.enactClick(selectedTile.getId());
+                    if(response instanceof Select select){
+                         select.moveOptions.forEach((item) -> selectedTile.setStyle("-fx-border-color: red; -fx-border-width: 2;"));
+                    }
+                }
+
+                if(turnIndicator = false){
+                    GameToGuiCommand response = player2.enactClick(selectedTile.getId());
+                    if(response instanceof Select select){
+                        select.moveOptions.forEach((item) -> selectedTile.setStyle("-fx-border-color: red; -fx-border-width: 2;"));
+
+                    }
+                }
             }
         }
         // case 2: a piece is already selected
@@ -380,8 +388,8 @@ public class ChessController implements GameController {
             String clickPieceData = clickedTile.getUserData().toString();
             String clickTileId = clickedTile.getId();
             // prevent moves onto a tile that already contains a piece from your side
-            if ((selectedPieceData.contains("1") && clickPieceData.contains("1")) && vaildMove(clickedTile) ||
-                    (selectedPieceData.contains("2") && clickPieceData.contains("2") && vaildMove(clickedTile))) {
+            if ((selectedPieceData.contains("1") && clickPieceData.contains("1")) ||
+                    (selectedPieceData.contains("2") && clickPieceData.contains("2"))) {
                 Alert invalidMove = new Alert(Alert.AlertType.WARNING);
                 invalidMove.setHeaderText("Invalid Move");
                 invalidMove.setContentText("Your piece cannot move to the selected tile");
@@ -416,13 +424,13 @@ public class ChessController implements GameController {
     }
 
     private void promotePawn(String pawnName, String button_Position, Button tile) {
-        boolean pawnP2Side = button_Position.contains("Button_0");
-        boolean pawnP1Side = button_Position.contains("Button_7");
+        boolean pawnP2Side = button_Position.contains("1");
+        boolean pawnP1Side = button_Position.contains("8");
         
         // toggle visibility
         // Player 1 black pawn promotion
         if (!promotionVisability.isVisible()) {
-            if (pawnName.equals("P") && pawnP2Side) {
+            if (pawnName.equals("P1") && pawnP2Side) {
                 // Set images
                 ImageView pawn = new ImageView("Game Assets/Chess Pawn Selected.png");
                 ImageView castle = new ImageView("Game Assets/Chess Castle.png");
@@ -440,28 +448,28 @@ public class ChessController implements GameController {
 
                 //Upon promotion set an action for every button
                 promoteCastle.setOnAction(actionEvent -> {
-                    tile.setUserData("R");
+                    tile.setUserData("R1");
                     tile.setGraphic(castle);
                     promotionVisability.setVisible(false);
                 });
                 promoteKnight.setOnAction(actionEvent -> {
-                    tile.setUserData("N");
+                    tile.setUserData("N1");
                     tile.setGraphic(knight);
                     promotionVisability.setVisible(false);
                 });
                 promoteBishop.setOnAction(actionEvent -> {
-                    tile.setUserData("B");
+                    tile.setUserData("B1");
                     tile.setGraphic(bishop);
                     promotionVisability.setVisible(false);
                 });
                 promoteQueen.setOnAction(actionEvent -> {
-                    tile.setUserData("Q");
+                    tile.setUserData("Q1");
                     tile.setGraphic(queen);
                     promotionVisability.setVisible(false);
                 });
 
                 // Player 2 white pawn promotion
-            } else if (pawnName.equals("P") && pawnP1Side) {
+            } else if (pawnName.equals("P2") && pawnP1Side) {
                 // Set images
                 ImageView pawn = new ImageView("Game Assets/Chess Pawn 2 Selected.png");
                 ImageView castle = new ImageView("Game Assets/Chess Castle 2.png");
@@ -479,22 +487,22 @@ public class ChessController implements GameController {
 
                 //Upon promotion set an action for every button
                 promoteCastle.setOnAction(actionEvent -> {
-                    tile.setUserData("R");
+                    tile.setUserData("R2");
                     tile.setGraphic(castle);
                     promotionVisability.setVisible(false);
                 });
                 promoteKnight.setOnAction(actionEvent -> {
-                    tile.setUserData("N");
+                    tile.setUserData("N2");
                     tile.setGraphic(knight);
                     promotionVisability.setVisible(false);
                 });
                 promoteBishop.setOnAction(actionEvent -> {
-                    tile.setUserData("B");
+                    tile.setUserData("B2");
                     tile.setGraphic(bishop);
                     promotionVisability.setVisible(false);
                 });
                 promoteQueen.setOnAction(actionEvent -> {
-                    tile.setUserData("Q");
+                    tile.setUserData("Q2");
                     tile.setGraphic(queen);
                     promotionVisability.setVisible(false);
                 });
@@ -520,9 +528,8 @@ public class ChessController implements GameController {
     }
 
     private Boolean vaildMove(Button tile) {
+        player1.enactClick((String) tile.getUserData());
         // Take the selected tile and calculate it proper movement
-        // Implement it here
-        player1.enactClick("b6");
         if (!tile.getId().equals("A button with a valid move except without the not at the front")) {
             return true;
         }
@@ -531,14 +538,14 @@ public class ChessController implements GameController {
 
     // See who captured at the moment and
     private Boolean checkMate(String tile) {
-        if (tile.equals("king1")) {
+        if (tile.equals("K1")) {
             Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
             gameEnd.setHeaderText("PLAYER 2 WON");
             gameEnd.setContentText(player1 + " lost, Challenge them and try again");
             gameEnd.show();
             return true;
         }
-        if (tile.equals("king2")) {
+        if (tile.equals("K2")) {
             Alert gameEnd = new Alert(Alert.AlertType.CONFIRMATION);
             gameEnd.setHeaderText(player1 + " WON");
             gameEnd.setContentText("Player 2 lost, Challenge them and try again");
