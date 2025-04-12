@@ -124,7 +124,7 @@ public class ChessPlayer implements GeneralPlayer<ChessController> {
 
     /** The GUI encodes each square to call this method with the square's name passed as the parameter when clicked
      * @param squareName name of square that is clicked */
-    protected GameToGuiCommand enactClick(String squareName) throws InvalidSquareNameException {
+    public GameToGuiCommand enactClick(String squareName) throws InvalidSquareNameException {
         clickedSquare = ChessGame.NAME_TO_SQUARE.get(squareName);
         if (clickedSquare == null) throw new InvalidSquareNameException();
         clickedPiece = game.boardLayout.get(clickedSquare);
