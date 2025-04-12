@@ -50,7 +50,8 @@ public class ChessPlayer implements GeneralPlayer<ChessController> {
         this.gui = gui;
     }
 
-    // May be renamed to emulateTurn()
+    /** Emulates the move made on the other client and updates the GUI.
+     * @param update JSONObject carrying move info */
     @Override
     public boolean updateGame(JSONObject update) throws IllegalArgumentException {
         try {
@@ -95,6 +96,12 @@ public class ChessPlayer implements GeneralPlayer<ChessController> {
         }
     }
 
+    /** When the GUI gets a GetPromotionType object returned to it after calling enactClick(),
+     * the GUI presents the user with the four choices for the type of piece the pawn is promoted to
+     * and each choice is encoded to call promotePawn() with the char representing the piece type
+     * passed as the parameter. This method will return the info the GUI needs for presenting the
+     * move that led to the pawn promotion.
+     * @param pieceType char representing user selected piece type for pawn promotion */
     public ShowMove promotePawn(char pieceType) throws InvalidPromotionTypeException, ReflectiveInstantiationException {
         Class<? extends Piece> type = ChessGame.SYMBOL_TO_PIECE.get(pieceType);
         if ((type == Queen.class) || (type == Rook.class) || (type == Knight.class) || (type == Bishop.class)) {
@@ -115,6 +122,8 @@ public class ChessPlayer implements GeneralPlayer<ChessController> {
         throw new InvalidPromotionTypeException();
     }
 
+    /** The GUI encodes each square to call this method with the square's name passed as the parameter when clicked
+     * @param squareName name of square that is clicked */
     public GameToGuiCommand enactClick(String squareName) throws InvalidSquareNameException {
         clickedSquare = ChessGame.NAME_TO_SQUARE.get(squareName);
         if (clickedSquare == null) throw new InvalidSquareNameException();
